@@ -10,24 +10,101 @@ if args.headless is not None:
     sim.stop()
     while not sim.done:sim.step()
     print(f'Completed at {sim.t:.2f}s; {len(sim.events)//3} passengers'); raise SystemExit
-root=tk.Tk(); root.title('Elevator allocation simulator'); root.geometry('1000x760'); bar=tk.Frame(root); bar.pack(fill='x'); speed=tk.DoubleVar(value=1); paused=tk.BooleanVar(); tk.Label(bar,text='Speed').pack(side='left'); tk.Scale(bar,from_=.25,to=16,resolution=.25,orient='horizontal',variable=speed).pack(side='left'); tk.Checkbutton(bar,text='Pause',variable=paused).pack(side='left'); tk.Button(bar,text='Stop requests & drain',command=sim.stop).pack(side='left'); status=tk.Label(root); status.pack(); canvas=tk.Canvas(root,bg='#f4f6fa'); canvas.pack(fill='both',expand=True); fs=floors(config['building']['floors']); colors=['#2563eb','#059669','#9333ea','#ea580c']; accumulator=0
+# UI palette: muted colors and a dark canvas.
+BG = '#171b22'
+PANEL = '#222833'
+TEXT = '#d4dbe5'
+MUTED = '#a2adbd'
+LINE = '#343d4a'
+COLORS = ['#344b68', '#31594e', '#51456b', '#68503e']
+
+root = tk.Tk()
+root.title('Elevator allocation simulator')
+root.geometry('1000x760')
+root.configure(bg=BG)
+bar = tk.Frame(root, bg=PANEL, padx=12, pady=8)
+bar.pack(fill='x')
+speed = tk.DoubleVar(value=1)
+paused = tk.BooleanVar()
+tk.Label(bar, text='Speed', bg=PANEL, fg=TEXT).pack(side='left')
+tk.Scale(bar, from_=.25, to=16, resolution=.25, orient='horizontal',
+         variable=speed, bg=PANEL, fg=TEXT, troughcolor=BG,
+         activebackground='#46566b', highlightthickness=0, relief='flat').pack(side='left')
+tk.Checkbutton(bar, text='Pause', variable=paused, bg=PANEL, fg=TEXT,
+               selectcolor=BG, activebackground=PANEL, activeforeground=TEXT,
+               highlightthickness=0).pack(side='left', padx=12)
+tk.Button(bar, text='Stop requests & drain', command=sim.stop, bg='#384353',
+          fg=TEXT, activebackground='#48576a', activeforeground=TEXT,
+          relief='flat', padx=12, pady=6).pack(side='left')
+status = tk.Label(root, bg=BG, fg=TEXT, pady=8)
+status.pack(fill='x')
+canvas = tk.Canvas(root, bg=BG, highlightthickness=0)
+canvas.pack(fill='both', expand=True)
+fs = floors(config['building']['floors'])
+accumulator = 0
+
+
+def capacity(car):
+    # Match the existing simulator's assumed passenger weight and allocator limit.
+    weight = min(75, car.e['max_weight_kg'])
+    limit = min(car.e['max_persons'], max(1, int(car.e['max_weight_kg'] // weight)))
+    count = len(car.on)
+    ratio = count / limit
+    color = '#d87979' if ratio >= 1 else '#d3aa61' if ratio >= .75 else '#69b39a'
+    return count, limit, ratio, color
+
+
 def tick():
     global accumulator
     if not paused.get() and not sim.done:
-        accumulator+=.03*speed.get()
-        while accumulator>=.05:sim.step(); accumulator-=.05
-    canvas.delete('all'); w=canvas.winfo_width(); h=canvas.winfo_height(); dy=(h-55)/max(1,max(fs)-min(fs)+1); y=lambda f:h-25-(f-min(fs))*dy; shaft=min(90,(w*.55)/len(sim.cars)); left=55
+        accumulator += .03 * speed.get()
+        while accumulator >= .05:
+            sim.step()
+            accumulator -= .05
+    canvas.delete('all')
+    w, h = canvas.winfo_width(), canvas.winfo_height()
+    if w < 100 or h < 100:
+        root.after(30, tick)
+        return
+    dy = (h - 65) / max(1, max(fs) - min(fs) + 1)
+    y = lambda f: h - 20 - (f - min(fs)) * dy
+    shaft = min(100, (w * .55) / len(sim.cars))
+    left = 55
     for f in fs:
-        yy=y(f); canvas.create_line(40,yy,w-15,yy,fill='#cbd5e1'); canvas.create_text(20,yy-dy/2,text=str(f))
-    for j,c in enumerate(sim.cars):
-        x=left+j*shaft; color=colors[j%len(colors)]; canvas.create_rectangle(x,10,x+shaft-8,h-15,outline='#94a3b8'); yy=y(c.pos); canvas.create_rectangle(x+3,yy-dy+2,x+shaft-11,yy-2,fill=color,outline=''); canvas.create_text(x+shaft/2,yy-dy/2,text=f'{c.id}: {len(c.on)}',fill='white'); canvas.create_text(x+shaft/2,10,text=c.id,anchor='n')
-    counts={}
-    for r,i in sim.waiting.values():
-        f=r['src']; n=counts.get(f,0); counts[f]=n+1; x=left+len(sim.cars)*shaft+10+n*25
-        if x<w-20:
-            yy=y(f)-dy/2; canvas.create_oval(x,yy-4,x+8,yy+4,fill='#64748b',outline=''); canvas.create_text(x+15,yy,text=str(r['dst']),font=('Arial',8))
+        yy = y(f)
+        canvas.create_line(40, yy, w-15, yy, fill=LINE)
+        canvas.create_text(20, yy-dy/2, text=str(f), fill=MUTED)
+    for j, c in enumerate(sim.cars):
+        x = left + j * shaft
+        x1, x2 = x+3, x+shaft-11
+        count, limit, ratio, color = capacity(c)
+        canvas.create_rectangle(x, 40, x+shaft-8, h-15, outline=LINE)
+        canvas.create_text((x1+x2)/2, 12, text=c.id, fill=TEXT)
+        canvas.create_text((x1+x2)/2, 26, text=f'{count}/{limit}', fill=color, font=('Arial', 9, 'bold'))
+        yy = y(c.pos)
+        top, bottom = yy-dy+2, yy-2
+        canvas.create_rectangle(x1, top, x2, bottom, fill=COLORS[j%len(COLORS)], outline='#526174')
+        if dy >= 19 and shaft >= 42:
+            canvas.create_text((x1+x2)/2, (top+bottom)/2-2, text=f'{count}/{limit}', fill=TEXT, font=('Arial', 9, 'bold'))
+        # The bar travels with the car; the header stays readable on dense buildings.
+        bx1, bx2 = x1+3, x2-3
+        if bx2 > bx1 and bottom-top >= 6:
+            canvas.create_rectangle(bx1, bottom-5, bx2, bottom-2, fill=BG, outline='')
+            if count:
+                canvas.create_rectangle(bx1, bottom-5, bx1+(bx2-bx1)*min(1, ratio), bottom-2, fill=color, outline='')
+    counts = {}
+    for r, i in sim.waiting.values():
+        f = r['src']
+        n = counts.get(f, 0)
+        counts[f] = n+1
+        x = left+len(sim.cars)*shaft+10+n*25
+        if x < w-20:
+            yy = y(f)-dy/2
+            canvas.create_oval(x, yy-4, x+8, yy+4, fill=MUTED, outline='')
+            canvas.create_text(x+15, yy, text=str(r['dst']), font=('Arial', 8), fill=TEXT)
     status.config(text=f'Time {sim.t:.1f}s | Waiting {len(sim.waiting)} | Onboard {sum(len(c.on) for c in sim.cars)} | '+('Finished: output.csv saved' if sim.done else 'Generating' if sim.generator.active else 'Draining'))
-    root.after(30,tick)
+    root.after(30, tick)
+
 def close():
     sim.stop()
     if not sim.done: sim.algorithm.close()
