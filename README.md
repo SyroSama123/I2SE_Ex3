@@ -1,0 +1,25 @@
+# Elevator Allocation System
+
+Python 3.10+; install `python -m pip install -r requirements.txt`, then run `python main.py`. Tkinter is needed for GUI only (Fedora: `sudo dnf install python3-tkinter`). Headless: `python main.py --headless 120 --output run`.
+
+Three independent processes: `simulator/`, `request_generator/`, `allocation_algorithm/`. The simulator launches the other two automatically, using local TCP. The generator flushes requests.csv before acknowledging each clock advance; the simulator reads newly appended CSV rows. All components use simulated seconds. Stop requests & drain closes the generator and finishes all scheduled trips before writing output.csv. Passengers share a neutral waiting area with destination labels; internal final assignments remain as required by the contract.
+
+## ESP32 migration
+Run `python -m allocation_algorithm.allocator_server --port 8765` in one terminal and `python main.py --allocator-host 127.0.0.1 --allocator-port 8765` in another. Later replace the server with ESP32 firmware and use its WiFi IP address. The current server binds localhost only. No firmware is included.
+
+TCP protocol: UTF-8 newline-delimited JSON, one request and one reply per operation. Request envelope is `{"op":"request","payload":{...}}`; response envelope is `{"result":...}` or `{"error":"..."}`. These envelopes are transport extensions, not changes to the supplied contract. Operations: config (SimulationConfig, returns null), request (Request, returns Response), state (ElevatorState, returns null), plan (elevator ID string, returns list of [floor, dropoff Request list, pickup Request list]), complete (object with elevator_id and requests, returns null). The allocator controls routes through plan; simulator executes physical movement. Generator RPC is internal: config (config, path, rate), advance (simulation time), stop (null). All return null.
+
+Baseline allocator uses FIFO batches sharing an origin and nearest destination ordering. Capacity is reserved before dispatch, so no full-car rejection occurs under this allocator; retry handling for arbitrary external algorithms is not implemented. Passenger weight is assumed to be 75 kg capped at the car limit. External route plans are trusted, not fully validated. RPC is synchronous, so a slow or disconnected external controller can interrupt the simulation; no reconnect or authentication yet. Seed reproducibility is implementation-specific. GUI has not been visually tested.
+
+Original contract (`docs/CONTRACT.md`) and schema (`shared/elevator-contract.schema.json`) are included unchanged. CSV logs use the door-open timestamp for pickup/dropoff as required.
+
+## Project layout
+
+- `main.py`: application entry point and GUI.
+- `simulator/`: simulation engine and component clients.
+- `request_generator/`: CSV generation and server.
+- `allocation_algorithm/`: allocation logic and server.
+- `shared/`: contract validation and TCP transport.
+- `config/config.json`: building configuration.
+- `docs/`: original contract.
+- `run/`: generated CSV files (created at runtime).

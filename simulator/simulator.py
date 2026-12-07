@@ -1,0 +1,53 @@
+import csv, math, random
+from shared.common import OUTPUT_FIELDS,validate
+from simulator.interfaces import RemoteAllocator, CsvGenerator
+class Car:
+    def __init__(self,e):
+        self.e=e; self.id=e['id']; self.pos=self.start=e['initial_floor']; self.plan=[]; self.phase='idle'; self.until=0; self.begin=0; self.on=[]; self.last=self.pos
+    def move(self,t):
+        self.start=self.pos; self.begin=t; self.target=self.plan[0][0]; d=abs(self.target-self.start); a=self.e['acceleration_floors_per_s2']; v=self.e['max_speed_floors_per_s']; self.ramp=min(v/a,math.sqrt(d/a)); self.cruise=max(0,(d-a*self.ramp**2)/(a*self.ramp)) if d else 0; self.duration=2*self.ramp+self.cruise; self.until=t+self.duration; self.phase='moving'
+    def position(self,t):
+        x=max(0,min(t-self.begin,self.duration)); a=self.e['acceleration_floors_per_s2']; r=self.ramp; d=abs(self.target-self.start)
+        dist=.5*a*x*x if x<r else d-.5*a*(self.duration-x)**2 if x>r+self.cruise else .5*a*r*r+a*r*(x-r)
+        self.pos=self.start+math.copysign(dist,self.target-self.start); self.last=math.floor(self.pos+1e-9) if self.target>=self.start else math.ceil(self.pos-1e-9)
+class Simulator:
+    def __init__(self,c,folder,rate=.18,host="127.0.0.1",port=None):
+        self.t=0; self.rng=random.Random(c['seed']); self.cars=[Car(e) for e in c['building']['elevators']]; self.algorithm=RemoteAllocator(c,host,port); self.generator=CsvGenerator(c,folder/'requests.csv',rate); self.waiting={}; self.events=[]; self.folder=folder; self.done=False
+    def log(self,r,i,event,floor,at=None):
+        row=dict(r,time_s=r['time_s'] if event=='ASSIGN' else (self.t if at is None else at),elevator_id=i,event=event,floor=floor); validate('OutputCsvRow',row); self.events.append(row)
+    def state(self,c):
+        s=dict(elevator_id=c.id,time_s=self.t,floor=c.last,queue=[p[0] for p in c.plan],persons=len(c.on),load_kg=len(c.on)*min(75,c.e['max_weight_kg'])); self.algorithm.update(s)
+    def stop(self):
+        if self.generator.active:self.generator.stop()
+    def step(self,dt=.05):
+        if self.done:return
+        self.t+=dt
+        for r in self.generator.advance(self.t):
+            validate('Request',r); response=self.algorithm.allocate(r); validate('Response',response); i=response['elevator_id']; self.waiting[r['request_id']]=(r,i); self.log(r,i,'ASSIGN',r['src'])
+        for c in self.cars:
+            if c.phase=='idle':
+                c.plan=self.algorithm.plan(c.id)
+                if c.plan:c.move(self.t)
+            if c.phase=='moving':c.position(self.t)
+            while c.phase!='idle' and c.until<=self.t+1e-9:
+                t=c.until; floor,drop,pick=c.plan[0]
+                if c.phase=='moving':
+                    c.pos=c.last=floor; c.phase='opening'; c.until=t+c.e['door_open_s']
+                elif c.phase=='opening':
+                    for r in drop:self.log(r,c.id,'DROPOFF',floor,t)
+                    for r in pick:self.log(r,c.id,'PICKUP',floor,t)
+                    b=c.e['boarding_time_s']; c.until=t+sum(max(b['min'],self.rng.gauss(b['mean'],b['std'])) for _ in drop+pick); c.phase='boarding'
+                elif c.phase=='boarding':
+                    for r in drop:c.on.remove(r)
+                    self.algorithm.complete(c.id,drop)
+                    for r in pick:self.waiting.pop(r['request_id']); c.on.append(r)
+                    c.phase='closing'; c.until=t+c.e['door_close_s']
+                else:
+                    c.plan.pop(0)
+                    if c.plan:c.move(t)
+                    else:c.phase='idle'
+            self.state(c)
+        if not self.generator.active and not self.waiting and all(c.phase=='idle' and not c.on for c in self.cars):
+            with open(self.folder/'output.csv','w',newline='',encoding='utf-8') as f:
+                w=csv.DictWriter(f,OUTPUT_FIELDS); w.writeheader(); w.writerows(sorted(self.events,key=lambda r:r['time_s']))
+            self.done=True; self.algorithm.close()
