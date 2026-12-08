@@ -4,12 +4,21 @@ from pathlib import Path
 from shared.common import load,floors,ROOT
 from simulator.simulator import Simulator
 from simulator.sessions import create_session
-p=argparse.ArgumentParser(); p.add_argument('--config',default=ROOT/'config'/'config.json'); p.add_argument('--output',default='run'); p.add_argument('--rate',type=float,default=.18); p.add_argument('--headless',type=float); p.add_argument('--allocator-host',default='127.0.0.1'); p.add_argument('--allocator-port',type=int); p.add_argument("--algorithm", choices=available_algorithms()); args=p.parse_args()
+from simulator.parallel import Comparison
+import json
+p=argparse.ArgumentParser(); p.add_argument('--config',default=ROOT/'config'/'config.json'); p.add_argument('--output',default='run'); p.add_argument('--rate',type=float,default=.18); p.add_argument('--headless',type=float); p.add_argument('--allocator-host',default='127.0.0.1'); p.add_argument('--allocator-port',type=int); p.add_argument("--algorithm", choices=available_algorithms()); p.add_argument("algorithms", nargs="*", choices=None); args=p.parse_args()
 if args.rate<=0:p.error('rate must be positive')
 config=load(args.config)
+limit=json.loads((ROOT/"config"/"simulator.json").read_text())["max_parallel_algorithms"]
+if type(limit) is not int or limit < 1: p.error("max_parallel_algorithms must be a positive integer")
+if args.algorithms and args.algorithm: p.error("Use positional algorithms or --algorithm, not both")
+if len(args.algorithms)>limit: p.error(f"At most {limit} algorithms allowed")
+if len(set(args.algorithms))!=len(args.algorithms): p.error("Duplicate algorithms are not allowed")
+if any(a not in available_algorithms() for a in args.algorithms): p.error("Unknown algorithm; available: "+", ".join(available_algorithms()))
+if args.allocator_port is not None and args.algorithms: p.error("Positional algorithms require local allocators")
 if args.allocator_port is not None and args.algorithm is not None:
     p.error('--algorithm selects a local allocator; external servers select their own')
-algorithm = args.algorithm
+algorithm = args.algorithms[0] if args.algorithms else args.algorithm
 if args.allocator_port is None and not available_algorithms():
     p.error('No alg_*.py algorithms found')
 if args.headless is None:
@@ -38,15 +47,23 @@ if args.headless is None:
 if algorithm is None:
     algorithm = 'alg_1' if 'alg_1' in available_algorithms() else next(iter(available_algorithms()), 'alg_1')
 folder=create_session(Path(args.output))
-sim=Simulator(config,folder,args.rate,args.allocator_host,args.allocator_port,algorithm)
+names = args.algorithms or [algorithm]
+comparison = Comparison(config, folder, names, args.rate, args.allocator_host, args.allocator_port)
+sims = comparison.simulators
+
 def format_awt(value):
     return 'N/A' if value is None else f'{value:.2f}s'
 
 if args.headless is not None:
-    while sim.t<args.headless:sim.step()
-    sim.stop()
-    while not sim.done:sim.step()
-    print(f'Completed at {sim.t:.2f}s; {sim.picked_up} passengers; AWT: {format_awt(sim.average_waiting_time)}; results: {folder}'); raise SystemExit
+    try:
+        while comparison.time < args.headless: comparison.step()
+        comparison.stop()
+        while not comparison.done: comparison.step()
+        for sim in sims:
+            print(f'{sim.algorithm_name}: Completed at {sim.t:.2f}s; {sim.picked_up} passengers; AWT: {format_awt(sim.average_waiting_time)}; results: {sim.folder}')
+    finally:
+        comparison.close()
+    raise SystemExit
 # UI palette: muted colors and a dark canvas.
 BG = '#171b22'
 PANEL = '#222833'
@@ -54,34 +71,6 @@ TEXT = '#d4dbe5'
 MUTED = '#a2adbd'
 LINE = '#343d4a'
 COLORS = ['#344b68', '#31594e', '#51456b', '#68503e']
-
-root.deiconify()
-root.title(f'Elevator allocation simulator — {sim.algorithm_name}')
-root.geometry('1000x760')
-root.configure(bg=BG)
-bar = tk.Frame(root, bg=PANEL, padx=12, pady=8)
-bar.pack(fill='x')
-speed = tk.DoubleVar(value=1)
-paused = tk.BooleanVar()
-tk.Label(bar, text='Speed', bg=PANEL, fg=TEXT).pack(side='left')
-tk.Scale(bar, from_=.25, to=16, resolution=.25, orient='horizontal',
-         variable=speed, bg=PANEL, fg=TEXT, troughcolor=BG,
-         activebackground='#46566b', highlightthickness=0, relief='flat').pack(side='left')
-tk.Checkbutton(bar, text='Pause', variable=paused, bg=PANEL, fg=TEXT,
-               selectcolor=BG, activebackground=PANEL, activeforeground=TEXT,
-               highlightthickness=0).pack(side='left', padx=12)
-tk.Button(bar, text='Stop requests & drain', command=sim.stop, bg='#384353',
-          fg=TEXT, activebackground='#48576a', activeforeground=TEXT,
-          relief='flat', padx=12, pady=6).pack(side='left')
-status = tk.Label(root, bg=BG, fg=TEXT, pady=8)
-status.pack(fill='x')
-awt = tk.Label(root, bg=BG, fg='#69b39a', font=('Arial', 13, 'bold'), pady=4)
-awt.pack(fill='x')
-canvas = tk.Canvas(root, bg=BG, highlightthickness=0)
-canvas.pack(fill='both', expand=True)
-fs = floors(config['building']['floors'])
-accumulator = 0
-
 
 def capacity(car):
     # Match the existing simulator's assumed passenger weight and allocator limit.
@@ -93,18 +82,11 @@ def capacity(car):
     return count, limit, ratio, color
 
 
-def tick():
-    global accumulator
-    if not paused.get() and not sim.done:
-        accumulator += .03 * speed.get()
-        while accumulator >= .05:
-            sim.step()
-            accumulator -= .05
+def draw(sim, canvas, awt, status):
     awt.config(text=f'Average Waiting Time: {format_awt(sim.average_waiting_time)} | Picked up: {sim.picked_up}')
     canvas.delete('all')
     w, h = canvas.winfo_width(), canvas.winfo_height()
     if w < 100 or h < 100:
-        root.after(30, tick)
         return
     dy = (h - 65) / max(1, max(fs) - min(fs) + 1)
     y = lambda f: h - 20 - (f - min(fs)) * dy
@@ -142,12 +124,65 @@ def tick():
             yy = y(f)-dy/2
             canvas.create_oval(x, yy-4, x+8, yy+4, fill=MUTED, outline='')
             canvas.create_text(x+15, yy, text=str(r['dst']), font=('Arial', 8), fill=TEXT)
-    status.config(text=f'Time {sim.t:.1f}s | Waiting {len(sim.waiting)} | Onboard {sum(len(c.on) for c in sim.cars)} | '+(f'Finished: results saved in {folder.name}' if sim.done else 'Generating' if sim.generator.active else 'Draining'))
-    root.after(30, tick)
+    status.config(text=f'Time {sim.t:.1f}s | Waiting {len(sim.waiting)} | Onboard {sum(len(c.on) for c in sim.cars)} | '+(f'Finished: results saved in {sim.folder.name}' if sim.done else 'Generating' if sim.generator.active else 'Draining'))
 
-def close():
-    sim.stop()
-    if not sim.done: sim.algorithm.close()
-    root.destroy()
-root.protocol("WM_DELETE_WINDOW",close)
-tick(); root.mainloop()
+speed = tk.DoubleVar(value=1)
+paused = tk.BooleanVar()
+views = []
+fs = floors(config['building']['floors'])
+
+def stop_all():
+    comparison.stop()
+    paused.set(False)
+
+def make_view(sim, window):
+    window.title(f'{sim.algorithm_name} simulation')
+    window.geometry('1000x760')
+    window.configure(bg=BG)
+    bar = tk.Frame(window, bg=PANEL, padx=12, pady=8)
+    bar.pack(fill='x')
+    tk.Label(bar, text='Speed', bg=PANEL, fg=TEXT).pack(side='left')
+    tk.Scale(bar, from_=.25, to=16, resolution=.25, orient='horizontal',
+             variable=speed, bg=PANEL, fg=TEXT, troughcolor=BG,
+             activebackground='#46566b', highlightthickness=0, relief='flat').pack(side='left')
+    tk.Checkbutton(bar, text='Pause', variable=paused, bg=PANEL, fg=TEXT,
+                   selectcolor=BG, activebackground=PANEL, activeforeground=TEXT,
+                   highlightthickness=0).pack(side='left', padx=12)
+    tk.Button(bar, text='Stop requests & drain', command=stop_all, bg='#384353',
+              fg=TEXT, activebackground='#48576a', activeforeground=TEXT,
+              relief='flat', padx=12, pady=6).pack(side='left')
+    status = tk.Label(window, bg=BG, fg=TEXT, pady=8)
+    status.pack(fill='x')
+    awt = tk.Label(window, bg=BG, fg='#69b39a', font=('Arial', 13, 'bold'), pady=4)
+    awt.pack(fill='x')
+    canvas = tk.Canvas(window, bg=BG, highlightthickness=0)
+    canvas.pack(fill='both', expand=True)
+    
+    
+    views.append((sim, canvas, awt, status))
+    window.protocol("WM_DELETE_WINDOW", stop_all)
+
+for i, sim in enumerate(sims):
+    window = root if i == 0 else tk.Toplevel(root)
+    make_view(sim, window)
+root.deiconify()
+accumulator = 0
+
+def tick():
+    global accumulator
+    if not paused.get() and not comparison.done:
+        accumulator += .03 * speed.get()
+        while accumulator >= .05 and not comparison.done:
+            comparison.step()
+            accumulator -= .05
+    for view in views: draw(*view)
+    if comparison.done:
+        for window in [root, *[w for w in root.winfo_children() if isinstance(w, tk.Toplevel)]]:
+            window.protocol("WM_DELETE_WINDOW", root.destroy if window is root else window.destroy)
+    else:
+        root.after(30, tick)
+try:
+    tick()
+    root.mainloop()
+finally:
+    comparison.close()

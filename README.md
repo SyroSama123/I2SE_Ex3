@@ -44,3 +44,23 @@ Use `python main.py --algorithm alg_1` to bypass the selector, or
 runs default to alg_1 (or the first available plugin if absent). The benchmark
 records the selected algorithm. External controllers bypass local selection;
 choose their algorithm on the server, e.g. `python -m allocation_algorithm.allocator_server --port 8765 --algorithm alg_1`.
+
+## Parallel algorithm comparison
+
+Run `python main.py alg_1 alg_linear` (or any number of distinct discovered
+algorithm names up to the limit). The default maximum is 10; change
+`max_parallel_algorithms` in `config/simulator.json`. This separate application
+configuration keeps the building contract unchanged. Positional names also work
+with `--headless 120`. Single-algorithm selection and external allocator mode
+remain available; parallel mode supports local algorithms only.
+
+One generator process produces the original request stream. The coordinator
+advances all simulations in lockstep during generation, with independent allocator
+processes and independent elevator state. Each window is titled `<algorithm>
+simulation`; speed, pause and stop controls are shared. Stop or close any window
+while running to stop generation and drain all simulations. Each finishes at its
+own simulation time. After completion, closing the main window exits the app.
+
+A comparison creates `run/session_x/requests.csv` and one subdirectory per
+algorithm containing an identical `requests.csv`, its own `output.csv`, and
+`benchmark.json`. Single runs retain the original flat session layout.

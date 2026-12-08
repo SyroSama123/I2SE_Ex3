@@ -11,8 +11,8 @@ class Car:
         dist=.5*a*x*x if x<r else d-.5*a*(self.duration-x)**2 if x>r+self.cruise else .5*a*r*r+a*r*(x-r)
         self.pos=self.start+math.copysign(dist,self.target-self.start); self.last=math.floor(self.pos+1e-9) if self.target>=self.start else math.ceil(self.pos-1e-9)
 class Simulator:
-    def __init__(self,c,folder,rate=.18,host="127.0.0.1",port=None, algorithm="alg_1"):
-        self.t=0; self.rng=random.Random(c['seed']); self.cars=[Car(e) for e in c['building']['elevators']]; self.algorithm=RemoteAllocator(c,host,port,algorithm); self.algorithm_name=algorithm if port is None else f"external:{host}:{port}"; self.generator=CsvGenerator(c,folder/'requests.csv',rate); self.waiting={}; self.events=[]; self.folder=folder; self.done=False; self.total_wait_s=0.0; self.picked_up=0; self.dynamic_boarding = port is None and self.algorithm.client.call("dynamic_boarding")
+    def __init__(self,c,folder,rate=.18,host="127.0.0.1",port=None, algorithm="alg_1", generator=None):
+        self.t=0; self.rng=random.Random(c['seed']); self.cars=[Car(e) for e in c['building']['elevators']]; self.algorithm=RemoteAllocator(c,host,port,algorithm); self.algorithm_name=algorithm if port is None else f"external:{host}:{port}"; self.generator=generator if generator is not None else CsvGenerator(c,folder/'requests.csv',rate); self.waiting={}; self.events=[]; self.folder=folder; self.done=False; self.total_wait_s=0.0; self.picked_up=0; self.dynamic_boarding = port is None and self.algorithm.client.call("dynamic_boarding")
     def log(self,r,i,event,floor,at=None):
         row=dict(r,time_s=r['time_s'] if event=='ASSIGN' else (self.t if at is None else at),elevator_id=i,event=event,floor=floor); validate('OutputCsvRow',row); self.events.append(row)
         if event=='PICKUP':
