@@ -54,10 +54,18 @@ configuration keeps the building contract unchanged. Positional names also work
 with `--headless 120`. Single-algorithm selection and external allocator mode
 remain available; parallel mode supports local algorithms only.
 
+Run `python main.py all` to select every discovered `alg_*.py` module in
+alphabetical order, up to `max_parallel_algorithms`. If more modules exist,
+the first N are selected and the skipped names are printed in the terminal.
+Use `python main.py all --headless 120` for headless comparison. The `all`
+keyword must be used alone and requires local allocators.
+
 One generator process produces the original request stream. The coordinator
 advances all simulations in lockstep during generation, with independent allocator
 processes and independent elevator state. Each window is titled `<algorithm>
-simulation`; speed, pause and stop controls are shared. Stop or close any window
+simulation`; the active algorithm is also displayed in the top-right toolbar
+(in single and parallel modes). External allocator mode is labelled as such
+because the remote algorithm name is not known. Speed, pause and stop controls are shared. Stop or close any window
 while running to stop generation and drain all simulations. Each finishes at its
 own simulation time. After completion, closing the main window exits the app.
 

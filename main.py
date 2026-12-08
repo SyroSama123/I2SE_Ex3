@@ -12,6 +12,14 @@ config=load(args.config)
 limit=json.loads((ROOT/"config"/"simulator.json").read_text())["max_parallel_algorithms"]
 if type(limit) is not int or limit < 1: p.error("max_parallel_algorithms must be a positive integer")
 if args.algorithms and args.algorithm: p.error("Use positional algorithms or --algorithm, not both")
+if 'all' in args.algorithms:
+    if args.algorithms != ['all']: p.error("Use 'all' by itself, not with other algorithm names")
+    if args.allocator_port is not None: p.error("'all' requires local allocators")
+    discovered = available_algorithms()
+    if not discovered: p.error('No alg_*.py algorithms found')
+    args.algorithms = discovered[:limit]
+    if len(discovered) > limit:
+        print(f"Algorithm limit {limit}: running {', '.join(args.algorithms)}; skipping {', '.join(discovered[limit:])}", flush=True)
 if len(args.algorithms)>limit: p.error(f"At most {limit} algorithms allowed")
 if len(set(args.algorithms))!=len(args.algorithms): p.error("Duplicate algorithms are not allowed")
 if any(a not in available_algorithms() for a in args.algorithms): p.error("Unknown algorithm; available: "+", ".join(available_algorithms()))
@@ -141,6 +149,8 @@ def make_view(sim, window):
     window.configure(bg=BG)
     bar = tk.Frame(window, bg=PANEL, padx=12, pady=8)
     bar.pack(fill='x')
+    tk.Label(bar, text=f'Algorithm: {sim.algorithm_name}' if args.allocator_port is None else 'Algorithm: external allocator',
+             bg=PANEL, fg='#a8c7fa', font=('Arial', 11, 'bold')).pack(side='right', padx=(12, 0))
     tk.Label(bar, text='Speed', bg=PANEL, fg=TEXT).pack(side='left')
     tk.Scale(bar, from_=.25, to=16, resolution=.25, orient='horizontal',
              variable=speed, bg=PANEL, fg=TEXT, troughcolor=BG,
