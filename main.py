@@ -6,7 +6,7 @@ from simulator.simulator import Simulator
 from simulator.sessions import create_session
 from simulator.parallel import Comparison
 import json
-p=argparse.ArgumentParser(); p.add_argument('--config',default=ROOT/'config'/'config.json'); p.add_argument('--output',default='run'); p.add_argument('--rate',type=float,default=.18); p.add_argument('--headless',type=float); p.add_argument('--allocator-host',default='127.0.0.1'); p.add_argument('--allocator-port',type=int); p.add_argument("--algorithm", choices=available_algorithms()); p.add_argument("algorithms", nargs="*", choices=None); args=p.parse_args()
+p=argparse.ArgumentParser(); p.add_argument('--config',default=ROOT/'config'/'config.json'); p.add_argument('--output',default='sessions'); p.add_argument('--rate',type=float,default=.18); p.add_argument('--headless',type=float); p.add_argument('--allocator-host',default='127.0.0.1'); p.add_argument('--allocator-port',type=int); p.add_argument("--algorithm", choices=available_algorithms()); p.add_argument("algorithms", nargs="*", choices=None); args=p.parse_args()
 if args.rate<=0:p.error('rate must be positive')
 config=load(args.config)
 limit=json.loads((ROOT/"config"/"simulator.json").read_text())["max_parallel_algorithms"]

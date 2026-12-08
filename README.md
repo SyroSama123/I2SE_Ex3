@@ -22,11 +22,11 @@ Original contract (`docs/CONTRACT.md`) and schema (`shared/elevator-contract.sch
 - `shared/`: contract validation and TCP transport.
 - `config/config.json`: building configuration.
 - `docs/`: original contract.
-- `run/`: numbered session directories (created at runtime).
+- `sessions/`: numbered session directories (created at runtime).
 
 ## Benchmarking and session results
 
-Each launch creates a fresh `session_1`, `session_2`, etc. inside `run/` (or the directory supplied with `--output`). Existing results are never overwritten. Each completed session contains `requests.csv`, `output.csv`, and `benchmark.json`.
+Each launch creates a fresh `session_1`, `session_2`, etc. inside `sessions/` (or the directory supplied with `--output`). Existing results are never overwritten. Each completed session contains `requests.csv`, `output.csv`, and `benchmark.json`.
 
 Average Waiting Time (AWT) is the arithmetic mean of pickup time minus request time, in simulated seconds, over passengers already picked up. The GUI updates this counter at pickup; it displays N/A before the first pickup. The final benchmark stores the unrounded AWT, pickup count, total waiting time and simulation duration. A completed session with no pickups records JSON null for AWT. Use Stop requests & drain to finalize results; closing the window early leaves an incomplete session with no final benchmark or output CSV. Headless runs finalize automatically.
 
@@ -69,6 +69,6 @@ because the remote algorithm name is not known. Speed, pause and stop controls a
 while running to stop generation and drain all simulations. Each finishes at its
 own simulation time. After completion, closing the main window exits the app.
 
-A comparison creates `run/session_x/requests.csv` and one subdirectory per
+A comparison creates `sessions/session_x/requests.csv` and one subdirectory per
 algorithm containing an identical `requests.csv`, its own `output.csv`, and
 `benchmark.json`. Single runs retain the original flat session layout.
