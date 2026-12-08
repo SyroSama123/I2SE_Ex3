@@ -11,8 +11,8 @@ class Car:
         dist=.5*a*x*x if x<r else d-.5*a*(self.duration-x)**2 if x>r+self.cruise else .5*a*r*r+a*r*(x-r)
         self.pos=self.start+math.copysign(dist,self.target-self.start); self.last=math.floor(self.pos+1e-9) if self.target>=self.start else math.ceil(self.pos-1e-9)
 class Simulator:
-    def __init__(self,c,folder,rate=.18,host="127.0.0.1",port=None):
-        self.t=0; self.rng=random.Random(c['seed']); self.cars=[Car(e) for e in c['building']['elevators']]; self.algorithm=RemoteAllocator(c,host,port); self.generator=CsvGenerator(c,folder/'requests.csv',rate); self.waiting={}; self.events=[]; self.folder=folder; self.done=False; self.total_wait_s=0.0; self.picked_up=0
+    def __init__(self,c,folder,rate=.18,host="127.0.0.1",port=None, algorithm="alg_1"):
+        self.t=0; self.rng=random.Random(c['seed']); self.cars=[Car(e) for e in c['building']['elevators']]; self.algorithm=RemoteAllocator(c,host,port,algorithm); self.algorithm_name=algorithm if port is None else f"external:{host}:{port}"; self.generator=CsvGenerator(c,folder/'requests.csv',rate); self.waiting={}; self.events=[]; self.folder=folder; self.done=False; self.total_wait_s=0.0; self.picked_up=0; self.dynamic_boarding = port is None and self.algorithm.client.call("dynamic_boarding")
     def log(self,r,i,event,floor,at=None):
         row=dict(r,time_s=r['time_s'] if event=='ASSIGN' else (self.t if at is None else at),elevator_id=i,event=event,floor=floor); validate('OutputCsvRow',row); self.events.append(row)
         if event=='PICKUP':
@@ -31,7 +31,7 @@ class Simulator:
         for r in self.generator.advance(self.t):
             validate('Request',r); response=self.algorithm.allocate(r); validate('Response',response); i=response['elevator_id']; self.waiting[r['request_id']]=(r,i); self.log(r,i,'ASSIGN',r['src'])
         for c in self.cars:
-            if c.phase=='idle':
+            if c.phase=='idle' and (not self.dynamic_boarding or self.generator.active or self.waiting or any(car.on for car in self.cars)):
                 c.plan=self.algorithm.plan(c.id)
                 if c.plan:c.move(self.t)
             if c.phase=='moving':c.position(self.t)
@@ -40,6 +40,9 @@ class Simulator:
                 if c.phase=='moving':
                     c.pos=c.last=floor; c.phase='opening'; c.until=t+c.e['door_open_s']
                 elif c.phase=='opening':
+                    if self.dynamic_boarding:
+                        drop,pick=self.algorithm.boarding(c.id,floor,t)
+                        c.plan[0]=[floor,drop,pick]
                     for r in drop:self.log(r,c.id,'DROPOFF',floor,t)
                     for r in pick:self.log(r,c.id,'PICKUP',floor,t)
                     b=c.e['boarding_time_s']; c.until=t+sum(max(b['min'],self.rng.gauss(b['mean'],b['std'])) for _ in drop+pick); c.phase='boarding'
@@ -57,7 +60,7 @@ class Simulator:
             with open(self.folder/'output.csv','w',newline='',encoding='utf-8') as f:
                 w=csv.DictWriter(f,OUTPUT_FIELDS); w.writeheader(); w.writerows(sorted(self.events,key=lambda r:r['time_s']))
             with open(self.folder/'benchmark.json','w',encoding='utf-8') as f:
-                json.dump(dict(average_waiting_time_s=self.average_waiting_time,
+                json.dump(dict(algorithm=self.algorithm_name, average_waiting_time_s=self.average_waiting_time,
                                passengers_picked_up=self.picked_up,
                                total_waiting_time_s=self.total_wait_s,
                                simulation_duration_s=self.t),f,indent=2)

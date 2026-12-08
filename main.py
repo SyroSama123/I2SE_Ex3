@@ -1,11 +1,44 @@
-import argparse, tkinter as tk
+import argparse
+from allocation_algorithm.discovery import available_algorithms
 from pathlib import Path
 from shared.common import load,floors,ROOT
 from simulator.simulator import Simulator
 from simulator.sessions import create_session
-p=argparse.ArgumentParser(); p.add_argument('--config',default=ROOT/'config'/'config.json'); p.add_argument('--output',default='run'); p.add_argument('--rate',type=float,default=.18); p.add_argument('--headless',type=float); p.add_argument('--allocator-host',default='127.0.0.1'); p.add_argument('--allocator-port',type=int); args=p.parse_args()
+p=argparse.ArgumentParser(); p.add_argument('--config',default=ROOT/'config'/'config.json'); p.add_argument('--output',default='run'); p.add_argument('--rate',type=float,default=.18); p.add_argument('--headless',type=float); p.add_argument('--allocator-host',default='127.0.0.1'); p.add_argument('--allocator-port',type=int); p.add_argument("--algorithm", choices=available_algorithms()); args=p.parse_args()
 if args.rate<=0:p.error('rate must be positive')
-config=load(args.config); folder=create_session(Path(args.output)); sim=Simulator(config,folder,args.rate,args.allocator_host,args.allocator_port)
+config=load(args.config)
+if args.allocator_port is not None and args.algorithm is not None:
+    p.error('--algorithm selects a local allocator; external servers select their own')
+algorithm = args.algorithm
+if args.allocator_port is None and not available_algorithms():
+    p.error('No alg_*.py algorithms found')
+if args.headless is None:
+    import tkinter as tk
+    from tkinter import ttk
+    root = tk.Tk()
+    root.withdraw()
+    if algorithm is None and args.allocator_port is None:
+        dialog = tk.Toplevel(root)
+        dialog.title('Select allocation algorithm')
+        dialog.configure(bg='#171b22', padx=24, pady=20)
+        tk.Label(dialog, text='Choose an allocation algorithm', bg='#171b22', fg='#d4dbe5', font=('Arial', 14, 'bold')).pack(pady=(0, 14))
+        selected = tk.StringVar(value=available_algorithms()[0])
+        ttk.Combobox(dialog, textvariable=selected, values=available_algorithms(), state='readonly', width=30).pack(pady=8)
+        def start():
+            global algorithm
+            algorithm = selected.get()
+            dialog.destroy()
+        ttk.Button(dialog, text='Start simulation', command=start).pack(pady=10)
+        dialog.protocol('WM_DELETE_WINDOW', dialog.destroy)
+        dialog.grab_set()
+        root.wait_window(dialog)
+        if algorithm is None:
+            root.destroy()
+            raise SystemExit(0)
+if algorithm is None:
+    algorithm = 'alg_1' if 'alg_1' in available_algorithms() else next(iter(available_algorithms()), 'alg_1')
+folder=create_session(Path(args.output))
+sim=Simulator(config,folder,args.rate,args.allocator_host,args.allocator_port,algorithm)
 def format_awt(value):
     return 'N/A' if value is None else f'{value:.2f}s'
 
@@ -22,8 +55,8 @@ MUTED = '#a2adbd'
 LINE = '#343d4a'
 COLORS = ['#344b68', '#31594e', '#51456b', '#68503e']
 
-root = tk.Tk()
-root.title('Elevator allocation simulator')
+root.deiconify()
+root.title(f'Elevator allocation simulator — {sim.algorithm_name}')
 root.geometry('1000x760')
 root.configure(bg=BG)
 bar = tk.Frame(root, bg=PANEL, padx=12, pady=8)

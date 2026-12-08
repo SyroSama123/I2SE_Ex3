@@ -29,3 +29,18 @@ Original contract (`docs/CONTRACT.md`) and schema (`shared/elevator-contract.sch
 Each launch creates a fresh `session_1`, `session_2`, etc. inside `run/` (or the directory supplied with `--output`). Existing results are never overwritten. Each completed session contains `requests.csv`, `output.csv`, and `benchmark.json`.
 
 Average Waiting Time (AWT) is the arithmetic mean of pickup time minus request time, in simulated seconds, over passengers already picked up. The GUI updates this counter at pickup; it displays N/A before the first pickup. The final benchmark stores the unrounded AWT, pickup count, total waiting time and simulation duration. A completed session with no pickups records JSON null for AWT. Use Stop requests & drain to finalize results; closing the window early leaves an incomplete session with no final benchmark or output CSV. Headless runs finalize automatically.
+
+## Selecting an allocation algorithm
+
+On normal startup, choose an algorithm from the dropdown before a session starts.
+The original allocator is now `allocation_algorithm/alg_1.py`. Add `alg_2.py`,
+`alg_3.py`, etc. to that folder; the simulator discovers these automatically.
+Each module must expose an `Allocator(config)` class with `allocate(request)`,
+`update(state)`, `plan(elevator_id)` and `complete(elevator_id, requests)` methods
+using the existing protocol. The original `allocator.py` remains a compatibility import.
+
+Use `python main.py --algorithm alg_1` to bypass the selector, or
+`python main.py --headless 120 --algorithm alg_1` for benchmarking. Headless
+runs default to alg_1 (or the first available plugin if absent). The benchmark
+records the selected algorithm. External controllers bypass local selection;
+choose their algorithm on the server, e.g. `python -m allocation_algorithm.allocator_server --port 8765 --algorithm alg_1`.

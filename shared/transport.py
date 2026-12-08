@@ -2,10 +2,10 @@
 import json, socket, subprocess, sys
 from shared.common import ROOT
 class Client:
-    def __init__(self, port=None, script='allocation_algorithm.allocator_server', host='127.0.0.1'):
+    def __init__(self, port=None, script='allocation_algorithm.allocator_server', host='127.0.0.1', script_args=()):
         self.process=None
         if port is None:
-            self.process=subprocess.Popen([sys.executable,'-u','-m',script],stdout=subprocess.PIPE,text=True,cwd=ROOT)
+            self.process=subprocess.Popen([sys.executable,'-u','-m',script,*script_args],stdout=subprocess.PIPE,text=True,cwd=ROOT)
             port=int(self.process.stdout.readline())
         self.sock=socket.create_connection((host,port),timeout=15)
         self.stream=self.sock.makefile('rwb')
