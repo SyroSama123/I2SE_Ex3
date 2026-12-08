@@ -1,4 +1,4 @@
-import csv, math, random
+import csv, json, math, random
 from shared.common import OUTPUT_FIELDS,validate
 from simulator.interfaces import RemoteAllocator, CsvGenerator
 class Car:
@@ -12,9 +12,15 @@ class Car:
         self.pos=self.start+math.copysign(dist,self.target-self.start); self.last=math.floor(self.pos+1e-9) if self.target>=self.start else math.ceil(self.pos-1e-9)
 class Simulator:
     def __init__(self,c,folder,rate=.18,host="127.0.0.1",port=None):
-        self.t=0; self.rng=random.Random(c['seed']); self.cars=[Car(e) for e in c['building']['elevators']]; self.algorithm=RemoteAllocator(c,host,port); self.generator=CsvGenerator(c,folder/'requests.csv',rate); self.waiting={}; self.events=[]; self.folder=folder; self.done=False
+        self.t=0; self.rng=random.Random(c['seed']); self.cars=[Car(e) for e in c['building']['elevators']]; self.algorithm=RemoteAllocator(c,host,port); self.generator=CsvGenerator(c,folder/'requests.csv',rate); self.waiting={}; self.events=[]; self.folder=folder; self.done=False; self.total_wait_s=0.0; self.picked_up=0
     def log(self,r,i,event,floor,at=None):
         row=dict(r,time_s=r['time_s'] if event=='ASSIGN' else (self.t if at is None else at),elevator_id=i,event=event,floor=floor); validate('OutputCsvRow',row); self.events.append(row)
+        if event=='PICKUP':
+            self.total_wait_s += row['time_s'] - r['time_s']
+            self.picked_up += 1
+    @property
+    def average_waiting_time(self):
+        return self.total_wait_s / self.picked_up if self.picked_up else None
     def state(self,c):
         s=dict(elevator_id=c.id,time_s=self.t,floor=c.last,queue=[p[0] for p in c.plan],persons=len(c.on),load_kg=len(c.on)*min(75,c.e['max_weight_kg'])); self.algorithm.update(s)
     def stop(self):
@@ -50,4 +56,10 @@ class Simulator:
         if not self.generator.active and not self.waiting and all(c.phase=='idle' and not c.on for c in self.cars):
             with open(self.folder/'output.csv','w',newline='',encoding='utf-8') as f:
                 w=csv.DictWriter(f,OUTPUT_FIELDS); w.writeheader(); w.writerows(sorted(self.events,key=lambda r:r['time_s']))
+            with open(self.folder/'benchmark.json','w',encoding='utf-8') as f:
+                json.dump(dict(average_waiting_time_s=self.average_waiting_time,
+                               passengers_picked_up=self.picked_up,
+                               total_waiting_time_s=self.total_wait_s,
+                               simulation_duration_s=self.t),f,indent=2)
+                f.write('\n')
             self.done=True; self.algorithm.close()

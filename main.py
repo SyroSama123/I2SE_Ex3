@@ -2,14 +2,18 @@ import argparse, tkinter as tk
 from pathlib import Path
 from shared.common import load,floors,ROOT
 from simulator.simulator import Simulator
+from simulator.sessions import create_session
 p=argparse.ArgumentParser(); p.add_argument('--config',default=ROOT/'config'/'config.json'); p.add_argument('--output',default='run'); p.add_argument('--rate',type=float,default=.18); p.add_argument('--headless',type=float); p.add_argument('--allocator-host',default='127.0.0.1'); p.add_argument('--allocator-port',type=int); args=p.parse_args()
 if args.rate<=0:p.error('rate must be positive')
-folder=Path(args.output); folder.mkdir(parents=True,exist_ok=True); config=load(args.config); sim=Simulator(config,folder,args.rate,args.allocator_host,args.allocator_port)
+config=load(args.config); folder=create_session(Path(args.output)); sim=Simulator(config,folder,args.rate,args.allocator_host,args.allocator_port)
+def format_awt(value):
+    return 'N/A' if value is None else f'{value:.2f}s'
+
 if args.headless is not None:
     while sim.t<args.headless:sim.step()
     sim.stop()
     while not sim.done:sim.step()
-    print(f'Completed at {sim.t:.2f}s; {len(sim.events)//3} passengers'); raise SystemExit
+    print(f'Completed at {sim.t:.2f}s; {sim.picked_up} passengers; AWT: {format_awt(sim.average_waiting_time)}; results: {folder}'); raise SystemExit
 # UI palette: muted colors and a dark canvas.
 BG = '#171b22'
 PANEL = '#222833'
@@ -38,6 +42,8 @@ tk.Button(bar, text='Stop requests & drain', command=sim.stop, bg='#384353',
           relief='flat', padx=12, pady=6).pack(side='left')
 status = tk.Label(root, bg=BG, fg=TEXT, pady=8)
 status.pack(fill='x')
+awt = tk.Label(root, bg=BG, fg='#69b39a', font=('Arial', 13, 'bold'), pady=4)
+awt.pack(fill='x')
 canvas = tk.Canvas(root, bg=BG, highlightthickness=0)
 canvas.pack(fill='both', expand=True)
 fs = floors(config['building']['floors'])
@@ -61,6 +67,7 @@ def tick():
         while accumulator >= .05:
             sim.step()
             accumulator -= .05
+    awt.config(text=f'Average Waiting Time: {format_awt(sim.average_waiting_time)} | Picked up: {sim.picked_up}')
     canvas.delete('all')
     w, h = canvas.winfo_width(), canvas.winfo_height()
     if w < 100 or h < 100:
@@ -102,7 +109,7 @@ def tick():
             yy = y(f)-dy/2
             canvas.create_oval(x, yy-4, x+8, yy+4, fill=MUTED, outline='')
             canvas.create_text(x+15, yy, text=str(r['dst']), font=('Arial', 8), fill=TEXT)
-    status.config(text=f'Time {sim.t:.1f}s | Waiting {len(sim.waiting)} | Onboard {sum(len(c.on) for c in sim.cars)} | '+('Finished: output.csv saved' if sim.done else 'Generating' if sim.generator.active else 'Draining'))
+    status.config(text=f'Time {sim.t:.1f}s | Waiting {len(sim.waiting)} | Onboard {sum(len(c.on) for c in sim.cars)} | '+(f'Finished: results saved in {folder.name}' if sim.done else 'Generating' if sim.generator.active else 'Draining'))
     root.after(30, tick)
 
 def close():

@@ -2,7 +2,7 @@
 
 Python 3.10+; install `python -m pip install -r requirements.txt`, then run `python main.py`. Tkinter is needed for GUI only (Fedora: `sudo dnf install python3-tkinter`). Headless: `python main.py --headless 120 --output run`.
 
-Three independent processes: `simulator/`, `request_generator/`, `allocation_algorithm/`. The simulator launches the other two automatically, using local TCP. The generator flushes requests.csv before acknowledging each clock advance; the simulator reads newly appended CSV rows. All components use simulated seconds. Stop requests & drain closes the generator and finishes all scheduled trips before writing output.csv. Passengers share a neutral waiting area with destination labels; internal final assignments remain as required by the contract.
+Three independent processes: `simulator/`, `request_generator/`, `allocation_algorithm/`. The simulator launches the other two automatically, using local TCP. The generator flushes requests.csv before acknowledging each clock advance; the simulator reads newly appended CSV rows. All components use simulated seconds. Stop requests & drain closes the generator and finishes all scheduled trips before writing output.csv and benchmark.json. Passengers share a neutral waiting area with destination labels; internal final assignments remain as required by the contract.
 
 ## ESP32 migration
 Run `python -m allocation_algorithm.allocator_server --port 8765` in one terminal and `python main.py --allocator-host 127.0.0.1 --allocator-port 8765` in another. Later replace the server with ESP32 firmware and use its WiFi IP address. The current server binds localhost only. No firmware is included.
@@ -22,4 +22,10 @@ Original contract (`docs/CONTRACT.md`) and schema (`shared/elevator-contract.sch
 - `shared/`: contract validation and TCP transport.
 - `config/config.json`: building configuration.
 - `docs/`: original contract.
-- `run/`: generated CSV files (created at runtime).
+- `run/`: numbered session directories (created at runtime).
+
+## Benchmarking and session results
+
+Each launch creates a fresh `session_1`, `session_2`, etc. inside `run/` (or the directory supplied with `--output`). Existing results are never overwritten. Each completed session contains `requests.csv`, `output.csv`, and `benchmark.json`.
+
+Average Waiting Time (AWT) is the arithmetic mean of pickup time minus request time, in simulated seconds, over passengers already picked up. The GUI updates this counter at pickup; it displays N/A before the first pickup. The final benchmark stores the unrounded AWT, pickup count, total waiting time and simulation duration. A completed session with no pickups records JSON null for AWT. Use Stop requests & drain to finalize results; closing the window early leaves an incomplete session with no final benchmark or output CSV. Headless runs finalize automatically.
