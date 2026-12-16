@@ -23,12 +23,12 @@ def main():
             if op=='config':
                 validate('SimulationConfig',d); call('select',args.algorithm); call('reset')
                 for e in d['building']['elevators']:
-                    fs=floors(e['floors']); call('add',encode(e['id']),e['initial_floor'],min(e['max_persons'],max(1,int(e['max_weight_kg']//75))),e['max_speed_floors_per_s'],len(fs),*fs)
+                    fs=floors(e['floors']); call('add',encode(e['id']),e['initial_floor'],min(e['max_persons'],max(1,int(e['max_weight_kg']//75))),e['max_speed_floors_per_s'],e['acceleration_floors_per_s2'],e['door_open_s']+e['door_close_s'],e['boarding_time_s']['mean'],len(fs),*fs)
             elif op=='algorithm': return args.algorithm
             elif op=='dynamic_boarding': return next(call(op))=='1'
             elif op=='request':
                 validate('Request',d); return dict(request_id=d['request_id'],elevator_id=decode(next(call(op,encode(d['request_id']),d['time_s'],d['src'],d['dst']))))
-            elif op=='state': call(op,encode(d['elevator_id']),d['floor'])
+            elif op=='state': call(op,encode(d['elevator_id']),d['floor'],len(d['queue']))
             elif op=='complete': call(op,encode(d['elevator_id']),*[encode(r['request_id']) for r in d['requests']])
             elif op=='plan':
                 it=call(op,encode(d)); return [[int(next(it)),jobs(it),jobs(it)] for _ in range(int(next(it)))]

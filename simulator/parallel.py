@@ -1,5 +1,5 @@
 """Lockstep comparison with one request generator and independent allocators."""
-import csv
+import csv, json
 from shared.common import REQUEST_FIELDS
 from simulator.interfaces import CsvGenerator
 from simulator.simulator import Simulator
@@ -30,6 +30,8 @@ class Feed:
 class Comparison:
     def __init__(self, config, folder, names, rate, host, port, optimize_esp32=False):
         self.simulators = []
+        self.folder = folder
+        self.report_written = False
         self.feeds = []
         self.time = 0
         self.source = CsvGenerator(config, folder/'requests.csv', rate)
@@ -56,6 +58,8 @@ class Comparison:
             for feed in self.feeds: feed.publish(batch)
         for sim in self.simulators:
             if not sim.done: sim.step(dt)
+        if self.done and len(self.simulators)>1 and not self.report_written:
+            self.write_benchmark()
 
     def stop(self):
         self.source.stop()
@@ -65,3 +69,16 @@ class Comparison:
         self.stop()
         for sim in self.simulators:
             if not sim.done: sim.algorithm.close()
+
+    def write_benchmark(self):
+        results = {s.folder.name: json.loads((s.folder/'benchmark.json').read_text(encoding='utf-8')) for s in self.simulators}
+        metrics = ['total_journey_time_s','average_waiting_time_s','maximum_waiting_time_s','p95_waiting_time_s','average_riding_time_s','average_journey_time_s','simulation_duration_s']
+        rankings = {m: sorted((n for n,r in results.items() if r.get(m) is not None), key=lambda n:(results[n][m],n)) for m in metrics}
+        baseline = results.get('alg_1', {})
+        improvements = {n:{m:100*(baseline[m]-r[m])/baseline[m] for m in metrics if baseline.get(m) and r.get(m) is not None} for n,r in results.items()} if baseline else {}
+        report = dict(completed=True, algorithms=results, rankings=rankings, best={m:ns[0] if ns else None for m,ns in rankings.items()}, improvement_vs_alg_1_percent=improvements)
+        path = self.folder/'benchmark.json'
+        temp = path.with_suffix('.tmp')
+        temp.write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
+        temp.replace(path)
+        self.report_written = True

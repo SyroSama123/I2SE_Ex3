@@ -15,6 +15,9 @@ class Simulator:
         self.t=0; self.rng=random.Random(c['seed']); self.cars=[Car(e) for e in c['building']['elevators']]; self.algorithm=RemoteAllocator(c,host,port,algorithm,select_remote=bool(port is not None and optimize_esp32)); self.algorithm_name=algorithm if port is None else f"external:{host}:{port}"; self.generator=generator if generator is not None else CsvGenerator(c,folder/'requests.csv',rate); self.waiting={}; self.events=[]; self.folder=folder; self.done=False; self.total_wait_s=0.0; self.picked_up=0; self.dynamic_boarding = self.algorithm.client.call("dynamic_boarding")
         # Only the known ESP32 alg_1 implementation uses floor-only state and demand-driven plans.
         self.optimize_esp32 = optimize_esp32
+        self.standby = algorithm.startswith("alg_standby_")
+        self.advanced = self.standby or algorithm in ("alg_eta", "alg_insertion")
+        self.last_sent_queue = {c.id: 0 for c in self.cars}
         self.last_sent_floor = {c.id: c.last for c in self.cars}
         self.empty_plans = set()
         self.pickup_times = {}
@@ -35,10 +38,11 @@ class Simulator:
     def average_waiting_time(self):
         return self.total_wait_s / self.picked_up if self.picked_up else None
     def state(self,c):
-        if self.optimize_esp32 and self.last_sent_floor[c.id] == c.last:
+        if self.optimize_esp32 and self.last_sent_floor[c.id] == c.last and (not self.advanced or self.last_sent_queue[c.id] == len(c.plan)):
             return
         s=dict(elevator_id=c.id,time_s=self.t,floor=c.last,queue=[p[0] for p in c.plan],persons=len(c.on),load_kg=len(c.on)*min(75,c.e['max_weight_kg'])); self.algorithm.update(s)
         self.last_sent_floor[c.id] = c.last
+        self.last_sent_queue[c.id] = len(c.plan)
     def stop(self):
         if self.generator.active:self.generator.stop()
     def step(self,dt=.05):
@@ -47,8 +51,9 @@ class Simulator:
         for r in self.generator.advance(self.t):
             validate('Request',r); response=self.algorithm.allocate(r); validate('Response',response); i=response['elevator_id']; self.waiting[r['request_id']]=(r,i); self.log(r,i,'ASSIGN',r['src'])
             self.empty_plans.discard(i)
+            if self.standby: self.empty_plans.clear()
         for c in self.cars:
-            if c.phase=='idle' and (not self.dynamic_boarding or self.generator.active or self.waiting or any(car.on for car in self.cars)):
+            if c.phase=='idle' and (not self.standby or self.generator.active or self.waiting) and (not self.dynamic_boarding or self.generator.active or self.waiting or any(car.on for car in self.cars)):
                 if not self.optimize_esp32 or c.id not in self.empty_plans:
                     c.plan=self.algorithm.plan(c.id)
                     if c.plan:c.move(self.t)

@@ -13,7 +13,7 @@ On Linux use `python3` instead of `py`. Rebuild after changing the C++ core. The
 
 ## Algorithms
 
-`alg_1`, `alg_linear`, `alg_nearest`, `alg_scan`, `alg_look`. The native core and discovery registry define the supported algorithms. `py main.py` opens the selector. `py main.py alg_1 alg_look` compares two algorithms. `py main.py all --headless 300` compares all, with a shared request stream and independent simulation states. `--rate 0.5` changes arrivals per second; `--config PATH` selects a building. Stop requests and drain to finalize results under `sessions/`. The maximum number of parallel local sessions is configured in `config/simulator.json`.
+`alg_1`, `alg_linear`, `alg_nearest`, `alg_scan`, `alg_look`, `alg_eta`, `alg_insertion`, `alg_standby_greedy`, `alg_standby_linear`, `alg_standby_exp`, `alg_standby_quadratic`. The native core and discovery registry define the supported algorithms. `py main.py` opens the selector. `py main.py alg_1 alg_look` compares two algorithms. `py main.py all --headless 300` compares up to the configured limit (10 by default), with a shared request stream and independent simulation states. `--rate 0.5` changes arrivals per second; `--config PATH` selects a building. Stop requests and drain to finalize results under `sessions/`. The maximum number of parallel local sessions is configured in `config/simulator.json`.
 
 ## ESP32
 
@@ -31,8 +31,10 @@ From the project root, with the actual board IP:
 py main.py alg_look --esp32 192.168.1.222
 ```
 
-All five algorithms are selectable without reflashing after this firmware update. One ESP32 session at a time; parallel comparisons remain local. The board receives `select` before `config`, and reports whether dynamic boarding is supported. The existing JSON contract payloads are unchanged. The current algorithms only use last-passed floor updates, so ESP32 mode filters duplicate states and caches empty plans until assignment. Future algorithms must revisit this policy. Wi-Fi power saving is disabled; optional `set ELEVATOR_RPC_PROFILE=1` reports RPC timings on Windows CMD.
+All eleven algorithms are selectable without reflashing after this firmware update. One ESP32 session at a time; parallel comparisons remain local. The board receives `select` before `config`, and reports whether dynamic boarding is supported. The existing JSON contract payloads are unchanged. ESP32 mode filters duplicate floor updates; advanced algorithms also track remaining route length. Standby empty-plan caches are invalidated on every new request. Wi-Fi power saving is disabled; optional `set ELEVATOR_RPC_PROFILE=1` reports RPC timings on Windows CMD.
 
 ## Tests
 
 After building the native executable, run `py -m unittest discover -s tests -v`. See `docs/CONTRACT.md`, `docs/Benchmarking_Methodology.md`, and `docs/algorithms/`. SCAN turnaround stops currently open doors. Passenger weight is modeled as 75 kg capped by car capacity, as before. No physical ESP32 validation is included in this release.
+
+Parallel sessions write a root `benchmark.json` after all algorithms finish, containing individual metrics, rankings, best algorithms and improvements against alg_1 when present. See `docs/algorithms/advanced.md`.
