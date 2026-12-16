@@ -6,7 +6,11 @@ from simulator.simulator import Simulator
 from simulator.sessions import create_session
 from simulator.parallel import Comparison
 import json
-p=argparse.ArgumentParser(); p.add_argument('--config',default=ROOT/'config'/'config.json'); p.add_argument('--output',default='sessions'); p.add_argument('--rate',type=float,default=.18); p.add_argument('--headless',type=float); p.add_argument('--allocator-host',default='127.0.0.1'); p.add_argument('--allocator-port',type=int); p.add_argument("--algorithm", choices=available_algorithms()); p.add_argument("algorithms", nargs="*", choices=None); args=p.parse_args()
+p=argparse.ArgumentParser(); p.add_argument('--config',default=ROOT/'config'/'config.json'); p.add_argument('--output',default='sessions'); p.add_argument('--rate',type=float,default=.18); p.add_argument('--headless',type=float); p.add_argument('--allocator-host',default='127.0.0.1'); p.add_argument('--allocator-port',type=int); p.add_argument("--algorithm", choices=available_algorithms()); p.add_argument("algorithms", nargs="*", choices=None); p.add_argument("--esp32", metavar="IP", help="Run alg_1 on ESP32 at this IP"); args=p.parse_args()
+if args.esp32:
+    if args.allocator_port is not None: p.error("Use --esp32 or --allocator-port, not both")
+    if args.algorithms not in ([], ["alg_1"]) or args.algorithm not in (None,"alg_1"): p.error("ESP32 firmware currently supports alg_1 only")
+    args.allocator_host=args.esp32; args.allocator_port=8765; args.algorithms=[]; args.algorithm=None
 if args.rate<=0:p.error('rate must be positive')
 config=load(args.config)
 limit=json.loads((ROOT/"config"/"simulator.json").read_text())["max_parallel_algorithms"]
@@ -39,10 +43,22 @@ if args.headless is None:
         dialog.title('Select allocation algorithm')
         dialog.configure(bg='#171b22', padx=24, pady=20)
         tk.Label(dialog, text='Choose an allocation algorithm', bg='#171b22', fg='#d4dbe5', font=('Arial', 14, 'bold')).pack(pady=(0, 14))
+        platform = tk.StringVar(value="PC")
+        ttk.Combobox(dialog, textvariable=platform, values=["PC", "ESP32"], state="readonly").pack(pady=4)
+        ip = tk.StringVar()
+        tk.Label(dialog, text="ESP32 IP (ESP32 mode only)", bg="#171b22", fg="#d4dbe5").pack()
+        ttk.Entry(dialog, textvariable=ip).pack(pady=4)
         selected = tk.StringVar(value=available_algorithms()[0])
         ttk.Combobox(dialog, textvariable=selected, values=available_algorithms(), state='readonly', width=30).pack(pady=8)
         def start():
             global algorithm
+            if platform.get() == "ESP32":
+                from tkinter import messagebox
+                if not ip.get().strip():
+                    messagebox.showerror("ESP32", "Enter the ESP32 IP address", parent=dialog); return
+                if selected.get() != "alg_1":
+                    messagebox.showerror("ESP32", "Firmware currently supports alg_1 only", parent=dialog); return
+                args.esp32=ip.get().strip(); args.allocator_host=args.esp32; args.allocator_port=8765
             algorithm = selected.get()
             dialog.destroy()
         ttk.Button(dialog, text='Start simulation', command=start).pack(pady=10)
@@ -58,6 +74,8 @@ folder=create_session(Path(args.output))
 names = args.algorithms or [algorithm]
 comparison = Comparison(config, folder, names, args.rate, args.allocator_host, args.allocator_port)
 sims = comparison.simulators
+if args.esp32:
+    for sim in sims: sim.algorithm_name = "alg_1 (ESP32)"
 
 def format_awt(value):
     return 'N/A' if value is None else f'{value:.2f}s'
@@ -149,7 +167,7 @@ def make_view(sim, window):
     window.configure(bg=BG)
     bar = tk.Frame(window, bg=PANEL, padx=12, pady=8)
     bar.pack(fill='x')
-    tk.Label(bar, text=f'Algorithm: {sim.algorithm_name}' if args.allocator_port is None else 'Algorithm: external allocator',
+    tk.Label(bar, text=f'Algorithm: {sim.algorithm_name}' if args.allocator_port is None or args.esp32 else 'Algorithm: external allocator',
              bg=PANEL, fg='#a8c7fa', font=('Arial', 11, 'bold')).pack(side='right', padx=(12, 0))
     tk.Label(bar, text='Speed', bg=PANEL, fg=TEXT).pack(side='left')
     tk.Scale(bar, from_=.25, to=16, resolution=.25, orient='horizontal',

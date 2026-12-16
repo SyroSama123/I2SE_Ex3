@@ -72,3 +72,21 @@ own simulation time. After completion, closing the main window exits the app.
 A comparison creates `sessions/session_x/requests.csv` and one subdirectory per
 algorithm containing an identical `requests.csv`, its own `output.csv`, and
 `benchmark.json`. Single runs retain the original flat session layout.
+
+## ESP32-S3-Zero allocation mode
+
+The simulator and request generator remain on the PC. The ESP32 firmware ports
+`alg_1` and implements the existing newline-delimited JSON RPC on TCP port 8765.
+Open `esp32/` as a PlatformIO project in VS Code. Copy
+`include/wifi_credentials.example.h` to `include/wifi_credentials.h`, enter your
+2.4 GHz Wi-Fi credentials, upload, and read the IP in the 115200 baud monitor.
+The credentials file is ignored by Git. Use a trusted local network; RPC is
+not authenticated or encrypted.
+
+Run `python main.py alg_1 --esp32 192.168.1.105` (replace the IP), or choose
+ESP32 in the startup dialog and enter its IP. For headless operation append
+`--headless 120`. PC mode remains `python main.py alg_1` or `python main.py all`.
+Only alg_1 is currently implemented in firmware; one ESP32 session at a time.
+Mixed PC/ESP32 parallel comparisons are not yet supported. Building configuration
+is received at runtime; available memory and the 64 KiB RPC line limit constrain
+maximum workload. The firmware requires physical-board build and testing.
