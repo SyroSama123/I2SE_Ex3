@@ -2,8 +2,10 @@ import csv
 from shared.transport import Client
 from shared.common import validate, floors
 class RemoteAllocator:
-    def __init__(self,config,host='127.0.0.1',port=None, algorithm='alg_1'):
-        self.client=Client(port,host=host,script_args=('--algorithm',algorithm)); self.client.call('config',config); self.spec={e['id']:e for e in config['building']['elevators']}
+    def __init__(self,config,host='127.0.0.1',port=None, algorithm='alg_1', select_remote=False):
+        self.client=Client(port,host=host,script_args=('--algorithm',algorithm));
+        if select_remote: self.client.call("select",algorithm)
+        self.client.call('config',config); self.spec={e['id']:e for e in config['building']['elevators']}
     def boarding(self,i,floor,t): return self.client.call("boarding",dict(elevator_id=i,floor=floor,time_s=t))
     def allocate(self,r):
         result=self.client.call('request',r); validate('Response',result)

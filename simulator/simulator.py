@@ -1,4 +1,4 @@
-import csv, json, math, random
+import csv, json, math, random, statistics
 from shared.common import OUTPUT_FIELDS,validate
 from simulator.interfaces import RemoteAllocator, CsvGenerator
 class Car:
@@ -12,16 +12,25 @@ class Car:
         self.pos=self.start+math.copysign(dist,self.target-self.start); self.last=math.floor(self.pos+1e-9) if self.target>=self.start else math.ceil(self.pos-1e-9)
 class Simulator:
     def __init__(self,c,folder,rate=.18,host="127.0.0.1",port=None, algorithm="alg_1", generator=None, optimize_esp32=False):
-        self.t=0; self.rng=random.Random(c['seed']); self.cars=[Car(e) for e in c['building']['elevators']]; self.algorithm=RemoteAllocator(c,host,port,algorithm); self.algorithm_name=algorithm if port is None else f"external:{host}:{port}"; self.generator=generator if generator is not None else CsvGenerator(c,folder/'requests.csv',rate); self.waiting={}; self.events=[]; self.folder=folder; self.done=False; self.total_wait_s=0.0; self.picked_up=0; self.dynamic_boarding = port is None and self.algorithm.client.call("dynamic_boarding")
+        self.t=0; self.rng=random.Random(c['seed']); self.cars=[Car(e) for e in c['building']['elevators']]; self.algorithm=RemoteAllocator(c,host,port,algorithm,select_remote=bool(port is not None and optimize_esp32)); self.algorithm_name=algorithm if port is None else f"external:{host}:{port}"; self.generator=generator if generator is not None else CsvGenerator(c,folder/'requests.csv',rate); self.waiting={}; self.events=[]; self.folder=folder; self.done=False; self.total_wait_s=0.0; self.picked_up=0; self.dynamic_boarding = self.algorithm.client.call("dynamic_boarding")
         # Only the known ESP32 alg_1 implementation uses floor-only state and demand-driven plans.
         self.optimize_esp32 = optimize_esp32
         self.last_sent_floor = {c.id: c.last for c in self.cars}
         self.empty_plans = set()
+        self.pickup_times = {}
+        self.wait_samples = []
+        self.ride_samples = []
+        self.journey_samples = []
     def log(self,r,i,event,floor,at=None):
         row=dict(r,time_s=r['time_s'] if event=='ASSIGN' else (self.t if at is None else at),elevator_id=i,event=event,floor=floor); validate('OutputCsvRow',row); self.events.append(row)
         if event=='PICKUP':
             self.total_wait_s += row['time_s'] - r['time_s']
             self.picked_up += 1
+            self.pickup_times[r['request_id']] = row['time_s']
+            self.wait_samples.append(row['time_s'] - r['time_s'])
+        elif event == 'DROPOFF':
+            self.ride_samples.append(row['time_s'] - self.pickup_times.pop(r['request_id']))
+            self.journey_samples.append(row['time_s'] - r['time_s'])
     @property
     def average_waiting_time(self):
         return self.total_wait_s / self.picked_up if self.picked_up else None
@@ -74,6 +83,12 @@ class Simulator:
                 json.dump(dict(algorithm=self.algorithm_name, average_waiting_time_s=self.average_waiting_time,
                                passengers_picked_up=self.picked_up,
                                total_waiting_time_s=self.total_wait_s,
-                               simulation_duration_s=self.t),f,indent=2)
+                               simulation_duration_s=self.t,
+                               passengers_dropped_off=len(self.journey_samples),
+                               average_riding_time_s=statistics.mean(self.ride_samples) if self.ride_samples else None,
+                               average_journey_time_s=statistics.mean(self.journey_samples) if self.journey_samples else None,
+                               total_journey_time_s=sum(self.journey_samples),
+                               maximum_waiting_time_s=max(self.wait_samples, default=None),
+                               p95_waiting_time_s=sorted(self.wait_samples)[math.ceil(.95*len(self.wait_samples))-1] if self.wait_samples else None),f,indent=2)
                 f.write('\n')
             self.done=True; self.algorithm.close()

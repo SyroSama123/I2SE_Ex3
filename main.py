@@ -6,11 +6,11 @@ from simulator.simulator import Simulator
 from simulator.sessions import create_session
 from simulator.parallel import Comparison
 import json
-p=argparse.ArgumentParser(); p.add_argument('--config',default=ROOT/'config'/'config.json'); p.add_argument('--output',default='sessions'); p.add_argument('--rate',type=float,default=.18); p.add_argument('--headless',type=float); p.add_argument('--allocator-host',default='127.0.0.1'); p.add_argument('--allocator-port',type=int); p.add_argument("--algorithm", choices=available_algorithms()); p.add_argument("algorithms", nargs="*", choices=None); p.add_argument("--esp32", metavar="IP", help="Run alg_1 on ESP32 at this IP"); args=p.parse_args()
+p=argparse.ArgumentParser(); p.add_argument('--config',default=ROOT/'config'/'config.json'); p.add_argument('--output',default='sessions'); p.add_argument('--rate',type=float,default=.18); p.add_argument('--headless',type=float); p.add_argument('--allocator-host',default='127.0.0.1'); p.add_argument('--allocator-port',type=int); p.add_argument("--algorithm", choices=available_algorithms()); p.add_argument("algorithms", nargs="*", choices=None); p.add_argument("--esp32", metavar="IP", help="Run selected algorithm on ESP32 at this IP"); args=p.parse_args()
 if args.esp32:
     if args.allocator_port is not None: p.error("Use --esp32 or --allocator-port, not both")
-    if args.algorithms not in ([], ["alg_1"]) or args.algorithm not in (None,"alg_1"): p.error("ESP32 firmware currently supports alg_1 only")
-    args.allocator_host=args.esp32; args.allocator_port=8765; args.algorithms=[]; args.algorithm=None
+    if len(args.algorithms)>1 or args.algorithms==["all"]: p.error("ESP32 supports one session at a time")
+    args.allocator_host=args.esp32; args.allocator_port=8765
 if args.rate<=0:p.error('rate must be positive')
 config=load(args.config)
 limit=json.loads((ROOT/"config"/"simulator.json").read_text())["max_parallel_algorithms"]
@@ -20,19 +20,19 @@ if 'all' in args.algorithms:
     if args.algorithms != ['all']: p.error("Use 'all' by itself, not with other algorithm names")
     if args.allocator_port is not None: p.error("'all' requires local allocators")
     discovered = available_algorithms()
-    if not discovered: p.error('No alg_*.py algorithms found')
+    if not discovered: p.error('No native algorithms found')
     args.algorithms = discovered[:limit]
     if len(discovered) > limit:
         print(f"Algorithm limit {limit}: running {', '.join(args.algorithms)}; skipping {', '.join(discovered[limit:])}", flush=True)
 if len(args.algorithms)>limit: p.error(f"At most {limit} algorithms allowed")
 if len(set(args.algorithms))!=len(args.algorithms): p.error("Duplicate algorithms are not allowed")
 if any(a not in available_algorithms() for a in args.algorithms): p.error("Unknown algorithm; available: "+", ".join(available_algorithms()))
-if args.allocator_port is not None and args.algorithms: p.error("Positional algorithms require local allocators")
-if args.allocator_port is not None and args.algorithm is not None:
+if args.allocator_port is not None and not args.esp32 and args.algorithms: p.error("Positional algorithms require local allocators")
+if args.allocator_port is not None and not args.esp32 and args.algorithm is not None:
     p.error('--algorithm selects a local allocator; external servers select their own')
 algorithm = args.algorithms[0] if args.algorithms else args.algorithm
 if args.allocator_port is None and not available_algorithms():
-    p.error('No alg_*.py algorithms found')
+    p.error('No native algorithms found')
 if args.headless is None:
     import tkinter as tk
     from tkinter import ttk
@@ -56,8 +56,6 @@ if args.headless is None:
                 from tkinter import messagebox
                 if not ip.get().strip():
                     messagebox.showerror("ESP32", "Enter the ESP32 IP address", parent=dialog); return
-                if selected.get() != "alg_1":
-                    messagebox.showerror("ESP32", "Firmware currently supports alg_1 only", parent=dialog); return
                 args.esp32=ip.get().strip(); args.allocator_host=args.esp32; args.allocator_port=8765
             algorithm = selected.get()
             dialog.destroy()
@@ -75,7 +73,7 @@ names = args.algorithms or [algorithm]
 comparison = Comparison(config, folder, names, args.rate, args.allocator_host, args.allocator_port, optimize_esp32=bool(args.esp32))
 sims = comparison.simulators
 if args.esp32:
-    for sim in sims: sim.algorithm_name = "alg_1 (ESP32)"
+    for sim in sims: sim.algorithm_name = f"{algorithm} (ESP32)"
 
 def format_awt(value):
     return 'N/A' if value is None else f'{value:.2f}s'

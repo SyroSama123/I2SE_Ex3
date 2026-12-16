@@ -61,7 +61,7 @@ void startServer() {
     Serial.print("[TCP] Listening on port ");
     Serial.println(SERVER_PORT);
 
-    Serial.println("[Allocator] Algorithm: alg_1");
+    Serial.println("[Allocator] Runtime algorithm selection enabled");
     Serial.println("[System] Ready for simulator connection.");
 }
 
@@ -109,8 +109,7 @@ void handleClient(WiFiClient& client) {
                     reply["error"] = "Message too large";
                 } else if (deserializeJson(input, line)) {
                     reply["error"] = "Invalid JSON";
-                } else if (input["op"] == "algorithm") {
-                    reply["result"] = "alg_1";
+                
                 } else {
                     allocator.handle(
                         input["op"].as<const char*>(),

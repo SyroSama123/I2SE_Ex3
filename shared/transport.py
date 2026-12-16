@@ -7,7 +7,11 @@ class Client:
         self.process=None
         if port is None:
             self.process=subprocess.Popen([sys.executable,'-u','-m',script,*script_args],stdout=subprocess.PIPE,text=True,cwd=ROOT)
-            port=int(self.process.stdout.readline())
+            line=self.process.stdout.readline()
+            if not line:
+                self.process.wait(); self.process.stdout.close()
+                raise RuntimeError("Component failed to start; see error above")
+            port=int(line)
         self.sock=socket.create_connection((host,port),timeout=15)
         self.sock.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
         self.stream=self.sock.makefile('rwb')
@@ -33,6 +37,7 @@ class Client:
         self.stream.close(); self.sock.close()
         if self.process:
             self.process.wait(timeout=5)
+            self.process.stdout.close()
 
 def serve(handler,port=0):
     with socket.socket() as server:
