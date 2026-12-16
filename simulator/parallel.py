@@ -28,7 +28,7 @@ class Feed:
             self.file.close()
 
 class Comparison:
-    def __init__(self, config, folder, names, rate, host, port):
+    def __init__(self, config, folder, names, rate, host, port, optimize_esp32=False):
         self.simulators = []
         self.feeds = []
         self.time = 0
@@ -40,7 +40,7 @@ class Comparison:
                 # Single mode uses the source CSV directly, without a second writer.
                 feed = Feed(target/'requests.csv') if len(names)>1 else None
                 if feed is not None: self.feeds.append(feed)
-                self.simulators.append(Simulator(config, target, rate, host, port, name, generator=feed or self.source))
+                self.simulators.append(Simulator(config, target, rate, host, port, name, generator=feed or self.source, optimize_esp32=optimize_esp32))
         except BaseException:
             self.close()
             raise

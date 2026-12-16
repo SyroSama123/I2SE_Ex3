@@ -21,6 +21,7 @@ bool connectWiFi() {
     Serial.println(WIFI_SSID);
 
     WiFi.mode(WIFI_STA);
+    WiFi.setSleep(false);
     WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
 
     unsigned long startTime = millis();
@@ -123,8 +124,26 @@ void handleClient(WiFiClient& client) {
                     reply["error"] = "Out of memory";
                 }
 
-                serializeJson(reply, client);
-                client.print('\n');
+                // Serialize into memory first to avoid byte-sized TCP writes.
+                String response;
+                const size_t length = measureJson(reply);
+                if (!response.reserve(length + 1) ||
+                    serializeJson(reply, response) != length ||
+                    !response.concat('\n')) {
+                    client.println("{\"error\":\"Out of memory\"}");
+                } else {
+                    size_t sent = 0;
+                    while (sent < response.length()) {
+                        size_t n = client.write(
+                            reinterpret_cast<const uint8_t*>(response.c_str()) + sent,
+                            response.length() - sent);
+                        if (n == 0) {
+                            client.stop();
+                            return;
+                        }
+                        sent += n;
+                    }
+                }
 
                 line = "";
                 overflow = false;

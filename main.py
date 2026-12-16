@@ -72,7 +72,7 @@ if algorithm is None:
     algorithm = 'alg_1' if 'alg_1' in available_algorithms() else next(iter(available_algorithms()), 'alg_1')
 folder=create_session(Path(args.output))
 names = args.algorithms or [algorithm]
-comparison = Comparison(config, folder, names, args.rate, args.allocator_host, args.allocator_port)
+comparison = Comparison(config, folder, names, args.rate, args.allocator_host, args.allocator_port, optimize_esp32=bool(args.esp32))
 sims = comparison.simulators
 if args.esp32:
     for sim in sims: sim.algorithm_name = "alg_1 (ESP32)"

@@ -11,8 +11,12 @@ class Car:
         dist=.5*a*x*x if x<r else d-.5*a*(self.duration-x)**2 if x>r+self.cruise else .5*a*r*r+a*r*(x-r)
         self.pos=self.start+math.copysign(dist,self.target-self.start); self.last=math.floor(self.pos+1e-9) if self.target>=self.start else math.ceil(self.pos-1e-9)
 class Simulator:
-    def __init__(self,c,folder,rate=.18,host="127.0.0.1",port=None, algorithm="alg_1", generator=None):
+    def __init__(self,c,folder,rate=.18,host="127.0.0.1",port=None, algorithm="alg_1", generator=None, optimize_esp32=False):
         self.t=0; self.rng=random.Random(c['seed']); self.cars=[Car(e) for e in c['building']['elevators']]; self.algorithm=RemoteAllocator(c,host,port,algorithm); self.algorithm_name=algorithm if port is None else f"external:{host}:{port}"; self.generator=generator if generator is not None else CsvGenerator(c,folder/'requests.csv',rate); self.waiting={}; self.events=[]; self.folder=folder; self.done=False; self.total_wait_s=0.0; self.picked_up=0; self.dynamic_boarding = port is None and self.algorithm.client.call("dynamic_boarding")
+        # Only the known ESP32 alg_1 implementation uses floor-only state and demand-driven plans.
+        self.optimize_esp32 = optimize_esp32
+        self.last_sent_floor = {c.id: c.last for c in self.cars}
+        self.empty_plans = set()
     def log(self,r,i,event,floor,at=None):
         row=dict(r,time_s=r['time_s'] if event=='ASSIGN' else (self.t if at is None else at),elevator_id=i,event=event,floor=floor); validate('OutputCsvRow',row); self.events.append(row)
         if event=='PICKUP':
@@ -22,7 +26,10 @@ class Simulator:
     def average_waiting_time(self):
         return self.total_wait_s / self.picked_up if self.picked_up else None
     def state(self,c):
+        if self.optimize_esp32 and self.last_sent_floor[c.id] == c.last:
+            return
         s=dict(elevator_id=c.id,time_s=self.t,floor=c.last,queue=[p[0] for p in c.plan],persons=len(c.on),load_kg=len(c.on)*min(75,c.e['max_weight_kg'])); self.algorithm.update(s)
+        self.last_sent_floor[c.id] = c.last
     def stop(self):
         if self.generator.active:self.generator.stop()
     def step(self,dt=.05):
@@ -30,10 +37,13 @@ class Simulator:
         self.t+=dt
         for r in self.generator.advance(self.t):
             validate('Request',r); response=self.algorithm.allocate(r); validate('Response',response); i=response['elevator_id']; self.waiting[r['request_id']]=(r,i); self.log(r,i,'ASSIGN',r['src'])
+            self.empty_plans.discard(i)
         for c in self.cars:
             if c.phase=='idle' and (not self.dynamic_boarding or self.generator.active or self.waiting or any(car.on for car in self.cars)):
-                c.plan=self.algorithm.plan(c.id)
-                if c.plan:c.move(self.t)
+                if not self.optimize_esp32 or c.id not in self.empty_plans:
+                    c.plan=self.algorithm.plan(c.id)
+                    if c.plan:c.move(self.t)
+                    elif self.optimize_esp32:self.empty_plans.add(c.id)
             if c.phase=='moving':c.position(self.t)
             while c.phase!='idle' and c.until<=self.t+1e-9:
                 t=c.until; floor,drop,pick=c.plan[0]
@@ -48,7 +58,8 @@ class Simulator:
                     b=c.e['boarding_time_s']; c.until=t+sum(max(b['min'],self.rng.gauss(b['mean'],b['std'])) for _ in drop+pick); c.phase='boarding'
                 elif c.phase=='boarding':
                     for r in drop:c.on.remove(r)
-                    self.algorithm.complete(c.id,drop)
+                    if drop or not self.optimize_esp32:
+                        self.algorithm.complete(c.id,drop)
                     for r in pick:self.waiting.pop(r['request_id']); c.on.append(r)
                     c.phase='closing'; c.until=t+c.e['door_close_s']
                 else:

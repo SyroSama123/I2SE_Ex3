@@ -90,3 +90,17 @@ Only alg_1 is currently implemented in firmware; one ESP32 session at a time.
 Mixed PC/ESP32 parallel comparisons are not yet supported. Building configuration
 is received at runtime; available memory and the 64 KiB RPC line limit constrain
 maximum workload. The firmware requires physical-board build and testing.
+
+### ESP32 communication performance
+
+ESP32 mode (`--esp32 IP`, including the GUI selection) suppresses repeated floor-only state updates and caches empty route plans until a new assignment arrives. This is specific to the current ESP32 `alg_1` implementation; other algorithms and generic external allocators retain their normal state and planning calls. TCP_NODELAY is enabled on Python sockets; firmware buffers JSON replies and disables Wi-Fi power saving (increasing power consumption). Re-upload firmware to apply those firmware-side changes.
+
+To print per-operation RPC counts and mean round-trip times when a session closes, enable profiling in Windows CMD:
+
+```cmd
+set ELEVATOR_RPC_PROFILE=1
+py main.py alg_1 --esp32 192.168.1.222 --headless 60
+set ELEVATOR_RPC_PROFILE=
+```
+
+Replace the IP with the board's current address. The regression test (`python -m unittest discover -s tests -v`) compares the optimized call policy against the original using the local Python alg_1 implementation; physical ESP32 timing must be measured separately.
