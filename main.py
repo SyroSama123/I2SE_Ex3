@@ -1,18 +1,24 @@
 import argparse
 from allocation_algorithm.discovery import available_algorithms
 from pathlib import Path
-from shared.common import load,floors,ROOT
+from shared.common import load,floors,ROOT,validate
 from simulator.simulator import Simulator
 from simulator.sessions import create_session
 from simulator.parallel import Comparison
-import json
-p=argparse.ArgumentParser(); p.add_argument('--config',default=ROOT/'config'/'config.json'); p.add_argument('--output',default='sessions'); p.add_argument('--rate',type=float,default=.18); p.add_argument('--headless',type=float); p.add_argument('--allocator-host',default='127.0.0.1'); p.add_argument('--allocator-port',type=int); p.add_argument("--algorithm", choices=available_algorithms()); p.add_argument("algorithms", nargs="*", choices=None); p.add_argument("--esp32", metavar="IP", help="Run selected algorithm on ESP32 at this IP"); args=p.parse_args()
+import json, time
+from simulator.research import metadata, write_json
+p=argparse.ArgumentParser(); p.add_argument('--config',default=ROOT/'config'/'config.json'); p.add_argument('--output',default='sessions'); p.add_argument('--rate',type=float,default=.18); p.add_argument('--headless',type=float); p.add_argument('--allocator-host',default='127.0.0.1'); p.add_argument('--allocator-port',type=int); p.add_argument("--algorithm", choices=available_algorithms()); p.add_argument("algorithms", nargs="*", choices=None); p.add_argument("--esp32", metavar="IP", help="Run selected algorithm on ESP32 at this IP"); p.add_argument("--seed",type=int); p.add_argument("--progress-interval",type=float,default=5); args=p.parse_args()
 if args.esp32:
     if args.allocator_port is not None: p.error("Use --esp32 or --allocator-port, not both")
     if len(args.algorithms)>1 or args.algorithms==["all"]: p.error("ESP32 supports one session at a time")
     args.allocator_host=args.esp32; args.allocator_port=8765
 if args.rate<=0:p.error('rate must be positive')
 config=load(args.config)
+if args.seed is not None:
+    config["seed"]=args.seed
+    validate("SimulationConfig",config)
+if args.progress_interval < 0: p.error("progress interval must be nonnegative")
+if args.headless is not None and args.headless < 0: p.error("duration must be nonnegative")
 limit=json.loads((ROOT/"config"/"simulator.json").read_text())["max_parallel_algorithms"]
 if type(limit) is not int or limit < 1: p.error("max_parallel_algorithms must be a positive integer")
 if args.algorithms and args.algorithm: p.error("Use positional algorithms or --algorithm, not both")
@@ -71,6 +77,8 @@ if algorithm is None:
 folder=create_session(Path(args.output))
 names = args.algorithms or [algorithm]
 comparison = Comparison(config, folder, names, args.rate, args.allocator_host, args.allocator_port, optimize_esp32=bool(args.esp32))
+comparison.metadata = metadata(config,names,args.rate,args.headless,"ESP32" if args.esp32 else "external" if args.allocator_port else "PC")
+write_json(folder/"metadata.json",comparison.metadata)
 sims = comparison.simulators
 if args.esp32:
     for sim in sims: sim.algorithm_name = f"{algorithm} (ESP32)"
@@ -79,10 +87,16 @@ def format_awt(value):
     return 'N/A' if value is None else f'{value:.2f}s'
 
 if args.headless is not None:
+    started=time.monotonic(); last=started
+    def progress():
+        global last
+        now=time.monotonic()
+        if args.progress_interval and now-last>=args.progress_interval:
+            print(f"{comparison.time:.1f}s simulated | {sum(s.done for s in sims)}/{len(sims)} complete | {sum(len(s.waiting) for s in sims)} waiting across runs | {now-started:.1f}s elapsed | {'generating' if comparison.source.active else 'draining'}",flush=True); last=now
     try:
-        while comparison.time < args.headless: comparison.step()
+        while comparison.time < args.headless: comparison.step(); progress()
         comparison.stop()
-        while not comparison.done: comparison.step()
+        while not comparison.done: comparison.step(); progress()
         for sim in sims:
             print(f'{sim.algorithm_name}: Completed at {sim.t:.2f}s; {sim.picked_up} passengers; AWT: {format_awt(sim.average_waiting_time)}; results: {sim.folder}')
     finally:

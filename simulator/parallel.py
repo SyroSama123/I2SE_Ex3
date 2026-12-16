@@ -1,5 +1,6 @@
 """Lockstep comparison with one request generator and independent allocators."""
 import csv, json
+from simulator.research import write_json, tied_groups
 from shared.common import REQUEST_FIELDS
 from simulator.interfaces import CsvGenerator
 from simulator.simulator import Simulator
@@ -32,6 +33,7 @@ class Comparison:
         self.simulators = []
         self.folder = folder
         self.report_written = False
+        self.metadata = None
         self.feeds = []
         self.time = 0
         self.source = CsvGenerator(config, folder/'requests.csv', rate)
@@ -58,17 +60,25 @@ class Comparison:
             for feed in self.feeds: feed.publish(batch)
         for sim in self.simulators:
             if not sim.done: sim.step(dt)
-        if self.done and len(self.simulators)>1 and not self.report_written:
-            self.write_benchmark()
+        if self.done and not self.report_written:
+            if len(self.simulators)>1: self.write_benchmark()
+            if self.metadata is not None:
+                self.metadata["completed"]=True
+                write_json(self.folder/"metadata.json",self.metadata)
+            self.report_written=True
 
     def stop(self):
+        if self.source.active and self.metadata is not None:
+            self.metadata["actual_generation_stop_s"]=self.time
+            write_json(self.folder/"metadata.json",self.metadata)
         self.source.stop()
         for feed in self.feeds: feed.stop()
 
     def close(self):
         self.stop()
         for sim in self.simulators:
-            if not sim.done: sim.algorithm.close()
+            if not sim.done:
+                sim.close_diagnostics(); sim.algorithm.close()
 
     def write_benchmark(self):
         results = {s.folder.name: json.loads((s.folder/'benchmark.json').read_text(encoding='utf-8')) for s in self.simulators}
@@ -77,6 +87,8 @@ class Comparison:
         baseline = results.get('alg_1', {})
         improvements = {n:{m:100*(baseline[m]-r[m])/baseline[m] for m in metrics if baseline.get(m) and r.get(m) is not None} for n,r in results.items()} if baseline else {}
         report = dict(completed=True, algorithms=results, rankings=rankings, best={m:ns[0] if ns else None for m,ns in rankings.items()}, improvement_vs_alg_1_percent=improvements)
+        report["tied_rankings"] = tied_groups(results, rankings)
+        report["best_ties"] = {m:g[0] if g else [] for m,g in report["tied_rankings"].items()}
         path = self.folder/'benchmark.json'
         temp = path.with_suffix('.tmp')
         temp.write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')

@@ -16,6 +16,7 @@ class Simulator:
         # Only the known ESP32 alg_1 implementation uses floor-only state and demand-driven plans.
         self.optimize_esp32 = optimize_esp32
         self.standby = algorithm.startswith("alg_standby_")
+        self.clean_standby = algorithm in ("alg_standby_clean", "alg_standby_look")
         self.advanced = self.standby or algorithm in ("alg_eta", "alg_insertion")
         self.last_sent_queue = {c.id: 0 for c in self.cars}
         self.last_sent_floor = {c.id: c.last for c in self.cars}
@@ -24,6 +25,16 @@ class Simulator:
         self.wait_samples = []
         self.ride_samples = []
         self.journey_samples = []
+        self.diagnostics = (folder/"diagnostics.csv").open("w",newline="",encoding="utf-8")
+        self.diag = csv.writer(self.diagnostics)
+        self.diag.writerow(["time_s","elevator_id","event","position","phase","direction","onboard","assigned_waiting","route_stops","target_floor"])
+        self.diag_last = {}
+        self.diag_next = 0
+    def diagnostic(self,c,event):
+        direction = (1 if c.target>c.start else -1 if c.target<c.start else 0) if c.phase=="moving" else 0
+        self.diag.writerow([round(self.t,6),c.id,event,c.pos,c.phase,direction,len(c.on),sum(i==c.id for r,i in self.waiting.values()),len(c.plan),c.plan[0][0] if c.plan else ""])
+    def close_diagnostics(self):
+        self.diagnostics.close()
     def log(self,r,i,event,floor,at=None):
         row=dict(r,time_s=r['time_s'] if event=='ASSIGN' else (self.t if at is None else at),elevator_id=i,event=event,floor=floor); validate('OutputCsvRow',row); self.events.append(row)
         if event=='PICKUP':
@@ -53,16 +64,23 @@ class Simulator:
             self.empty_plans.discard(i)
             if self.standby: self.empty_plans.clear()
         for c in self.cars:
-            if c.phase=='idle' and (not self.standby or self.generator.active or self.waiting) and (not self.dynamic_boarding or self.generator.active or self.waiting or any(car.on for car in self.cars)):
+            if c.phase=='idle' and (not self.standby or self.generator.active or self.waiting or c.on) and (not self.dynamic_boarding or self.generator.active or self.waiting or any(car.on for car in self.cars)):
                 if not self.optimize_esp32 or c.id not in self.empty_plans:
                     c.plan=self.algorithm.plan(c.id)
-                    if c.plan:c.move(self.t)
+                    if c.plan:
+                        c.reposition = self.standby and not c.plan[0][1] and not c.plan[0][2] and (not self.dynamic_boarding or (not c.on and not any(i==c.id for r,i in self.waiting.values())))
+                        c.move(self.t)
+                        self.diagnostic(c,"standby_start" if c.reposition else "move_start")
                     elif self.optimize_esp32:self.empty_plans.add(c.id)
             if c.phase=='moving':c.position(self.t)
             while c.phase!='idle' and c.until<=self.t+1e-9:
                 t=c.until; floor,drop,pick=c.plan[0]
                 if c.phase=='moving':
-                    c.pos=c.last=floor; c.phase='opening'; c.until=t+c.e['door_open_s']
+                    c.pos=c.last=floor
+                    if self.clean_standby and c.reposition:
+                        c.plan.pop(0); c.phase='idle'; self.diagnostic(c,'standby_arrival')
+                    else:
+                        c.phase='opening'; c.until=t+c.e['door_open_s']
                 elif c.phase=='opening':
                     if self.dynamic_boarding:
                         drop,pick=self.algorithm.boarding(c.id,floor,t)
@@ -78,9 +96,15 @@ class Simulator:
                     c.phase='closing'; c.until=t+c.e['door_close_s']
                 else:
                     c.plan.pop(0)
-                    if c.plan:c.move(t)
+                    if c.plan:
+                        c.reposition=False; c.move(t)
                     else:c.phase='idle'
             self.state(c)
+            signature=(c.phase,len(c.on),c.plan[0][0] if c.plan else None)
+            if self.diag_last.get(c.id)!=signature:
+                self.diagnostic(c,"change"); self.diag_last[c.id]=signature
+            elif self.t>=self.diag_next: self.diagnostic(c,"sample")
+        if self.t>=self.diag_next: self.diag_next=self.t+1
         if not self.generator.active and not self.waiting and all(c.phase=='idle' and not c.on for c in self.cars):
             with open(self.folder/'output.csv','w',newline='',encoding='utf-8') as f:
                 w=csv.DictWriter(f,OUTPUT_FIELDS); w.writeheader(); w.writerows(sorted(self.events,key=lambda r:r['time_s']))
@@ -96,4 +120,5 @@ class Simulator:
                                maximum_waiting_time_s=max(self.wait_samples, default=None),
                                p95_waiting_time_s=sorted(self.wait_samples)[math.ceil(.95*len(self.wait_samples))-1] if self.wait_samples else None),f,indent=2)
                 f.write('\n')
+            self.close_diagnostics()
             self.done=True; self.algorithm.close()
