@@ -2,5 +2,100 @@
 #include <iostream>
 #include <sstream>
 #include <iomanip>
-void jobs(const std::vector<Job>& js){std::cout<<js.size();for(auto& j:js)std::cout<<' '<<std::quoted(j.id)<<' '<<j.time<<' '<<j.src<<' '<<j.dst;}
-int main(){Core c;std::string line;std::cout<<std::setprecision(17);while(std::getline(std::cin,line)){std::istringstream in(line);std::string op,id;in>>op;try{if(op=="select"){in>>std::quoted(id);if(!c.select(id))throw std::runtime_error("Unknown algorithm");}else if(op=="reset")c.reset();else if(op=="add"){Elevator e;int n,f;in>>std::quoted(e.id)>>e.floor>>e.cap>>e.speed>>e.accel>>e.doors>>e.handling>>n;while(n-- >0){in>>f;e.served.push_back(f);}if(!c.add(e))throw std::runtime_error("Invalid elevator");}else if(op=="request"){Job j;in>>std::quoted(j.id)>>j.time>>j.src>>j.dst;auto e=c.assign(j);if(!e)throw std::runtime_error("No compatible elevator");std::cout<<"ok "<<std::quoted(e->id)<<std::endl;continue;}else if(op=="dynamic_boarding"){std::cout<<"ok "<<c.dynamic()<<std::endl;continue;}else{in>>std::quoted(id);auto e=c.find(id);if(!e)throw std::runtime_error("Unknown elevator");if(op=="state"){int floor;size_t remaining;in>>floor>>remaining;c.state(*e,floor,remaining);}else if(op=="complete"){while(in>>std::quoted(id))c.complete(*e,id);}else if(op=="plan"){auto p=c.plan(*e);std::cout<<"ok "<<p.size();for(auto& s:p){std::cout<<' '<<s.floor<<' ';jobs(s.drop);std::cout<<' ';jobs(s.pick);}std::cout<<std::endl;continue;}else if(op=="boarding"){int f;double t;in>>f>>t;auto s=c.boarding(*e,f,t);std::cout<<"ok ";jobs(s.drop);std::cout<<' ';jobs(s.pick);std::cout<<std::endl;continue;}else throw std::runtime_error("Unknown operation");}std::cout<<"ok"<<std::endl;}catch(const std::exception& e){std::cout<<"error "<<e.what()<<std::endl;}}}
+#include <stdexcept>
+
+void write_jobs(const std::vector<Job>& jobs) {
+    std::cout << jobs.size();
+    for (const auto& job : jobs) {
+        std::cout << ' ' << std::quoted(job.id) << ' ' << job.time
+                  << ' ' << job.src << ' ' << job.dst;
+    }
+}
+
+int main() {
+    Core core;
+    std::string line;
+    std::cout << std::setprecision(17);
+
+    while (std::getline(std::cin, line)) {
+        std::istringstream input(line);
+        std::string op, id;
+        input >> op;
+        try {
+            if (op == "select") {
+                input >> std::quoted(id);
+                if (!core.select(id)) throw std::runtime_error("Unknown algorithm");
+            } else if (op == "reset") {
+                core.reset();
+            } else if (op == "add") {
+                Elevator car;
+                int count, floor;
+                input >> std::quoted(car.id) >> car.floor >> car.cap >> car.speed
+                      >> car.accel >> car.doors >> car.handling >> count;
+                while (count-- > 0) {
+                    input >> floor;
+                    car.served.push_back(floor);
+                }
+                if (!core.add(car)) throw std::runtime_error("Invalid elevator");
+            } else if (op == "request") {
+                Job job;
+                input >> std::quoted(job.id) >> job.time >> job.src >> job.dst;
+                const auto car = core.assign(job);
+                if (!car) throw std::runtime_error("No compatible elevator");
+                std::cout << "ok " << std::quoted(car->id) << std::endl;
+                continue;
+            } else if (op == "dynamic_boarding") {
+                std::cout << "ok " << core.dynamic() << std::endl;
+                continue;
+            } else if (op == "policy_stats") {
+                std::cout << "ok " << core.elevators().size();
+                for (const auto& car : core.elevators()) {
+                    std::cout << ' ' << std::quoted(car.id)
+                              << ' ' << car.insertion_decisions << ' ' << car.look_decisions;
+                }
+                std::cout << std::endl;
+                continue;
+            } else {
+                input >> std::quoted(id);
+                auto car = core.find(id);
+                if (!car) throw std::runtime_error("Unknown elevator");
+
+                if (op == "state") {
+                    int floor;
+                    size_t remaining;
+                    input >> floor >> remaining;
+                    core.state(*car, floor, remaining);
+                } else if (op == "complete") {
+                    while (input >> std::quoted(id)) core.complete(*car, id);
+                } else if (op == "plan") {
+                    auto route = core.plan(*car);
+                    std::cout << "ok " << route.size();
+                    for (const auto& stop : route) {
+                        std::cout << ' ' << stop.floor << ' ';
+                        write_jobs(stop.drop);
+                        std::cout << ' ';
+                        write_jobs(stop.pick);
+                    }
+                    std::cout << std::endl;
+                    continue;
+                } else if (op == "boarding") {
+                    int floor;
+                    double time;
+                    input >> floor >> time;
+                    auto stop = core.boarding(*car, floor, time);
+                    std::cout << "ok ";
+                    write_jobs(stop.drop);
+                    std::cout << ' ';
+                    write_jobs(stop.pick);
+                    std::cout << std::endl;
+                    continue;
+                } else {
+                    throw std::runtime_error("Unknown operation");
+                }
+            }
+            std::cout << "ok" << std::endl;
+        } catch (const std::exception& error) {
+            std::cout << "error " << error.what() << std::endl;
+        }
+    }
+}

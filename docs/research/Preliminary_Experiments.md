@@ -25,4 +25,4 @@ One possible explanation is that directional routing allows more passengers to s
 
 Compare the original quadratic standby mode with the new door-free ETA standby mode, and compare LOOK with the new LOOK standby mode. The latter changes both idle repositioning and its interaction with directional service. Use the same configuration, duration, rate and seed within each comparison. Repeat at each rate with several seeds, retaining all runs rather than selecting only favorable outcomes. Record the executable and firmware revision used; source hashes alone cannot prove which binary was executed.
 
-Adaptive scheduling remains a research proposal. Switching between insertion and LOOK requires preserving outstanding passenger assignments and route state, and should not be implemented by simply changing the algorithm name mid-run.
+These preliminary experiments motivated the later adaptive scheduling work. See [Learning experiments](Learning_Experiments.md) and [Adaptive scheduling](../algorithms/adaptive.md) for the subsequent implementation and separate evaluation.

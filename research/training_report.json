@@ -1,0 +1,60 @@
+{
+  "method": "supervised policy selection from deterministic snapshot rollouts",
+  "architecture": [
+    12,
+    16,
+    8,
+    1
+  ],
+  "parameters": 353,
+  "inputs": [
+    "waiting_to_capacity",
+    "onboard_fraction",
+    "waiting_count",
+    "pickup_at_current_floor",
+    "direction_agreement",
+    "mean_pickup_distance",
+    "mean_trip_distance",
+    "oldest_source_cluster",
+    "oldest_wait",
+    "mean_dropoff_distance",
+    "travel_to_door_ratio",
+    "capacity"
+  ],
+  "seed": 2027,
+  "validation_seed": 2028,
+  "test_seed": 2029,
+  "epochs": 100,
+  "selected_epoch": 80,
+  "numpy_version": "2.3.5",
+  "teacher_source_sha256": "456ca4fc8c5436ecb3db2ad045c36e58c525c56c3d840f7e30c3ce0304e37cec",
+  "scheduler_source_sha256": "24775387734fc4e67a4eb4400c40f182dbbe27f5aaf7e41b6677854c85a5c1fc",
+  "model_sha256": "13ecc4c21bf3534c700a21bc9baac194c82b499ee50ad807aac0f6eb36f88ac7",
+  "training": {
+    "samples": 6000,
+    "non_tied_samples": 5026,
+    "accuracy_non_tied": 0.7526860326303223,
+    "insertion_selection_rate": 0.745,
+    "excess_cost_percent": 1.8907122420567959,
+    "always_insertion_excess_cost_percent": 5.2228906469311,
+    "always_look_excess_cost_percent": 4.591513329940504
+  },
+  "validation": {
+    "samples": 1500,
+    "non_tied_samples": 1252,
+    "accuracy_non_tied": 0.7228434504792333,
+    "insertion_selection_rate": 0.732,
+    "excess_cost_percent": 1.9512654965214964,
+    "always_insertion_excess_cost_percent": 5.094950189488799,
+    "always_look_excess_cost_percent": 4.578750139488695
+  },
+  "test": {
+    "samples": 1500,
+    "non_tied_samples": 1242,
+    "accuracy_non_tied": 0.7310789049919485,
+    "insertion_selection_rate": 0.7626666666666667,
+    "excess_cost_percent": 2.135795220332473,
+    "always_insertion_excess_cost_percent": 5.073066967932355,
+    "always_look_excess_cost_percent": 4.634824686288191
+  }
+}

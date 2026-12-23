@@ -1,0 +1,452 @@
+{
+  "purpose": "Exploratory simulator smoke test; not a multi-seed evaluation",
+  "metadata": {
+    "created_utc": "2026-12-23T17:28:18.020380+00:00",
+    "config": {
+      "seed": 42,
+      "building": {
+        "name": "Ariel Tower",
+        "address": "1 Science Park, Ariel",
+        "floors": {
+          "min": -2,
+          "max": 20
+        },
+        "metadata": {
+          "building_type": "office",
+          "lobby_floor": 0,
+          "occupants": 900,
+          "timezone": "Asia/Jerusalem"
+        },
+        "elevators": [
+          {
+            "id": "E1",
+            "floors": {
+              "min": -2,
+              "max": 20
+            },
+            "initial_floor": 0,
+            "max_weight_kg": 1000,
+            "max_persons": 13,
+            "door_open_s": 2.0,
+            "door_close_s": 2.5,
+            "max_speed_floors_per_s": 0.8,
+            "acceleration_floors_per_s2": 0.3,
+            "boarding_time_s": {
+              "mean": 1.2,
+              "std": 0.3,
+              "min": 0.3
+            }
+          },
+          {
+            "id": "E2",
+            "floors": {
+              "min": -2,
+              "max": 20
+            },
+            "initial_floor": 10,
+            "max_weight_kg": 1600,
+            "max_persons": 20,
+            "door_open_s": 1.8,
+            "door_close_s": 2.2,
+            "max_speed_floors_per_s": 1.2,
+            "acceleration_floors_per_s2": 0.4,
+            "boarding_time_s": {
+              "mean": 1.0,
+              "std": 0.2,
+              "min": 0.3
+            }
+          }
+        ]
+      }
+    },
+    "algorithms": [
+      "alg_hybrid_insertion",
+      "alg_hybrid_look",
+      "alg_adaptive",
+      "alg_nn_adaptive",
+      "alg_insertion",
+      "alg_look"
+    ],
+    "arrival_rate_per_s": 0.12,
+    "requested_generation_duration_s": 300.0,
+    "platform": "PC",
+    "git_commit": null,
+    "git_dirty": null,
+    "source_sha256": {
+      "allocation_algorithm/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "allocation_algorithm/allocator_server.py": "c064ad0a01be8513795f4a738ea06d623c71872bef8f529e4c686da068a7bbbb",
+      "allocation_algorithm/discovery.py": "9a2a58fbeccc8ec6a6b91fbf7388b6c0d0b5cd37f6900b4bec28f718c6f7f23e",
+      "allocation_algorithm/native/core.h": "75e3da72d961e0796716d6217715350427c5f56b7064bed01f631dca14decba8",
+      "allocation_algorithm/native/elevator_types.h": "151c755871b5f74df596a33143d5d4959472d3004a4cdbc548c5c534dc4f57fd",
+      "allocation_algorithm/native/hybrid.h": "24775387734fc4e67a4eb4400c40f182dbbe27f5aaf7e41b6677854c85a5c1fc",
+      "allocation_algorithm/native/learned_model.h": "13ecc4c21bf3534c700a21bc9baac194c82b499ee50ad807aac0f6eb36f88ac7",
+      "allocation_algorithm/native/main.cpp": "e29fa362c35087e4b3976b9b4fa15af77fad2bc7851722f4834f1d36e53e82cc",
+      "esp32/include/allocator.h": "be733b748e42e988095a1d3f77ced0293808cec5f39b7ba32226377f3f25463b",
+      "esp32/include/wifi_credentials.example.h": "11ed1f4c8c28c1982661138bc0f2309cddd5583d3ebc7b38a60aeefb29e69519",
+      "esp32/src/allocator.cpp": "b9254cdf717380cdd1dc45fafd35466247ff13cd1df0dbf60a1237dd3e959560",
+      "esp32/src/main.cpp": "fae416b02a6b02d8ae67e38229b745a12a1943f04840a87f13e5806be6c0064f",
+      "main.py": "2ba865ea14bae80866d9dc55c80eb5444ed4754a41e031b7e65dd4e83ff3139e",
+      "request_generator/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "request_generator/generator.py": "e84f933110dbf4030a0c1b84aa9e671bdadd0d6b9ec470138be9895ee27ee3f3",
+      "request_generator/generator_server.py": "bf8e88d5c7a90f34dbb5f9657dac7d059847e54f348473197b9e5a4034fa266e",
+      "shared/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "shared/common.py": "5d1530fc2d59c615e8152b233b6e015604ac8d9a17d7bad35700ea6ad69569c2",
+      "shared/elevator-contract.schema.json": "c006682be2f72794d3ec0412a3d0d265c5b8056fd3ae30a7cdc609fb5db4922a",
+      "shared/transport.py": "3e04ea8cea480652a12ffd53409622bf4a3915b0a2044b4674c0d30f5af44dea",
+      "simulator/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "simulator/interfaces.py": "50ca5a667e1b497715b8650e0945d63a0fae3fd9ad4b0e1d736662a19ce2ac85",
+      "simulator/parallel.py": "03539da9c001e28f7a2fe394a02242d0d5f61e009eaf510a1943e1873c2ca6ab",
+      "simulator/research.py": "767b5e55d6e0958333ecc153cd313202f95f5be582639b6dd499ff5fe31fa89d",
+      "simulator/sessions.py": "5bd38a23fcd98311aee2e8a0b49ac9631fff77cb6546ca69bc53a576a966b34d",
+      "simulator/simulator.py": "61969a502401e97692e5e9a4ccb4c00b57b56b45a4d24c68369840e9493f6ac5"
+    },
+    "completed": true,
+    "actual_generation_stop_s": 300.00000000003394
+  },
+  "benchmark": {
+    "completed": true,
+    "algorithms": {
+      "alg_hybrid_insertion": {
+        "algorithm": "alg_hybrid_insertion",
+        "average_waiting_time_s": 64.25595768871395,
+        "passengers_picked_up": 36,
+        "total_waiting_time_s": 2313.214476793702,
+        "simulation_duration_s": 430.25000000006355,
+        "passengers_dropped_off": 36,
+        "average_riding_time_s": 23.89974700183707,
+        "average_journey_time_s": 88.15570469055102,
+        "total_journey_time_s": 3173.6053688598367,
+        "maximum_waiting_time_s": 140.61904680027106,
+        "p95_waiting_time_s": 125.26742479182178
+      },
+      "alg_hybrid_look": {
+        "algorithm": "alg_hybrid_look",
+        "average_waiting_time_s": 63.47677951816958,
+        "passengers_picked_up": 36,
+        "total_waiting_time_s": 2285.164062654105,
+        "simulation_duration_s": 444.70000000006684,
+        "passengers_dropped_off": 36,
+        "average_riding_time_s": 26.412194830286808,
+        "average_journey_time_s": 89.88897434845639,
+        "total_journey_time_s": 3236.00307654443,
+        "maximum_waiting_time_s": 176.78626616193287,
+        "p95_waiting_time_s": 163.87731811414892
+      },
+      "alg_adaptive": {
+        "algorithm": "alg_adaptive",
+        "average_waiting_time_s": 64.54503569904278,
+        "passengers_picked_up": 36,
+        "total_waiting_time_s": 2323.62128516554,
+        "simulation_duration_s": 442.50000000006634,
+        "passengers_dropped_off": 36,
+        "average_riding_time_s": 25.4085733059626,
+        "average_journey_time_s": 89.95360900500539,
+        "total_journey_time_s": 3238.3299241801938,
+        "maximum_waiting_time_s": 140.96742479182535,
+        "p95_waiting_time_s": 140.61904680027106
+      },
+      "alg_nn_adaptive": {
+        "algorithm": "alg_nn_adaptive",
+        "average_waiting_time_s": 64.25595768871395,
+        "passengers_picked_up": 36,
+        "total_waiting_time_s": 2313.214476793702,
+        "simulation_duration_s": 430.25000000006355,
+        "passengers_dropped_off": 36,
+        "average_riding_time_s": 23.89974700183707,
+        "average_journey_time_s": 88.15570469055102,
+        "total_journey_time_s": 3173.6053688598367,
+        "maximum_waiting_time_s": 140.61904680027106,
+        "p95_waiting_time_s": 125.26742479182178
+      },
+      "alg_insertion": {
+        "algorithm": "alg_insertion",
+        "average_waiting_time_s": 78.12127969216716,
+        "passengers_picked_up": 36,
+        "total_waiting_time_s": 2812.366068918018,
+        "simulation_duration_s": 459.65000000007024,
+        "passengers_dropped_off": 36,
+        "average_riding_time_s": 21.88638498177392,
+        "average_journey_time_s": 100.00766467394106,
+        "total_journey_time_s": 3600.275928261878,
+        "maximum_waiting_time_s": 184.96838631488663,
+        "p95_waiting_time_s": 144.11601767520085
+      },
+      "alg_look": {
+        "algorithm": "alg_look",
+        "average_waiting_time_s": 52.452567831812274,
+        "passengers_picked_up": 36,
+        "total_waiting_time_s": 1888.2924419452418,
+        "simulation_duration_s": 408.6000000000586,
+        "passengers_dropped_off": 36,
+        "average_riding_time_s": 26.935461270062863,
+        "average_journey_time_s": 79.38802910187513,
+        "total_journey_time_s": 2857.9690476675046,
+        "maximum_waiting_time_s": 144.9398907800439,
+        "p95_waiting_time_s": 137.33717450417444
+      }
+    },
+    "rankings": {
+      "total_journey_time_s": [
+        "alg_look",
+        "alg_hybrid_insertion",
+        "alg_nn_adaptive",
+        "alg_hybrid_look",
+        "alg_adaptive",
+        "alg_insertion"
+      ],
+      "average_waiting_time_s": [
+        "alg_look",
+        "alg_hybrid_look",
+        "alg_hybrid_insertion",
+        "alg_nn_adaptive",
+        "alg_adaptive",
+        "alg_insertion"
+      ],
+      "maximum_waiting_time_s": [
+        "alg_hybrid_insertion",
+        "alg_nn_adaptive",
+        "alg_adaptive",
+        "alg_look",
+        "alg_hybrid_look",
+        "alg_insertion"
+      ],
+      "p95_waiting_time_s": [
+        "alg_hybrid_insertion",
+        "alg_nn_adaptive",
+        "alg_look",
+        "alg_adaptive",
+        "alg_insertion",
+        "alg_hybrid_look"
+      ],
+      "average_riding_time_s": [
+        "alg_insertion",
+        "alg_hybrid_insertion",
+        "alg_nn_adaptive",
+        "alg_adaptive",
+        "alg_hybrid_look",
+        "alg_look"
+      ],
+      "average_journey_time_s": [
+        "alg_look",
+        "alg_hybrid_insertion",
+        "alg_nn_adaptive",
+        "alg_hybrid_look",
+        "alg_adaptive",
+        "alg_insertion"
+      ],
+      "simulation_duration_s": [
+        "alg_look",
+        "alg_hybrid_insertion",
+        "alg_nn_adaptive",
+        "alg_adaptive",
+        "alg_hybrid_look",
+        "alg_insertion"
+      ]
+    },
+    "best": {
+      "total_journey_time_s": "alg_look",
+      "average_waiting_time_s": "alg_look",
+      "maximum_waiting_time_s": "alg_hybrid_insertion",
+      "p95_waiting_time_s": "alg_hybrid_insertion",
+      "average_riding_time_s": "alg_insertion",
+      "average_journey_time_s": "alg_look",
+      "simulation_duration_s": "alg_look"
+    },
+    "improvement_vs_alg_1_percent": {},
+    "tied_rankings": {
+      "total_journey_time_s": [
+        [
+          "alg_look"
+        ],
+        [
+          "alg_hybrid_insertion",
+          "alg_nn_adaptive"
+        ],
+        [
+          "alg_hybrid_look"
+        ],
+        [
+          "alg_adaptive"
+        ],
+        [
+          "alg_insertion"
+        ]
+      ],
+      "average_waiting_time_s": [
+        [
+          "alg_look"
+        ],
+        [
+          "alg_hybrid_look"
+        ],
+        [
+          "alg_hybrid_insertion",
+          "alg_nn_adaptive"
+        ],
+        [
+          "alg_adaptive"
+        ],
+        [
+          "alg_insertion"
+        ]
+      ],
+      "maximum_waiting_time_s": [
+        [
+          "alg_hybrid_insertion",
+          "alg_nn_adaptive"
+        ],
+        [
+          "alg_adaptive"
+        ],
+        [
+          "alg_look"
+        ],
+        [
+          "alg_hybrid_look"
+        ],
+        [
+          "alg_insertion"
+        ]
+      ],
+      "p95_waiting_time_s": [
+        [
+          "alg_hybrid_insertion",
+          "alg_nn_adaptive"
+        ],
+        [
+          "alg_look"
+        ],
+        [
+          "alg_adaptive"
+        ],
+        [
+          "alg_insertion"
+        ],
+        [
+          "alg_hybrid_look"
+        ]
+      ],
+      "average_riding_time_s": [
+        [
+          "alg_insertion"
+        ],
+        [
+          "alg_hybrid_insertion",
+          "alg_nn_adaptive"
+        ],
+        [
+          "alg_adaptive"
+        ],
+        [
+          "alg_hybrid_look"
+        ],
+        [
+          "alg_look"
+        ]
+      ],
+      "average_journey_time_s": [
+        [
+          "alg_look"
+        ],
+        [
+          "alg_hybrid_insertion",
+          "alg_nn_adaptive"
+        ],
+        [
+          "alg_hybrid_look"
+        ],
+        [
+          "alg_adaptive"
+        ],
+        [
+          "alg_insertion"
+        ]
+      ],
+      "simulation_duration_s": [
+        [
+          "alg_look"
+        ],
+        [
+          "alg_hybrid_insertion",
+          "alg_nn_adaptive"
+        ],
+        [
+          "alg_adaptive"
+        ],
+        [
+          "alg_hybrid_look"
+        ],
+        [
+          "alg_insertion"
+        ]
+      ]
+    },
+    "best_ties": {
+      "total_journey_time_s": [
+        "alg_look"
+      ],
+      "average_waiting_time_s": [
+        "alg_look"
+      ],
+      "maximum_waiting_time_s": [
+        "alg_hybrid_insertion",
+        "alg_nn_adaptive"
+      ],
+      "p95_waiting_time_s": [
+        "alg_hybrid_insertion",
+        "alg_nn_adaptive"
+      ],
+      "average_riding_time_s": [
+        "alg_insertion"
+      ],
+      "average_journey_time_s": [
+        "alg_look"
+      ],
+      "simulation_duration_s": [
+        "alg_look"
+      ]
+    }
+  },
+  "policy_stats": {
+    "alg_adaptive": {
+      "E1": {
+        "insertion": 24,
+        "look": 0
+      },
+      "E2": {
+        "insertion": 26,
+        "look": 11
+      }
+    },
+    "alg_hybrid_insertion": {
+      "E1": {
+        "insertion": 26,
+        "look": 0
+      },
+      "E2": {
+        "insertion": 35,
+        "look": 0
+      }
+    },
+    "alg_hybrid_look": {
+      "E1": {
+        "insertion": 0,
+        "look": 24
+      },
+      "E2": {
+        "insertion": 0,
+        "look": 40
+      }
+    },
+    "alg_nn_adaptive": {
+      "E1": {
+        "insertion": 26,
+        "look": 0
+      },
+      "E2": {
+        "insertion": 34,
+        "look": 1
+      }
+    }
+  }
+}

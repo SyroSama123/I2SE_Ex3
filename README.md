@@ -13,7 +13,7 @@ On Linux use `python3` instead of `py`. Rebuild after changing the C++ core. The
 
 ## Algorithms
 
-`alg_1`, `alg_linear`, `alg_nearest`, `alg_scan`, `alg_look`, `alg_eta`, `alg_insertion`, `alg_standby_greedy`, `alg_standby_linear`, `alg_standby_exp`, `alg_standby_quadratic`, `alg_standby_clean`, `alg_standby_look`. The native core and discovery registry define the supported algorithms. `py main.py` opens the selector. `py main.py alg_1 alg_look` compares two algorithms. `py main.py all --headless 300` compares up to the configured limit (10 by default), with a shared request stream and independent simulation states. `--rate 0.5` changes arrivals per second; `--config PATH` selects a building. Stop requests and drain to finalize results under `sessions/`. The maximum number of parallel local sessions is configured in `config/simulator.json`.
+`alg_1`, `alg_linear`, `alg_nearest`, `alg_scan`, `alg_look`, `alg_eta`, `alg_insertion`, `alg_standby_greedy`, `alg_standby_linear`, `alg_standby_exp`, `alg_standby_quadratic`, `alg_standby_clean`, `alg_standby_look`. The additional research modes are `alg_hybrid_insertion`, `alg_hybrid_look`, `alg_adaptive`, and `alg_nn_adaptive`. The native core and discovery registry define the supported algorithms. `py main.py` opens the selector. `py main.py alg_1 alg_look` compares two algorithms. `py main.py all --headless 300` compares up to the configured limit (10 by default), with a shared request stream and independent simulation states. `--rate 0.5` changes arrivals per second; `--config PATH` selects a building. Stop requests and drain to finalize results under `sessions/`. The maximum number of parallel local sessions is configured in `config/simulator.json`.
 
 ## ESP32
 
@@ -31,11 +31,11 @@ From the project root, with the actual board IP:
 py main.py alg_look --esp32 192.168.1.222
 ```
 
-All thirteen algorithms are selectable without reflashing after this firmware update. One ESP32 session at a time; parallel comparisons remain local. The board receives `select` before `config`, and reports whether dynamic boarding is supported. The existing JSON contract payloads are unchanged. ESP32 mode filters duplicate floor updates; advanced algorithms also track remaining route length. Standby empty-plan caches are invalidated on every new request. Wi-Fi power saving is disabled; optional `set ELEVATOR_RPC_PROFILE=1` reports RPC timings on Windows CMD.
+All seventeen algorithms are selectable without reflashing after this firmware update. One ESP32 session at a time; parallel comparisons remain local. The board receives `select` before `config`, and reports whether dynamic boarding is supported. The existing JSON contract payloads are unchanged. ESP32 mode filters duplicate floor updates; advanced algorithms also track remaining route length. Standby empty-plan caches are invalidated on every new request. Wi-Fi power saving is disabled; optional `set ELEVATOR_RPC_PROFILE=1` reports RPC timings on Windows CMD.
 
 ## Tests
 
-After building the native executable, run `py -m unittest discover -s tests -v`. See `docs/CONTRACT.md`, `docs/Benchmarking_Methodology.md`, and `docs/algorithms/`. SCAN turnaround stops currently open doors. Passenger weight is modeled as 75 kg capped by car capacity, as before. No physical ESP32 validation is included in this release.
+After building the native executable, run `py -m unittest discover -s tests -v`. See `docs/CONTRACT.md`, `docs/Benchmarking_Methodology.md`, and `docs/algorithms/`. SCAN turnaround stops currently open doors. Passenger weight is modeled as 75 kg capped by car capacity, as before. The new algorithms have not yet been validated on a physical ESP32.
 
 Parallel sessions write a root `benchmark.json` after all algorithms finish, containing individual metrics, rankings, best algorithms and improvements against alg_1 when present. See `docs/algorithms/advanced.md`.
 
@@ -48,3 +48,51 @@ py main.py alg_eta alg_standby_quadratic alg_standby_clean alg_look alg_standby_
 ```
 
 Each CLI/GUI session saves `metadata.json` with the effective configuration, requested duration, actual stop time, rate, platform, Git revision (when available), tracked-file dirty status and source hashes. The metadata is marked completed only after all simulations finish. Hashes describe source files, not the compiled executable or firmware. Each algorithm writes `diagnostics.csv` with approximately one-second samples and phase/occupancy/target changes, including standby starts and door-free arrivals. These are sampled simulator observations, not exact event timestamps or allocator-internal scoring logs. Direction is the current motion direction; idle duration and direction changes can be estimated from these observations. Parallel reports retain existing rankings and add `tied_rankings` and `best_ties` (exact numeric equality). The parallel limit remains 10. The new standby modes require rebuilding the native executable and reflashing the ESP32 before use.
+
+## Adaptive and machine learning research
+
+The new controllers share one assignment rule and two routing policies. Compare
+the fixed policies with the heuristic and trained network:
+
+```cmd
+py main.py alg_hybrid_insertion alg_hybrid_look alg_adaptive alg_nn_adaptive alg_insertion alg_look --headless 1800 --rate 0.08 --seed 42
+```
+
+The pretrained model is included in `allocation_algorithm/native/learned_model.h`;
+NumPy is **not** required to run the simulator or firmware. All four new modes
+also generate `policy_stats.json` alongside the normal benchmark and event files.
+The default limit remains 10; select algorithms explicitly if they fall outside
+the first ten alphabetically.
+
+To reproduce offline training (optional), install the separate research
+requirements, build the teacher, and train:
+
+```cmd
+py -m pip install -r research/requirements.txt
+cmake --build allocation_algorithm/native/build --config Release --target generate_training_data
+py research/train.py
+cmake --build allocation_algorithm/native/build --config Release
+```
+
+With a working MinGW g++ compiler, you can also build directly instead of using
+CMake (run from the project root, creating the build directory first):
+
+```cmd
+mkdir allocation_algorithm\native\build
+g++ -std=c++17 -O2 research/generate_training_data.cpp -o allocation_algorithm/native/build/generate_training_data.exe
+py research/train.py
+g++ -std=c++17 -O2 allocation_algorithm/native/main.cpp -o allocation_algorithm/native/build/elevator_allocator.exe
+```
+
+Retraining replaces the generated header and training report in the project.
+Rebuild the executable and upload the firmware again before testing new weights.
+To run the trained model on the board after reflashing:
+
+```cmd
+py main.py alg_nn_adaptive --esp32 192.168.1.222
+```
+
+See [Adaptive scheduling](docs/algorithms/adaptive.md) and
+[Learning experiments](docs/research/Learning_Experiments.md) for the method,
+training results, limitations, and the initial comparison. The trained model is
+a supervised policy selector, not a DQN or a proven improvement.

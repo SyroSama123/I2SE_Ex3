@@ -2,13 +2,22 @@ from request_generator.generator import RequestGenerator
 from shared.transport import serve
 from pathlib import Path
 
+
 def main():
-    generator=None
-    def handle(op,data):
+    generator = None
+
+    def handle(op, data):
         nonlocal generator
-        if op=='config': generator=RequestGenerator(data['config'],Path(data['path']),data['rate']); return None
-        if op=='advance': generator.advance(data); return None
-        if op=='stop': generator.stop(); return None
+        if op == 'config':
+            generator = RequestGenerator(data['config'], Path(data['path']), data['rate'])
+            return None
+        if op == 'advance':
+            generator.advance(data)
+            return None
+        if op == 'stop':
+            generator.stop()
+            return None
         raise ValueError('Unknown operation')
     serve(handle)
-if __name__=='__main__': main()
+if __name__ == '__main__':
+    main()

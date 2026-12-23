@@ -2,4 +2,5 @@ __pycache__/
 *.py[cod]
 .venv/
 sessions/
+sessions_0/
 allocation_algorithm/native/build/

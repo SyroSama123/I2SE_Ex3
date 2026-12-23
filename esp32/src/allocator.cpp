@@ -1,9 +1,112 @@
 #include "allocator.h"
-static void writeJobs(JsonArray a,const std::vector<Job>& jobs){for(auto& j:jobs){auto o=a.add<JsonObject>();o["request_id"]=j.id;o["time_s"]=j.time;o["src"]=j.src;o["dst"]=j.dst;}}
-bool ElevatorAllocator::handle(const char* op,JsonVariantConst d,JsonDocument& r){auto fail=[&](const char* s){r.clear();r["error"]=s;return false;};if(!op)return fail("Missing operation");std::string s=op;r["result"]=nullptr;
-if(s=="select"){const char* n=d.as<const char*>();if(!n||!core.select(n))return fail("Unknown algorithm");return true;}
-if(s=="algorithm"){r["result"]=core.name();return true;}
-if(s=="config"){core.reset();for(auto v:d["building"]["elevators"].as<JsonArrayConst>()){Elevator e;const char* id=v["id"];if(!id)return fail("Missing ID");e.id=id;e.floor=v["initial_floor"].as<int>();e.speed=v["max_speed_floors_per_s"].as<double>();e.accel=v["acceleration_floors_per_s2"].as<double>();e.doors=v["door_open_s"].as<double>()+v["door_close_s"].as<double>();e.handling=v["boarding_time_s"]["mean"].as<double>();e.cap=std::min(v["max_persons"].as<int>(),std::max(1,int(v["max_weight_kg"].as<double>()/75)));auto f=v["floors"];if(f.is<JsonObjectConst>()){int lo=f["min"],hi=f["max"];for(int x=lo;x<=hi;++x)e.served.push_back(x);}else for(auto x:f.as<JsonArrayConst>())e.served.push_back(x.as<int>());if(!core.add(e))return fail("Invalid elevator");}return true;}
-if(s=="dynamic_boarding"){r["result"]=core.dynamic();return true;}
-if(s=="request"){const char* id=d["request_id"];if(!id)return fail("Missing request ID");Job j{id,d["time_s"].as<double>(),d["src"].as<int>(),d["dst"].as<int>()};auto e=core.assign(j);if(!e)return fail("No compatible elevator");r["result"]["request_id"]=j.id;r["result"]["elevator_id"]=e->id;return true;}
-const char* id=s=="plan"?d.as<const char*>():d["elevator_id"].as<const char*>();auto e=id?core.find(id):nullptr;if(!e)return fail("Unknown elevator");if(s=="state")core.state(*e,d["floor"].as<int>(),d["queue"].as<JsonArrayConst>().size());else if(s=="complete"){for(auto j:d["requests"].as<JsonArrayConst>()){const char* i=j["request_id"];if(i)core.complete(*e,i);}}else if(s=="plan"){auto a=r["result"].to<JsonArray>();for(auto& stop:core.plan(*e)){auto b=a.add<JsonArray>();b.add(stop.floor);writeJobs(b.add<JsonArray>(),stop.drop);writeJobs(b.add<JsonArray>(),stop.pick);}}else if(s=="boarding"){auto stop=core.boarding(*e,d["floor"].as<int>(),d["time_s"].as<double>());auto a=r["result"].to<JsonArray>();writeJobs(a.add<JsonArray>(),stop.drop);writeJobs(a.add<JsonArray>(),stop.pick);}else return fail("Unknown operation");return true;}
+
+static void writeJobs(JsonArray array, const std::vector<Job>& jobs) {
+    for (const auto& job : jobs) {
+        auto object = array.add<JsonObject>();
+        object["request_id"] = job.id;
+        object["time_s"] = job.time;
+        object["src"] = job.src;
+        object["dst"] = job.dst;
+    }
+}
+
+bool ElevatorAllocator::handle(const char* op, JsonVariantConst data, JsonDocument& reply) {
+    auto fail = [&](const char* message) {
+        reply.clear();
+        reply["error"] = message;
+        return false;
+    };
+    if (!op) return fail("Missing operation");
+
+    const std::string operation = op;
+    reply["result"] = nullptr;
+    if (operation == "select") {
+        const char* name = data.as<const char*>();
+        if (!name || !core.select(name)) return fail("Unknown algorithm");
+        return true;
+    }
+    if (operation == "algorithm") {
+        reply["result"] = core.name();
+        return true;
+    }
+    if (operation == "config") {
+        core.reset();
+        for (auto value : data["building"]["elevators"].as<JsonArrayConst>()) {
+            Elevator car;
+            const char* id = value["id"];
+            if (!id) return fail("Missing ID");
+            car.id = id;
+            car.floor = value["initial_floor"].as<int>();
+            car.speed = value["max_speed_floors_per_s"].as<double>();
+            car.accel = value["acceleration_floors_per_s2"].as<double>();
+            car.doors = value["door_open_s"].as<double>() + value["door_close_s"].as<double>();
+            car.handling = value["boarding_time_s"]["mean"].as<double>();
+            car.cap = std::min(value["max_persons"].as<int>(),
+                               std::max(1, int(value["max_weight_kg"].as<double>() / 75)));
+
+            auto floors = value["floors"];
+            if (floors.is<JsonObjectConst>()) {
+                int lo = floors["min"], hi = floors["max"];
+                for (int floor = lo; floor <= hi; ++floor) car.served.push_back(floor);
+            } else {
+                for (auto floor : floors.as<JsonArrayConst>())
+                    car.served.push_back(floor.as<int>());
+            }
+            if (!core.add(car)) return fail("Invalid elevator");
+        }
+        return true;
+    }
+    if (operation == "dynamic_boarding") {
+        reply["result"] = core.dynamic();
+        return true;
+    }
+    if (operation == "policy_stats") {
+        auto result = reply["result"].to<JsonObject>();
+        for (const auto& car : core.elevators()) {
+            auto counts = result[car.id.c_str()].to<JsonObject>();
+            counts["insertion"] = car.insertion_decisions;
+            counts["look"] = car.look_decisions;
+        }
+        return true;
+    }
+    if (operation == "request") {
+        const char* id = data["request_id"];
+        if (!id) return fail("Missing request ID");
+        Job job{id, data["time_s"].as<double>(), data["src"].as<int>(), data["dst"].as<int>()};
+        const auto car = core.assign(job);
+        if (!car) return fail("No compatible elevator");
+        reply["result"]["request_id"] = job.id;
+        reply["result"]["elevator_id"] = car->id;
+        return true;
+    }
+
+    const char* id = operation == "plan" ? data.as<const char*>() :
+                                           data["elevator_id"].as<const char*>();
+    auto car = id ? core.find(id) : nullptr;
+    if (!car) return fail("Unknown elevator");
+
+    if (operation == "state") {
+        core.state(*car, data["floor"].as<int>(), data["queue"].as<JsonArrayConst>().size());
+    } else if (operation == "complete") {
+        for (const auto& job : data["requests"].as<JsonArrayConst>()) {
+            const char* requestId = job["request_id"];
+            if (requestId) core.complete(*car, requestId);
+        }
+    } else if (operation == "plan") {
+        auto result = reply["result"].to<JsonArray>();
+        for (const auto& stop : core.plan(*car)) {
+            auto entry = result.add<JsonArray>();
+            entry.add(stop.floor);
+            writeJobs(entry.add<JsonArray>(), stop.drop);
+            writeJobs(entry.add<JsonArray>(), stop.pick);
+        }
+    } else if (operation == "boarding") {
+        auto stop = core.boarding(*car, data["floor"].as<int>(), data["time_s"].as<double>());
+        auto result = reply["result"].to<JsonArray>();
+        writeJobs(result.add<JsonArray>(), stop.drop);
+        writeJobs(result.add<JsonArray>(), stop.pick);
+    } else {
+        return fail("Unknown operation");
+    }
+    return true;
+}
