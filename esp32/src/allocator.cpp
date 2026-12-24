@@ -39,7 +39,8 @@ bool ElevatorAllocator::handle(const char* op, JsonVariantConst data, JsonDocume
             car.floor = value["initial_floor"].as<int>();
             car.speed = value["max_speed_floors_per_s"].as<double>();
             car.accel = value["acceleration_floors_per_s2"].as<double>();
-            car.doors = value["door_open_s"].as<double>() + value["door_close_s"].as<double>();
+            car.door_open = value["door_open_s"].as<double>();
+            car.doors = car.door_open + value["door_close_s"].as<double>();
             car.handling = value["boarding_time_s"]["mean"].as<double>();
             car.cap = std::min(value["max_persons"].as<int>(),
                                std::max(1, int(value["max_weight_kg"].as<double>() / 75)));
@@ -66,6 +67,8 @@ bool ElevatorAllocator::handle(const char* op, JsonVariantConst data, JsonDocume
             auto counts = result[car.id.c_str()].to<JsonObject>();
             counts["insertion"] = car.insertion_decisions;
             counts["look"] = car.look_decisions;
+            if (core.name() == "alg_nn_traffic")
+                counts["overrides"] = car.override_decisions;
         }
         return true;
     }

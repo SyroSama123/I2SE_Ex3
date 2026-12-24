@@ -4,3 +4,7 @@ __pycache__/
 sessions/
 sessions_0/
 allocation_algorithm/native/build/
+
+# Generated research traces, labeled datasets and evaluation runs.
+research/traffic_data/
+research/traffic_evaluation/

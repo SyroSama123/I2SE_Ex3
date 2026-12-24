@@ -14,6 +14,7 @@ MODES = [
     "alg_hybrid_look",
     "alg_adaptive",
     "alg_nn_adaptive",
+    "alg_nn_traffic",
 ]
 
 
@@ -80,6 +81,10 @@ class HybridTest(unittest.TestCase):
         stats = json.loads((root / mode / "policy_stats.json").read_text())
         self.assertEqual(set(stats), set(cars))
         self.assertGreater(sum(v["insertion"] + v["look"] for v in stats.values()), 0)
+        if mode == "alg_nn_traffic":
+            for counts in stats.values():
+                self.assertGreaterEqual(counts["overrides"], 0)
+                self.assertLessEqual(counts["overrides"], counts["insertion"] + counts["look"])
         if mode == "alg_hybrid_insertion":
             self.assertEqual(sum(v["look"] for v in stats.values()), 0)
         if mode == "alg_hybrid_look":
@@ -102,7 +107,7 @@ class HybridTest(unittest.TestCase):
             a, b = root / "normal", root / "optimized"
             a.mkdir()
             b.mkdir()
-            modes = ["alg_adaptive", "alg_nn_adaptive"]
+            modes = ["alg_adaptive", "alg_nn_adaptive", "alg_nn_traffic"]
             self.run_comparison(config, a, modes, False)
             self.run_comparison(config, b, modes, True)
             for mode in modes:

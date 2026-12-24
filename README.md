@@ -13,7 +13,7 @@ On Linux use `python3` instead of `py`. Rebuild after changing the C++ core. The
 
 ## Algorithms
 
-`alg_1`, `alg_linear`, `alg_nearest`, `alg_scan`, `alg_look`, `alg_eta`, `alg_insertion`, `alg_standby_greedy`, `alg_standby_linear`, `alg_standby_exp`, `alg_standby_quadratic`, `alg_standby_clean`, `alg_standby_look`. The additional research modes are `alg_hybrid_insertion`, `alg_hybrid_look`, `alg_adaptive`, and `alg_nn_adaptive`. The native core and discovery registry define the supported algorithms. `py main.py` opens the selector. `py main.py alg_1 alg_look` compares two algorithms. `py main.py all --headless 300` compares up to the configured limit (10 by default), with a shared request stream and independent simulation states. `--rate 0.5` changes arrivals per second; `--config PATH` selects a building. Stop requests and drain to finalize results under `sessions/`. The maximum number of parallel local sessions is configured in `config/simulator.json`.
+`alg_1`, `alg_linear`, `alg_nearest`, `alg_scan`, `alg_look`, `alg_eta`, `alg_insertion`, `alg_standby_greedy`, `alg_standby_linear`, `alg_standby_exp`, `alg_standby_quadratic`, `alg_standby_clean`, `alg_standby_look`. The additional research modes are `alg_hybrid_insertion`, `alg_hybrid_look`, `alg_adaptive`, `alg_nn_adaptive`, and `alg_nn_traffic`. The native core and discovery registry define the supported algorithms. `py main.py` opens the selector. `py main.py alg_1 alg_look` compares two algorithms. `py main.py all --headless 300` compares up to the configured limit (10 by default), with a shared request stream and independent simulation states. `--rate 0.5` changes arrivals per second; `--config PATH` selects a building. Stop requests and drain to finalize results under `sessions/`. The maximum number of parallel local sessions is configured in `config/simulator.json`.
 
 ## ESP32
 
@@ -31,7 +31,7 @@ From the project root, with the actual board IP:
 py main.py alg_look --esp32 192.168.1.222
 ```
 
-All seventeen algorithms are selectable without reflashing after this firmware update. One ESP32 session at a time; parallel comparisons remain local. The board receives `select` before `config`, and reports whether dynamic boarding is supported. The existing JSON contract payloads are unchanged. ESP32 mode filters duplicate floor updates; advanced algorithms also track remaining route length. Standby empty-plan caches are invalidated on every new request. Wi-Fi power saving is disabled; optional `set ELEVATOR_RPC_PROFILE=1` reports RPC timings on Windows CMD.
+All eighteen algorithms are selectable without reflashing after this firmware update. One ESP32 session at a time; parallel comparisons remain local. The board receives `select` before `config`, and reports whether dynamic boarding is supported. The existing JSON contract payloads are unchanged. ESP32 mode filters duplicate floor updates; advanced algorithms also track remaining route length. Standby empty-plan caches are invalidated on every new request. Wi-Fi power saving is disabled; optional `set ELEVATOR_RPC_PROFILE=1` reports RPC timings on Windows CMD.
 
 ## Tests
 
@@ -59,7 +59,7 @@ py main.py alg_hybrid_insertion alg_hybrid_look alg_adaptive alg_nn_adaptive alg
 ```
 
 The pretrained model is included in `allocation_algorithm/native/learned_model.h`;
-NumPy is **not** required to run the simulator or firmware. All four new modes
+NumPy is **not** required to run the simulator or firmware. All five hybrid modes
 also generate `policy_stats.json` alongside the normal benchmark and event files.
 The default limit remains 10; select algorithms explicitly if they fall outside
 the first ten alphabetically.
@@ -96,3 +96,53 @@ See [Adaptive scheduling](docs/algorithms/adaptive.md) and
 [Learning experiments](docs/research/Learning_Experiments.md) for the method,
 training results, limitations, and the initial comparison. The trained model is
 a supervised policy selector, not a DQN or a proven improvement.
+
+## Traffic-aware learning
+
+`alg_nn_traffic` starts from the heuristic controller and uses a trained
+17-input network to decide whether to override each upcoming routing choice.
+Unlike the first model, the training data comes from decision snapshots recorded
+by the existing simulator, and the offline teacher replays a common 120-second
+future assignment stream before draining the car. See
+[Traffic-aware learning](docs/research/Traffic_Aware_Learning.md) for the
+objective, results, and limitations. The older model is unchanged.
+
+Rebuild the native allocator and run a paired comparison:
+
+```cmd
+cmake --build allocation_algorithm/native/build --config Release
+py main.py alg_look alg_hybrid_insertion alg_hybrid_look alg_adaptive alg_nn_adaptive alg_nn_traffic --headless 1800 --rate 0.18 --seed 50
+```
+
+The new model is included in `traffic_model.h`. No NumPy or training is needed
+for inference. Its `policy_stats.json` also records the number of heuristic
+overrides for each car. The `all` limit remains 10; specify `alg_nn_traffic`
+explicitly.
+
+Optional reproduction of offline training from the project root:
+
+```cmd
+py -m pip install -r requirements.txt
+py -m pip install -r research/requirements.txt
+cmake --build allocation_algorithm/native/build --config Release --target traffic_teacher
+py -m research.collect_traffic_data
+py -m research.train_traffic
+cmake --build allocation_algorithm/native/build --config Release
+py -m research.evaluate_traffic
+```
+
+The collection script uses the same simulator and request generator through a
+local pipe to reduce RPC overhead. Its default scenarios and the held-out
+building fixtures are in `research/buildings/`. The raw generated traces and
+evaluation sessions are ignored by Git; the included reports retain the
+training manifest, benchmark summaries, and individual results. On Windows
+with MinGW, build the teacher directly if CMake is unavailable:
+
+```cmd
+g++ -std=c++17 -O2 research/traffic_teacher.cpp -o allocation_algorithm/native/build/traffic_teacher.exe
+g++ -std=c++17 -O2 allocation_algorithm/native/main.cpp -o allocation_algorithm/native/build/elevator_allocator.exe
+```
+
+For ESP32 use the normal PlatformIO upload process after rebuilding the firmware
+with the included model, then select `alg_nn_traffic` using `--esp32`. Physical
+board performance of the new model has not yet been verified.

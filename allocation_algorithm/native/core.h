@@ -9,6 +9,7 @@
 #include "elevator_types.h"
 #include "hybrid.h"
 #include "learned_model.h"
+#include "traffic_model.h"
 
 class Core {
     std::vector<Elevator> cars;
@@ -19,6 +20,7 @@ class Core {
 
     bool hybrid_mode() const {
         return mode == "alg_adaptive" || mode == "alg_nn_adaptive" ||
+               mode == "alg_nn_traffic" ||
                mode == "alg_hybrid_insertion" || mode == "alg_hybrid_look";
     }
 
@@ -169,7 +171,10 @@ class Core {
                 best_cost = cost;
             }
         }
-        if (best) best->jobs.push_back(job);
+        if (best) {
+            best->jobs.push_back(job);
+            traffic::observe_assignment(*best, job.time);
+        }
         return best;
     }
 
@@ -180,6 +185,12 @@ class Core {
             (mode == "alg_nn_adaptive" &&
              learned_model::insertion_probability(hybrid::features(car, now)) >= 0.5f);
 
+        if (mode == "alg_nn_traffic") {
+            bool heuristic = hybrid::heuristic_insertion(car);
+            bool override = traffic_model::override_heuristic(traffic::features(car, now));
+            insertion = heuristic != override;
+            if (override) ++car.override_decisions;
+        }
         car.active_stop = hybrid::choose_stop(car, insertion);
         if (insertion && car.active_stop.floor != car.floor)
             car.dir = car.active_stop.floor > car.floor ? 1 : -1;
@@ -257,7 +268,7 @@ public:
             "alg_eta", "alg_insertion", "alg_standby_greedy", "alg_standby_linear",
             "alg_standby_exp", "alg_standby_quadratic", "alg_standby_clean",
             "alg_standby_look", "alg_adaptive", "alg_nn_adaptive",
-            "alg_hybrid_insertion", "alg_hybrid_look"
+            "alg_hybrid_insertion", "alg_hybrid_look", "alg_nn_traffic"
         };
         for (const char* candidate : modes) {
             if (name == candidate) {
@@ -270,6 +281,7 @@ public:
 
     std::string name() const { return mode; }
     const std::vector<Elevator>& elevators() const { return cars; }
+    double clock() const { return now; }
 
     bool dynamic() const {
         return hybrid_mode() || mode == "alg_linear" || mode == "alg_scan" ||

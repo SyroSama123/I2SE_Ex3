@@ -20,6 +20,7 @@ struct Elevator {
     std::string id;
     int floor = 0, cap = 0;
     double speed = 0, accel = 1, doors = 0, handling = 0;
+    double door_open = 0;
     std::vector<Stop> committed, pending;
     std::vector<int> served;
     std::vector<Job> jobs, on;
@@ -31,6 +32,10 @@ struct Elevator {
     bool has_active_stop = false;
     bool active_insertion = false;
     size_t insertion_decisions = 0, look_decisions = 0;
+    size_t override_decisions = 0;
+
+    // Traffic model: exponentially decayed arrivals assigned to this car.
+    double recent_assignments = 0, last_assignment = 0;
 
     bool serves(int f) const {
         return std::binary_search(served.begin(), served.end(), f);

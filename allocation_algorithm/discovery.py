@@ -13,6 +13,7 @@ def available_algorithms():
         "alg_look",
         "alg_nearest",
         "alg_nn_adaptive",
+        "alg_nn_traffic",
         "alg_scan",
         "alg_standby_clean",
         "alg_standby_exp",

@@ -59,7 +59,7 @@ class NativeAllocator:
                 "add", encode(car["id"]), car["initial_floor"], capacity,
                 car["max_speed_floors_per_s"], car["acceleration_floors_per_s2"],
                 car["door_open_s"] + car["door_close_s"],
-                car["boarding_time_s"]["mean"], len(served), *served,
+                car["boarding_time_s"]["mean"], len(served), *served, car["door_open_s"],
             )
 
     def handle(self, op, data):
@@ -71,10 +71,13 @@ class NativeAllocator:
             return next(self.call(op)) == "1"
         elif op == "policy_stats":
             tokens = self.call(op)
-            return {
-                decode(next(tokens)): dict(insertion=int(next(tokens)), look=int(next(tokens)))
-                for _ in range(int(next(tokens)))
-            }
+            counts = {}
+            for _ in range(int(next(tokens))):
+                elevator_id = decode(next(tokens))
+                counts[elevator_id] = dict(insertion=int(next(tokens)), look=int(next(tokens)))
+                if self.algorithm == "alg_nn_traffic":
+                    counts[elevator_id]["overrides"] = int(next(tokens))
+            return counts
         elif op == "request":
             validate("Request", data)
             tokens = self.call(

@@ -1,0 +1,4050 @@
+{
+  "duration_s": 1800,
+  "buildings": [
+    "tower",
+    "terraced"
+  ],
+  "seeds": [
+    47,
+    48,
+    49
+  ],
+  "rates": [
+    0.08,
+    0.12,
+    0.18
+  ],
+  "executable_sha256": "e5e249e46e93a1bf4aa07f93aff03784a9d6e578377c9b81a81d2762aa7032e7",
+  "model_sha256": "b747b15e58b7f7dcbfb51aa9f1a482648172d059cf830fcd8d8afb144c4354d7",
+  "summary": [
+    {
+      "building": "terraced",
+      "rate": 0.08,
+      "sessions": 3,
+      "algorithms": {
+        "alg_look": {
+          "average_waiting_time_s": 27.24072568708711,
+          "average_riding_time_s": 18.32578979927925,
+          "average_journey_time_s": 45.566515486366356,
+          "maximum_waiting_time_s": 108.68371943720825,
+          "p95_waiting_time_s": 62.07595773396931,
+          "simulation_duration_s": 1864.7999999988517,
+          "journey_wins": 0,
+          "policy_counts": {
+            "insertion": 0,
+            "look": 0,
+            "overrides": 0
+          }
+        },
+        "alg_hybrid_insertion": {
+          "average_waiting_time_s": 22.82544274431579,
+          "average_riding_time_s": 19.031634216948337,
+          "average_journey_time_s": 41.857076961264134,
+          "maximum_waiting_time_s": 116.91899305768739,
+          "p95_waiting_time_s": 57.146390848916404,
+          "simulation_duration_s": 1845.2333333322028,
+          "journey_wins": 0,
+          "policy_counts": {
+            "insertion": 737,
+            "look": 0,
+            "overrides": 0
+          }
+        },
+        "alg_hybrid_look": {
+          "average_waiting_time_s": 24.080096262406315,
+          "average_riding_time_s": 17.71387526487255,
+          "average_journey_time_s": 41.79397152727886,
+          "maximum_waiting_time_s": 93.81334839734465,
+          "p95_waiting_time_s": 60.05290949041754,
+          "simulation_duration_s": 1847.2499999988677,
+          "journey_wins": 1,
+          "policy_counts": {
+            "insertion": 0,
+            "look": 753,
+            "overrides": 0
+          }
+        },
+        "alg_adaptive": {
+          "average_waiting_time_s": 23.20127007930652,
+          "average_riding_time_s": 18.920630629285057,
+          "average_journey_time_s": 42.121900708591575,
+          "maximum_waiting_time_s": 113.61899305768664,
+          "p95_waiting_time_s": 59.35672580442391,
+          "simulation_duration_s": 1851.5666666655304,
+          "journey_wins": 0,
+          "policy_counts": {
+            "insertion": 709,
+            "look": 30,
+            "overrides": 0
+          }
+        },
+        "alg_nn_adaptive": {
+          "average_waiting_time_s": 22.82544274431579,
+          "average_riding_time_s": 19.031634216948337,
+          "average_journey_time_s": 41.857076961264134,
+          "maximum_waiting_time_s": 116.91899305768739,
+          "p95_waiting_time_s": 57.146390848916404,
+          "simulation_duration_s": 1845.2333333322028,
+          "journey_wins": 0,
+          "policy_counts": {
+            "insertion": 737,
+            "look": 0,
+            "overrides": 0
+          }
+        },
+        "alg_nn_traffic": {
+          "average_waiting_time_s": 22.66934129660575,
+          "average_riding_time_s": 18.816754626508096,
+          "average_journey_time_s": 41.486095923113844,
+          "maximum_waiting_time_s": 91.27546104365476,
+          "p95_waiting_time_s": 58.84669750596868,
+          "simulation_duration_s": 1851.5666666655304,
+          "journey_wins": 2,
+          "policy_counts": {
+            "insertion": 698,
+            "look": 41,
+            "overrides": 19
+          }
+        }
+      }
+    },
+    {
+      "building": "terraced",
+      "rate": 0.12,
+      "sessions": 3,
+      "algorithms": {
+        "alg_look": {
+          "average_waiting_time_s": 43.1191403144195,
+          "average_riding_time_s": 22.010601150579554,
+          "average_journey_time_s": 65.12974146499906,
+          "maximum_waiting_time_s": 205.3157556711617,
+          "p95_waiting_time_s": 125.34765545368475,
+          "simulation_duration_s": 1847.5333333322008,
+          "journey_wins": 0,
+          "policy_counts": {
+            "insertion": 0,
+            "look": 0,
+            "overrides": 0
+          }
+        },
+        "alg_hybrid_insertion": {
+          "average_waiting_time_s": 33.4084045145896,
+          "average_riding_time_s": 22.779071061682174,
+          "average_journey_time_s": 56.187475576271765,
+          "maximum_waiting_time_s": 170.03334267502422,
+          "p95_waiting_time_s": 83.72109393136759,
+          "simulation_duration_s": 1813.2999999988986,
+          "journey_wins": 2,
+          "policy_counts": {
+            "insertion": 824,
+            "look": 0,
+            "overrides": 0
+          }
+        },
+        "alg_hybrid_look": {
+          "average_waiting_time_s": 38.36797183669762,
+          "average_riding_time_s": 21.62013529722526,
+          "average_journey_time_s": 59.9881071339229,
+          "maximum_waiting_time_s": 133.39566963434135,
+          "p95_waiting_time_s": 86.84563039420102,
+          "simulation_duration_s": 1813.8833333322314,
+          "journey_wins": 0,
+          "policy_counts": {
+            "insertion": 0,
+            "look": 873,
+            "overrides": 0
+          }
+        },
+        "alg_adaptive": {
+          "average_waiting_time_s": 34.50695564671084,
+          "average_riding_time_s": 22.32013795448161,
+          "average_journey_time_s": 56.82709360119246,
+          "maximum_waiting_time_s": 126.7256869067233,
+          "p95_waiting_time_s": 83.10302476380271,
+          "simulation_duration_s": 1820.5833333322253,
+          "journey_wins": 0,
+          "policy_counts": {
+            "insertion": 641,
+            "look": 208,
+            "overrides": 0
+          }
+        },
+        "alg_nn_adaptive": {
+          "average_waiting_time_s": 33.325092717355595,
+          "average_riding_time_s": 22.736638178065228,
+          "average_journey_time_s": 56.06173089542082,
+          "maximum_waiting_time_s": 170.03334267502422,
+          "p95_waiting_time_s": 83.72109393136759,
+          "simulation_duration_s": 1812.366666665566,
+          "journey_wins": 3,
+          "policy_counts": {
+            "insertion": 821,
+            "look": 2,
+            "overrides": 0
+          }
+        },
+        "alg_nn_traffic": {
+          "average_waiting_time_s": 35.62597956707485,
+          "average_riding_time_s": 22.686034708358843,
+          "average_journey_time_s": 58.312014275433675,
+          "maximum_waiting_time_s": 149.3854761156791,
+          "p95_waiting_time_s": 84.57245987835022,
+          "simulation_duration_s": 1817.1666666655617,
+          "journey_wins": 0,
+          "policy_counts": {
+            "insertion": 578,
+            "look": 278,
+            "overrides": 112
+          }
+        }
+      }
+    },
+    {
+      "building": "terraced",
+      "rate": 0.18,
+      "sessions": 3,
+      "algorithms": {
+        "alg_look": {
+          "average_waiting_time_s": 74.74272714017334,
+          "average_riding_time_s": 25.0745830469439,
+          "average_journey_time_s": 99.81731018711726,
+          "maximum_waiting_time_s": 560.9283697178118,
+          "p95_waiting_time_s": 270.0198040474825,
+          "simulation_duration_s": 1918.3166666654697,
+          "journey_wins": 0,
+          "policy_counts": {
+            "insertion": 0,
+            "look": 0,
+            "overrides": 0
+          }
+        },
+        "alg_hybrid_insertion": {
+          "average_waiting_time_s": 51.580358163474095,
+          "average_riding_time_s": 27.153213566660508,
+          "average_journey_time_s": 78.73357173013459,
+          "maximum_waiting_time_s": 202.55654133603204,
+          "p95_waiting_time_s": 121.75668066178207,
+          "simulation_duration_s": 1887.1333333321647,
+          "journey_wins": 1,
+          "policy_counts": {
+            "insertion": 879,
+            "look": 0,
+            "overrides": 0
+          }
+        },
+        "alg_hybrid_look": {
+          "average_waiting_time_s": 50.42728321660972,
+          "average_riding_time_s": 24.893290716028314,
+          "average_journey_time_s": 75.320573932638,
+          "maximum_waiting_time_s": 188.52271987238106,
+          "p95_waiting_time_s": 111.49431392528113,
+          "simulation_duration_s": 1886.2499999988322,
+          "journey_wins": 0,
+          "policy_counts": {
+            "insertion": 0,
+            "look": 963,
+            "overrides": 0
+          }
+        },
+        "alg_adaptive": {
+          "average_waiting_time_s": 47.57166975725548,
+          "average_riding_time_s": 25.88922526893419,
+          "average_journey_time_s": 73.46089502618963,
+          "maximum_waiting_time_s": 170.58317934134146,
+          "p95_waiting_time_s": 105.85543431956984,
+          "simulation_duration_s": 1884.1499999988341,
+          "journey_wins": 2,
+          "policy_counts": {
+            "insertion": 304,
+            "look": 647,
+            "overrides": 0
+          }
+        },
+        "alg_nn_adaptive": {
+          "average_waiting_time_s": 49.321487740433085,
+          "average_riding_time_s": 26.940338394456315,
+          "average_journey_time_s": 76.26182613488939,
+          "maximum_waiting_time_s": 224.0741281515373,
+          "p95_waiting_time_s": 122.09105324637915,
+          "simulation_duration_s": 1887.1833333321647,
+          "journey_wins": 0,
+          "policy_counts": {
+            "insertion": 856,
+            "look": 34,
+            "overrides": 0
+          }
+        },
+        "alg_nn_traffic": {
+          "average_waiting_time_s": 47.9555894480171,
+          "average_riding_time_s": 27.279973767837678,
+          "average_journey_time_s": 75.23556321585478,
+          "maximum_waiting_time_s": 206.1818565251304,
+          "p95_waiting_time_s": 115.3988608054151,
+          "simulation_duration_s": 1876.1999999988413,
+          "journey_wins": 0,
+          "policy_counts": {
+            "insertion": 390,
+            "look": 536,
+            "overrides": 227
+          }
+        }
+      }
+    },
+    {
+      "building": "tower",
+      "rate": 0.08,
+      "sessions": 3,
+      "algorithms": {
+        "alg_look": {
+          "average_waiting_time_s": 59.520711001370046,
+          "average_riding_time_s": 30.02285136365303,
+          "average_journey_time_s": 89.54356236502308,
+          "maximum_waiting_time_s": 233.77094777074595,
+          "p95_waiting_time_s": 172.96672971298185,
+          "simulation_duration_s": 1912.9166666654746,
+          "journey_wins": 0,
+          "policy_counts": {
+            "insertion": 0,
+            "look": 0,
+            "overrides": 0
+          }
+        },
+        "alg_hybrid_insertion": {
+          "average_waiting_time_s": 44.3621751229749,
+          "average_riding_time_s": 24.70996149348475,
+          "average_journey_time_s": 69.07213661645963,
+          "maximum_waiting_time_s": 223.49099910861707,
+          "p95_waiting_time_s": 118.5756961479298,
+          "simulation_duration_s": 1898.0499999988215,
+          "journey_wins": 1,
+          "policy_counts": {
+            "insertion": 812,
+            "look": 0,
+            "overrides": 0
+          }
+        },
+        "alg_hybrid_look": {
+          "average_waiting_time_s": 48.970150833449765,
+          "average_riding_time_s": 25.467470190544592,
+          "average_journey_time_s": 74.43762102399435,
+          "maximum_waiting_time_s": 181.36469497379562,
+          "p95_waiting_time_s": 124.18014537878771,
+          "simulation_duration_s": 1890.1499999988287,
+          "journey_wins": 0,
+          "policy_counts": {
+            "insertion": 0,
+            "look": 831,
+            "overrides": 0
+          }
+        },
+        "alg_adaptive": {
+          "average_waiting_time_s": 42.914503428414505,
+          "average_riding_time_s": 25.097565158335986,
+          "average_journey_time_s": 68.0120685867505,
+          "maximum_waiting_time_s": 251.69146652024844,
+          "p95_waiting_time_s": 116.95460836843127,
+          "simulation_duration_s": 1882.049999998836,
+          "journey_wins": 1,
+          "policy_counts": {
+            "insertion": 772,
+            "look": 31,
+            "overrides": 0
+          }
+        },
+        "alg_nn_adaptive": {
+          "average_waiting_time_s": 44.292931168847694,
+          "average_riding_time_s": 24.726150898838377,
+          "average_journey_time_s": 69.01908206768606,
+          "maximum_waiting_time_s": 202.00268313700815,
+          "p95_waiting_time_s": 118.5756961479298,
+          "simulation_duration_s": 1892.8333333321596,
+          "journey_wins": 1,
+          "policy_counts": {
+            "insertion": 812,
+            "look": 3,
+            "overrides": 0
+          }
+        },
+        "alg_nn_traffic": {
+          "average_waiting_time_s": 43.33954069701355,
+          "average_riding_time_s": 25.01257934627809,
+          "average_journey_time_s": 68.35212004329163,
+          "maximum_waiting_time_s": 185.37567048560356,
+          "p95_waiting_time_s": 130.70615566492867,
+          "simulation_duration_s": 1886.549999998832,
+          "journey_wins": 1,
+          "policy_counts": {
+            "insertion": 772,
+            "look": 40,
+            "overrides": 32
+          }
+        }
+      }
+    },
+    {
+      "building": "tower",
+      "rate": 0.12,
+      "sessions": 3,
+      "algorithms": {
+        "alg_look": {
+          "average_waiting_time_s": 88.94757005315651,
+          "average_riding_time_s": 38.40122308196724,
+          "average_journey_time_s": 127.34879313512377,
+          "maximum_waiting_time_s": 295.6431509023029,
+          "p95_waiting_time_s": 247.04505690762326,
+          "simulation_duration_s": 1930.1833333321256,
+          "journey_wins": 1,
+          "policy_counts": {
+            "insertion": 0,
+            "look": 0,
+            "overrides": 0
+          }
+        },
+        "alg_hybrid_insertion": {
+          "average_waiting_time_s": 122.62805997085287,
+          "average_riding_time_s": 32.61623598836656,
+          "average_journey_time_s": 155.24429595921941,
+          "maximum_waiting_time_s": 458.70848291395686,
+          "p95_waiting_time_s": 291.48683425425617,
+          "simulation_duration_s": 1994.4999999989657,
+          "journey_wins": 0,
+          "policy_counts": {
+            "insertion": 961,
+            "look": 0,
+            "overrides": 0
+          }
+        },
+        "alg_hybrid_look": {
+          "average_waiting_time_s": 85.6798778036533,
+          "average_riding_time_s": 37.127250493731204,
+          "average_journey_time_s": 122.80712829738448,
+          "maximum_waiting_time_s": 257.53127325459974,
+          "p95_waiting_time_s": 203.25573520562438,
+          "simulation_duration_s": 1890.6499999988282,
+          "journey_wins": 0,
+          "policy_counts": {
+            "insertion": 0,
+            "look": 980,
+            "overrides": 0
+          }
+        },
+        "alg_adaptive": {
+          "average_waiting_time_s": 84.57157265380933,
+          "average_riding_time_s": 37.027216549787596,
+          "average_journey_time_s": 121.59878920359691,
+          "maximum_waiting_time_s": 516.9929486335586,
+          "p95_waiting_time_s": 212.53463533591227,
+          "simulation_duration_s": 1904.4166666654824,
+          "journey_wins": 0,
+          "policy_counts": {
+            "insertion": 570,
+            "look": 419,
+            "overrides": 0
+          }
+        },
+        "alg_nn_adaptive": {
+          "average_waiting_time_s": 93.33305594012567,
+          "average_riding_time_s": 35.19421864531953,
+          "average_journey_time_s": 128.52727458544524,
+          "maximum_waiting_time_s": 461.4813803988896,
+          "p95_waiting_time_s": 247.19536876300018,
+          "simulation_duration_s": 1920.649999998801,
+          "journey_wins": 0,
+          "policy_counts": {
+            "insertion": 813,
+            "look": 147,
+            "overrides": 0
+          }
+        },
+        "alg_nn_traffic": {
+          "average_waiting_time_s": 82.84879284118436,
+          "average_riding_time_s": 38.501389356439105,
+          "average_journey_time_s": 121.35018219762345,
+          "maximum_waiting_time_s": 426.9290550246484,
+          "p95_waiting_time_s": 202.4800184830358,
+          "simulation_duration_s": 1897.4333333321554,
+          "journey_wins": 2,
+          "policy_counts": {
+            "insertion": 578,
+            "look": 375,
+            "overrides": 99
+          }
+        }
+      }
+    },
+    {
+      "building": "tower",
+      "rate": 0.18,
+      "sessions": 3,
+      "algorithms": {
+        "alg_look": {
+          "average_waiting_time_s": 136.67069092902221,
+          "average_riding_time_s": 55.5584360532337,
+          "average_journey_time_s": 192.22912698225588,
+          "maximum_waiting_time_s": 614.0032537543692,
+          "p95_waiting_time_s": 357.26905453877004,
+          "simulation_duration_s": 2130.8499999989863,
+          "journey_wins": 1,
+          "policy_counts": {
+            "insertion": 0,
+            "look": 0,
+            "overrides": 0
+          }
+        },
+        "alg_hybrid_insertion": {
+          "average_waiting_time_s": 449.83015700295704,
+          "average_riding_time_s": 35.9960003420447,
+          "average_journey_time_s": 485.8261573450017,
+          "maximum_waiting_time_s": 1120.1329986848514,
+          "p95_waiting_time_s": 919.6168560291921,
+          "simulation_duration_s": 2831.950000001537,
+          "journey_wins": 0,
+          "policy_counts": {
+            "insertion": 1301,
+            "look": 0,
+            "overrides": 0
+          }
+        },
+        "alg_hybrid_look": {
+          "average_waiting_time_s": 129.77161128576648,
+          "average_riding_time_s": 52.74556621150312,
+          "average_journey_time_s": 182.5171774972696,
+          "maximum_waiting_time_s": 352.8108769241075,
+          "p95_waiting_time_s": 301.61080943794656,
+          "simulation_duration_s": 2005.9499999987233,
+          "journey_wins": 0,
+          "policy_counts": {
+            "insertion": 0,
+            "look": 1146,
+            "overrides": 0
+          }
+        },
+        "alg_adaptive": {
+          "average_waiting_time_s": 133.54576706249577,
+          "average_riding_time_s": 53.16926590491841,
+          "average_journey_time_s": 186.7150329674142,
+          "maximum_waiting_time_s": 399.84728990481966,
+          "p95_waiting_time_s": 301.74140281242046,
+          "simulation_duration_s": 2040.7333333320678,
+          "journey_wins": 0,
+          "policy_counts": {
+            "insertion": 210,
+            "look": 932,
+            "overrides": 0
+          }
+        },
+        "alg_nn_adaptive": {
+          "average_waiting_time_s": 135.49099060247596,
+          "average_riding_time_s": 52.97539403216804,
+          "average_journey_time_s": 188.46638463464396,
+          "maximum_waiting_time_s": 547.191859735846,
+          "p95_waiting_time_s": 330.0474672478969,
+          "simulation_duration_s": 2063.699999998745,
+          "journey_wins": 0,
+          "policy_counts": {
+            "insertion": 562,
+            "look": 551,
+            "overrides": 0
+          }
+        },
+        "alg_nn_traffic": {
+          "average_waiting_time_s": 121.71781975497686,
+          "average_riding_time_s": 56.18203353565659,
+          "average_journey_time_s": 177.89985329063344,
+          "maximum_waiting_time_s": 463.44702727043256,
+          "p95_waiting_time_s": 286.23426279802345,
+          "simulation_duration_s": 2016.4333333320603,
+          "journey_wins": 2,
+          "policy_counts": {
+            "insertion": 277,
+            "look": 861,
+            "overrides": 180
+          }
+        }
+      }
+    }
+  ],
+  "runs": [
+    {
+      "building": "tower",
+      "seed": 47,
+      "rate": 0.08,
+      "algorithm": "alg_look",
+      "benchmark": {
+        "algorithm": "alg_look",
+        "average_waiting_time_s": 56.98786649807513,
+        "passengers_picked_up": 147,
+        "total_waiting_time_s": 8377.216375217044,
+        "simulation_duration_s": 1917.6999999988036,
+        "passengers_dropped_off": 147,
+        "average_riding_time_s": 28.121403365417997,
+        "average_journey_time_s": 85.10926986349313,
+        "total_journey_time_s": 12511.06266993349,
+        "maximum_waiting_time_s": 269.2580504953156,
+        "p95_waiting_time_s": 146.5533049740809
+      },
+      "validated_passengers": 147,
+      "policy_stats": {},
+      "request_sha256": "a06a216bce41211fd38805933d1db1c0533685e103f45be78b8b5751dc29a187",
+      "output_sha256": "398f48cd1952a051f32b75b3cad4e69e5fa0bd484006a4cf4f098ec47e170be3",
+      "config_sha256": "416b92ddec75404ea707362acdb8f73c27245604e39c1cb295fdac89daad432c"
+    },
+    {
+      "building": "tower",
+      "seed": 47,
+      "rate": 0.08,
+      "algorithm": "alg_hybrid_insertion",
+      "benchmark": {
+        "algorithm": "alg_hybrid_insertion",
+        "average_waiting_time_s": 38.21977529744283,
+        "passengers_picked_up": 147,
+        "total_waiting_time_s": 5618.306968724096,
+        "simulation_duration_s": 1874.0499999988433,
+        "passengers_dropped_off": 147,
+        "average_riding_time_s": 22.5051570812542,
+        "average_journey_time_s": 60.72493237869701,
+        "total_journey_time_s": 8926.56505966846,
+        "maximum_waiting_time_s": 166.83596955235157,
+        "p95_waiting_time_s": 94.54939405447294
+      },
+      "validated_passengers": 147,
+      "policy_stats": {
+        "E1": {
+          "insertion": 116,
+          "look": 0
+        },
+        "E2": {
+          "insertion": 144,
+          "look": 0
+        }
+      },
+      "request_sha256": "a06a216bce41211fd38805933d1db1c0533685e103f45be78b8b5751dc29a187",
+      "output_sha256": "eecb17370316664e24737e5e94c10d13cfe82cfcdbc38b2ba0b4b96b41b3d083",
+      "config_sha256": "416b92ddec75404ea707362acdb8f73c27245604e39c1cb295fdac89daad432c"
+    },
+    {
+      "building": "tower",
+      "seed": 47,
+      "rate": 0.08,
+      "algorithm": "alg_hybrid_look",
+      "benchmark": {
+        "algorithm": "alg_hybrid_look",
+        "average_waiting_time_s": 45.92414652554244,
+        "passengers_picked_up": 147,
+        "total_waiting_time_s": 6750.849539254738,
+        "simulation_duration_s": 1899.9499999988197,
+        "passengers_dropped_off": 147,
+        "average_riding_time_s": 22.69110699196414,
+        "average_journey_time_s": 68.61525351750657,
+        "total_journey_time_s": 10086.442267073468,
+        "maximum_waiting_time_s": 164.61485910052056,
+        "p95_waiting_time_s": 118.83978281789541
+      },
+      "validated_passengers": 147,
+      "policy_stats": {
+        "E1": {
+          "insertion": 0,
+          "look": 117
+        },
+        "E2": {
+          "insertion": 0,
+          "look": 161
+        }
+      },
+      "request_sha256": "a06a216bce41211fd38805933d1db1c0533685e103f45be78b8b5751dc29a187",
+      "output_sha256": "a3bb971e4392409a627efcb06536b47160bda56b2080a35350b0d85041282571",
+      "config_sha256": "416b92ddec75404ea707362acdb8f73c27245604e39c1cb295fdac89daad432c"
+    },
+    {
+      "building": "tower",
+      "seed": 47,
+      "rate": 0.08,
+      "algorithm": "alg_adaptive",
+      "benchmark": {
+        "algorithm": "alg_adaptive",
+        "average_waiting_time_s": 38.98944284748366,
+        "passengers_picked_up": 147,
+        "total_waiting_time_s": 5731.448098580098,
+        "simulation_duration_s": 1889.699999998829,
+        "passengers_dropped_off": 147,
+        "average_riding_time_s": 24.19214907025297,
+        "average_journey_time_s": 63.18159191773664,
+        "total_journey_time_s": 9287.694011907286,
+        "maximum_waiting_time_s": 306.71429524489713,
+        "p95_waiting_time_s": 97.27966517873483
+      },
+      "validated_passengers": 147,
+      "policy_stats": {
+        "E1": {
+          "insertion": 113,
+          "look": 0
+        },
+        "E2": {
+          "insertion": 140,
+          "look": 8
+        }
+      },
+      "request_sha256": "a06a216bce41211fd38805933d1db1c0533685e103f45be78b8b5751dc29a187",
+      "output_sha256": "0f4888ca5dd11a0122f2109631c5ce250d6f9dca542e7b42b6fea6fc14bb1339",
+      "config_sha256": "416b92ddec75404ea707362acdb8f73c27245604e39c1cb295fdac89daad432c"
+    },
+    {
+      "building": "tower",
+      "seed": 47,
+      "rate": 0.08,
+      "algorithm": "alg_nn_adaptive",
+      "benchmark": {
+        "algorithm": "alg_nn_adaptive",
+        "average_waiting_time_s": 38.21977529744283,
+        "passengers_picked_up": 147,
+        "total_waiting_time_s": 5618.306968724096,
+        "simulation_duration_s": 1874.0499999988433,
+        "passengers_dropped_off": 147,
+        "average_riding_time_s": 22.5051570812542,
+        "average_journey_time_s": 60.72493237869701,
+        "total_journey_time_s": 8926.56505966846,
+        "maximum_waiting_time_s": 166.83596955235157,
+        "p95_waiting_time_s": 94.54939405447294
+      },
+      "validated_passengers": 147,
+      "policy_stats": {
+        "E1": {
+          "insertion": 116,
+          "look": 0
+        },
+        "E2": {
+          "insertion": 144,
+          "look": 0
+        }
+      },
+      "request_sha256": "a06a216bce41211fd38805933d1db1c0533685e103f45be78b8b5751dc29a187",
+      "output_sha256": "eecb17370316664e24737e5e94c10d13cfe82cfcdbc38b2ba0b4b96b41b3d083",
+      "config_sha256": "416b92ddec75404ea707362acdb8f73c27245604e39c1cb295fdac89daad432c"
+    },
+    {
+      "building": "tower",
+      "seed": 47,
+      "rate": 0.08,
+      "algorithm": "alg_nn_traffic",
+      "benchmark": {
+        "algorithm": "alg_nn_traffic",
+        "average_waiting_time_s": 39.83331949972813,
+        "passengers_picked_up": 147,
+        "total_waiting_time_s": 5855.497966460034,
+        "simulation_duration_s": 1884.4499999988338,
+        "passengers_dropped_off": 147,
+        "average_riding_time_s": 22.301696982460165,
+        "average_journey_time_s": 62.13501648218828,
+        "total_journey_time_s": 9133.847422881678,
+        "maximum_waiting_time_s": 166.83596955235157,
+        "p95_waiting_time_s": 107.68887133213502
+      },
+      "validated_passengers": 147,
+      "policy_stats": {
+        "E1": {
+          "insertion": 115,
+          "look": 0,
+          "overrides": 0
+        },
+        "E2": {
+          "insertion": 139,
+          "look": 7,
+          "overrides": 12
+        }
+      },
+      "request_sha256": "a06a216bce41211fd38805933d1db1c0533685e103f45be78b8b5751dc29a187",
+      "output_sha256": "7de833c1d7468690dcb7c9ae77835022caacab1b6aa2283880122bceba7a24e0",
+      "config_sha256": "416b92ddec75404ea707362acdb8f73c27245604e39c1cb295fdac89daad432c"
+    },
+    {
+      "building": "tower",
+      "seed": 47,
+      "rate": 0.12,
+      "algorithm": "alg_look",
+      "benchmark": {
+        "algorithm": "alg_look",
+        "average_waiting_time_s": 88.56108347317799,
+        "passengers_picked_up": 202,
+        "total_waiting_time_s": 17889.338861581953,
+        "simulation_duration_s": 1896.2499999988231,
+        "passengers_dropped_off": 202,
+        "average_riding_time_s": 35.94518637722928,
+        "average_journey_time_s": 124.50626985040732,
+        "total_journey_time_s": 25150.26650978228,
+        "maximum_waiting_time_s": 297.5287488413153,
+        "p95_waiting_time_s": 224.01979991189637
+      },
+      "validated_passengers": 202,
+      "policy_stats": {},
+      "request_sha256": "8a13e581fb4c75cae5b72e4c0b22f8732eec0fb69519cf045288cfc4a601bc71",
+      "output_sha256": "62ea33f99d4f8ca9e4a08356cc47b379662eef8be2221ef3e24a01bfebcbab04",
+      "config_sha256": "416b92ddec75404ea707362acdb8f73c27245604e39c1cb295fdac89daad432c"
+    },
+    {
+      "building": "tower",
+      "seed": 47,
+      "rate": 0.12,
+      "algorithm": "alg_hybrid_insertion",
+      "benchmark": {
+        "algorithm": "alg_hybrid_insertion",
+        "average_waiting_time_s": 93.7858259525215,
+        "passengers_picked_up": 202,
+        "total_waiting_time_s": 18944.736842409344,
+        "simulation_duration_s": 1899.9499999988197,
+        "passengers_dropped_off": 202,
+        "average_riding_time_s": 33.39550832074027,
+        "average_journey_time_s": 127.1813342732618,
+        "total_journey_time_s": 25690.62952319888,
+        "maximum_waiting_time_s": 416.2543407270042,
+        "p95_waiting_time_s": 232.48794938813944
+      },
+      "validated_passengers": 202,
+      "policy_stats": {
+        "E1": {
+          "insertion": 134,
+          "look": 0
+        },
+        "E2": {
+          "insertion": 176,
+          "look": 0
+        }
+      },
+      "request_sha256": "8a13e581fb4c75cae5b72e4c0b22f8732eec0fb69519cf045288cfc4a601bc71",
+      "output_sha256": "14f9fb4b772de501d27ca85a2be809ff477d369da179c45a10da583a95bf3465",
+      "config_sha256": "416b92ddec75404ea707362acdb8f73c27245604e39c1cb295fdac89daad432c"
+    },
+    {
+      "building": "tower",
+      "seed": 47,
+      "rate": 0.12,
+      "algorithm": "alg_hybrid_look",
+      "benchmark": {
+        "algorithm": "alg_hybrid_look",
+        "average_waiting_time_s": 85.19424846087061,
+        "passengers_picked_up": 202,
+        "total_waiting_time_s": 17209.238189095864,
+        "simulation_duration_s": 1871.4499999988457,
+        "passengers_dropped_off": 202,
+        "average_riding_time_s": 36.0168829200075,
+        "average_journey_time_s": 121.21113138087809,
+        "total_journey_time_s": 24484.648538937374,
+        "maximum_waiting_time_s": 236.73309256210212,
+        "p95_waiting_time_s": 195.65679191479234
+      },
+      "validated_passengers": 202,
+      "policy_stats": {
+        "E1": {
+          "insertion": 0,
+          "look": 140
+        },
+        "E2": {
+          "insertion": 0,
+          "look": 192
+        }
+      },
+      "request_sha256": "8a13e581fb4c75cae5b72e4c0b22f8732eec0fb69519cf045288cfc4a601bc71",
+      "output_sha256": "f2d641dc46e48f63440d4bf5442b7078b2915ac719deb0ab581f4b67d6726a34",
+      "config_sha256": "416b92ddec75404ea707362acdb8f73c27245604e39c1cb295fdac89daad432c"
+    },
+    {
+      "building": "tower",
+      "seed": 47,
+      "rate": 0.12,
+      "algorithm": "alg_adaptive",
+      "benchmark": {
+        "algorithm": "alg_adaptive",
+        "average_waiting_time_s": 81.92931446786753,
+        "passengers_picked_up": 202,
+        "total_waiting_time_s": 16549.72152250924,
+        "simulation_duration_s": 1883.0499999988351,
+        "passengers_dropped_off": 202,
+        "average_riding_time_s": 33.405768654696516,
+        "average_journey_time_s": 115.33508312256406,
+        "total_journey_time_s": 23297.68679075794,
+        "maximum_waiting_time_s": 733.5558719588421,
+        "p95_waiting_time_s": 206.7222415007892
+      },
+      "validated_passengers": 202,
+      "policy_stats": {
+        "E1": {
+          "insertion": 131,
+          "look": 1
+        },
+        "E2": {
+          "insertion": 55,
+          "look": 132
+        }
+      },
+      "request_sha256": "8a13e581fb4c75cae5b72e4c0b22f8732eec0fb69519cf045288cfc4a601bc71",
+      "output_sha256": "e4e59067215308441e9145b956462dd01815e7974c64a643554117ee615fcb5c",
+      "config_sha256": "416b92ddec75404ea707362acdb8f73c27245604e39c1cb295fdac89daad432c"
+    },
+    {
+      "building": "tower",
+      "seed": 47,
+      "rate": 0.12,
+      "algorithm": "alg_nn_adaptive",
+      "benchmark": {
+        "algorithm": "alg_nn_adaptive",
+        "average_waiting_time_s": 87.32602856026847,
+        "passengers_picked_up": 202,
+        "total_waiting_time_s": 17639.857769174232,
+        "simulation_duration_s": 1880.3499999988376,
+        "passengers_dropped_off": 202,
+        "average_riding_time_s": 34.02250405414604,
+        "average_journey_time_s": 121.34853261441448,
+        "total_journey_time_s": 24512.403588111723,
+        "maximum_waiting_time_s": 307.0765281276856,
+        "p95_waiting_time_s": 219.71907305319837
+      },
+      "validated_passengers": 202,
+      "policy_stats": {
+        "E1": {
+          "insertion": 138,
+          "look": 0
+        },
+        "E2": {
+          "insertion": 140,
+          "look": 36
+        }
+      },
+      "request_sha256": "8a13e581fb4c75cae5b72e4c0b22f8732eec0fb69519cf045288cfc4a601bc71",
+      "output_sha256": "3b8cf6adac4edd7faf8e8b3c6e15564a8053d369d779fb30bb83df3c0bd8cea4",
+      "config_sha256": "416b92ddec75404ea707362acdb8f73c27245604e39c1cb295fdac89daad432c"
+    },
+    {
+      "building": "tower",
+      "seed": 47,
+      "rate": 0.12,
+      "algorithm": "alg_nn_traffic",
+      "benchmark": {
+        "algorithm": "alg_nn_traffic",
+        "average_waiting_time_s": 76.83976497264483,
+        "passengers_picked_up": 202,
+        "total_waiting_time_s": 15521.632524474257,
+        "simulation_duration_s": 1849.6499999988655,
+        "passengers_dropped_off": 202,
+        "average_riding_time_s": 35.21748559305107,
+        "average_journey_time_s": 112.05725056569585,
+        "total_journey_time_s": 22635.564614270563,
+        "maximum_waiting_time_s": 358.2353530808848,
+        "p95_waiting_time_s": 198.21114466114454
+      },
+      "validated_passengers": 202,
+      "policy_stats": {
+        "E1": {
+          "insertion": 123,
+          "look": 6,
+          "overrides": 5
+        },
+        "E2": {
+          "insertion": 67,
+          "look": 117,
+          "overrides": 20
+        }
+      },
+      "request_sha256": "8a13e581fb4c75cae5b72e4c0b22f8732eec0fb69519cf045288cfc4a601bc71",
+      "output_sha256": "1d2dc999b82857abe2832c5b843952806a6febfa9fdd3b77e83af88f01995e8f",
+      "config_sha256": "416b92ddec75404ea707362acdb8f73c27245604e39c1cb295fdac89daad432c"
+    },
+    {
+      "building": "tower",
+      "seed": 47,
+      "rate": 0.18,
+      "algorithm": "alg_look",
+      "benchmark": {
+        "algorithm": "alg_look",
+        "average_waiting_time_s": 145.1860659506559,
+        "passengers_picked_up": 297,
+        "total_waiting_time_s": 43120.2615873448,
+        "simulation_duration_s": 2087.049999998827,
+        "passengers_dropped_off": 297,
+        "average_riding_time_s": 57.26237674899159,
+        "average_journey_time_s": 202.44844269964744,
+        "total_journey_time_s": 60127.18748179529,
+        "maximum_waiting_time_s": 824.9544022846399,
+        "p95_waiting_time_s": 400.1523432861097
+      },
+      "validated_passengers": 297,
+      "policy_stats": {},
+      "request_sha256": "b7762ff2cfc3eef5215b9519c8d1d6f82545bacc9d452166aca102d1b001d21b",
+      "output_sha256": "dba7bb26684354260c6dbe21db99740e454ff5d97cbb5678b00b257a7432394f",
+      "config_sha256": "416b92ddec75404ea707362acdb8f73c27245604e39c1cb295fdac89daad432c"
+    },
+    {
+      "building": "tower",
+      "seed": 47,
+      "rate": 0.18,
+      "algorithm": "alg_hybrid_insertion",
+      "benchmark": {
+        "algorithm": "alg_hybrid_insertion",
+        "average_waiting_time_s": 400.66285307872374,
+        "passengers_picked_up": 297,
+        "total_waiting_time_s": 118996.86736438095,
+        "simulation_duration_s": 2709.700000001092,
+        "passengers_dropped_off": 297,
+        "average_riding_time_s": 37.91080899515197,
+        "average_journey_time_s": 438.57366207387554,
+        "total_journey_time_s": 130256.37763594104,
+        "maximum_waiting_time_s": 993.5488707529296,
+        "p95_waiting_time_s": 849.6375746670315
+      },
+      "validated_passengers": 297,
+      "policy_stats": {
+        "E1": {
+          "insertion": 184,
+          "look": 0
+        },
+        "E2": {
+          "insertion": 247,
+          "look": 0
+        }
+      },
+      "request_sha256": "b7762ff2cfc3eef5215b9519c8d1d6f82545bacc9d452166aca102d1b001d21b",
+      "output_sha256": "f408ba052fd98408e04dd6df5d266852b8e63c02c9ea7eb0502fc468be9eb9e0",
+      "config_sha256": "416b92ddec75404ea707362acdb8f73c27245604e39c1cb295fdac89daad432c"
+    },
+    {
+      "building": "tower",
+      "seed": 47,
+      "rate": 0.18,
+      "algorithm": "alg_hybrid_look",
+      "benchmark": {
+        "algorithm": "alg_hybrid_look",
+        "average_waiting_time_s": 131.9227680085727,
+        "passengers_picked_up": 297,
+        "total_waiting_time_s": 39181.06209854609,
+        "simulation_duration_s": 1986.0499999987414,
+        "passengers_dropped_off": 297,
+        "average_riding_time_s": 53.247856132917654,
+        "average_journey_time_s": 185.17062414149044,
+        "total_journey_time_s": 54995.675370022655,
+        "maximum_waiting_time_s": 341.5689202205808,
+        "p95_waiting_time_s": 290.96190374485104
+      },
+      "validated_passengers": 297,
+      "policy_stats": {
+        "E1": {
+          "insertion": 0,
+          "look": 173
+        },
+        "E2": {
+          "insertion": 0,
+          "look": 209
+        }
+      },
+      "request_sha256": "b7762ff2cfc3eef5215b9519c8d1d6f82545bacc9d452166aca102d1b001d21b",
+      "output_sha256": "c1cb6a40a769fd46dec153d8c52100837b134ec6b5eb0c78c2d71ea05da1904f",
+      "config_sha256": "416b92ddec75404ea707362acdb8f73c27245604e39c1cb295fdac89daad432c"
+    },
+    {
+      "building": "tower",
+      "seed": 47,
+      "rate": 0.18,
+      "algorithm": "alg_adaptive",
+      "benchmark": {
+        "algorithm": "alg_adaptive",
+        "average_waiting_time_s": 136.95982826222493,
+        "passengers_picked_up": 297,
+        "total_waiting_time_s": 40677.06899388081,
+        "simulation_duration_s": 2016.299999998714,
+        "passengers_dropped_off": 297,
+        "average_riding_time_s": 54.039083075238715,
+        "average_journey_time_s": 190.9989113374636,
+        "total_journey_time_s": 56726.67666722669,
+        "maximum_waiting_time_s": 389.6160773969508,
+        "p95_waiting_time_s": 302.43044316593114
+      },
+      "validated_passengers": 297,
+      "policy_stats": {
+        "E1": {
+          "insertion": 43,
+          "look": 121
+        },
+        "E2": {
+          "insertion": 22,
+          "look": 193
+        }
+      },
+      "request_sha256": "b7762ff2cfc3eef5215b9519c8d1d6f82545bacc9d452166aca102d1b001d21b",
+      "output_sha256": "91213b2ed41845517ff7b80e0c0b29c44c4490b468065076a673884d22b8d982",
+      "config_sha256": "416b92ddec75404ea707362acdb8f73c27245604e39c1cb295fdac89daad432c"
+    },
+    {
+      "building": "tower",
+      "seed": 47,
+      "rate": 0.18,
+      "algorithm": "alg_nn_adaptive",
+      "benchmark": {
+        "algorithm": "alg_nn_adaptive",
+        "average_waiting_time_s": 131.78941967665185,
+        "passengers_picked_up": 297,
+        "total_waiting_time_s": 39141.4576439656,
+        "simulation_duration_s": 2045.949999998687,
+        "passengers_dropped_off": 297,
+        "average_riding_time_s": 49.63761357955183,
+        "average_journey_time_s": 181.4270332562036,
+        "total_journey_time_s": 53883.82887709247,
+        "maximum_waiting_time_s": 436.73155109908635,
+        "p95_waiting_time_s": 319.6957237441893
+      },
+      "validated_passengers": 297,
+      "policy_stats": {
+        "E1": {
+          "insertion": 131,
+          "look": 19
+        },
+        "E2": {
+          "insertion": 56,
+          "look": 154
+        }
+      },
+      "request_sha256": "b7762ff2cfc3eef5215b9519c8d1d6f82545bacc9d452166aca102d1b001d21b",
+      "output_sha256": "a1f51245b2a41836018aa8f715d1f741c3ce45637fc1c6fb3810b871b0ba321f",
+      "config_sha256": "416b92ddec75404ea707362acdb8f73c27245604e39c1cb295fdac89daad432c"
+    },
+    {
+      "building": "tower",
+      "seed": 47,
+      "rate": 0.18,
+      "algorithm": "alg_nn_traffic",
+      "benchmark": {
+        "algorithm": "alg_nn_traffic",
+        "average_waiting_time_s": 121.68557019499973,
+        "passengers_picked_up": 297,
+        "total_waiting_time_s": 36140.61434791492,
+        "simulation_duration_s": 1974.0499999987524,
+        "passengers_dropped_off": 297,
+        "average_riding_time_s": 55.44037976164229,
+        "average_journey_time_s": 177.12594995664202,
+        "total_journey_time_s": 52606.407137122675,
+        "maximum_waiting_time_s": 440.45582913248063,
+        "p95_waiting_time_s": 281.80989163848506
+      },
+      "validated_passengers": 297,
+      "policy_stats": {
+        "E1": {
+          "insertion": 58,
+          "look": 111,
+          "overrides": 33
+        },
+        "E2": {
+          "insertion": 30,
+          "look": 175,
+          "overrides": 33
+        }
+      },
+      "request_sha256": "b7762ff2cfc3eef5215b9519c8d1d6f82545bacc9d452166aca102d1b001d21b",
+      "output_sha256": "25c57496e4d31fa5b795393efaa9440ebaef06d42b8c234ae3dc416ef0317682",
+      "config_sha256": "416b92ddec75404ea707362acdb8f73c27245604e39c1cb295fdac89daad432c"
+    },
+    {
+      "building": "tower",
+      "seed": 48,
+      "rate": 0.08,
+      "algorithm": "alg_look",
+      "benchmark": {
+        "algorithm": "alg_look",
+        "average_waiting_time_s": 55.86501170875371,
+        "passengers_picked_up": 146,
+        "total_waiting_time_s": 8156.291709478042,
+        "simulation_duration_s": 1888.79999999883,
+        "passengers_dropped_off": 146,
+        "average_riding_time_s": 29.925388204531117,
+        "average_journey_time_s": 85.79039991328484,
+        "total_journey_time_s": 12525.398387339586,
+        "maximum_waiting_time_s": 213.6176174292325,
+        "p95_waiting_time_s": 180.53306566059752
+      },
+      "validated_passengers": 146,
+      "policy_stats": {},
+      "request_sha256": "3d187a34a56fdd9e4aae15ca73146423fefe19177144141de7a255aacbadade9",
+      "output_sha256": "9ba8acea6f1e5f3d09736b320c025b878e88b8a9918abbaa0c3641e5f0f58633",
+      "config_sha256": "416b92ddec75404ea707362acdb8f73c27245604e39c1cb295fdac89daad432c"
+    },
+    {
+      "building": "tower",
+      "seed": 48,
+      "rate": 0.08,
+      "algorithm": "alg_hybrid_insertion",
+      "benchmark": {
+        "algorithm": "alg_hybrid_insertion",
+        "average_waiting_time_s": 43.437062610312225,
+        "passengers_picked_up": 146,
+        "total_waiting_time_s": 6341.811141105585,
+        "simulation_duration_s": 1865.3999999988512,
+        "passengers_dropped_off": 146,
+        "average_riding_time_s": 24.970202116267032,
+        "average_journey_time_s": 68.40726472657924,
+        "total_journey_time_s": 9987.460650080568,
+        "maximum_waiting_time_s": 208.5563053128609,
+        "p95_waiting_time_s": 120.03461007152305
+      },
+      "validated_passengers": 146,
+      "policy_stats": {
+        "E1": {
+          "insertion": 103,
+          "look": 0
+        },
+        "E2": {
+          "insertion": 157,
+          "look": 0
+        }
+      },
+      "request_sha256": "3d187a34a56fdd9e4aae15ca73146423fefe19177144141de7a255aacbadade9",
+      "output_sha256": "8fe8ca759793b27431fa7f6de18df184e3f19875ab4d1ef9e6311f68b19f9ab3",
+      "config_sha256": "416b92ddec75404ea707362acdb8f73c27245604e39c1cb295fdac89daad432c"
+    },
+    {
+      "building": "tower",
+      "seed": 48,
+      "rate": 0.08,
+      "algorithm": "alg_hybrid_look",
+      "benchmark": {
+        "algorithm": "alg_hybrid_look",
+        "average_waiting_time_s": 47.68621785475702,
+        "passengers_picked_up": 146,
+        "total_waiting_time_s": 6962.1878067945245,
+        "simulation_duration_s": 1880.1999999988377,
+        "passengers_dropped_off": 146,
+        "average_riding_time_s": 24.109716256281985,
+        "average_journey_time_s": 71.79593411103902,
+        "total_journey_time_s": 10482.206380211697,
+        "maximum_waiting_time_s": 203.78015608019334,
+        "p95_waiting_time_s": 126.33853494891889
+      },
+      "validated_passengers": 146,
+      "policy_stats": {
+        "E1": {
+          "insertion": 0,
+          "look": 104
+        },
+        "E2": {
+          "insertion": 0,
+          "look": 155
+        }
+      },
+      "request_sha256": "3d187a34a56fdd9e4aae15ca73146423fefe19177144141de7a255aacbadade9",
+      "output_sha256": "43db34914cf2f825fd306d37aa98ac5d512befc27f8c3c02fd682a682d0e8650",
+      "config_sha256": "416b92ddec75404ea707362acdb8f73c27245604e39c1cb295fdac89daad432c"
+    },
+    {
+      "building": "tower",
+      "seed": 48,
+      "rate": 0.08,
+      "algorithm": "alg_adaptive",
+      "benchmark": {
+        "algorithm": "alg_adaptive",
+        "average_waiting_time_s": 46.22189907917776,
+        "passengers_picked_up": 146,
+        "total_waiting_time_s": 6748.397265559953,
+        "simulation_duration_s": 1860.049999998856,
+        "passengers_dropped_off": 146,
+        "average_riding_time_s": 25.149617979821922,
+        "average_journey_time_s": 71.3715170589997,
+        "total_journey_time_s": 10420.241490613957,
+        "maximum_waiting_time_s": 172.82062844028832,
+        "p95_waiting_time_s": 137.58777665382502
+      },
+      "validated_passengers": 146,
+      "policy_stats": {
+        "E1": {
+          "insertion": 106,
+          "look": 0
+        },
+        "E2": {
+          "insertion": 141,
+          "look": 13
+        }
+      },
+      "request_sha256": "3d187a34a56fdd9e4aae15ca73146423fefe19177144141de7a255aacbadade9",
+      "output_sha256": "75345419ec3c202d9283d17137b40e85af22e6c1b669aec6572f3e3f1c53522c",
+      "config_sha256": "416b92ddec75404ea707362acdb8f73c27245604e39c1cb295fdac89daad432c"
+    },
+    {
+      "building": "tower",
+      "seed": 48,
+      "rate": 0.08,
+      "algorithm": "alg_nn_adaptive",
+      "benchmark": {
+        "algorithm": "alg_nn_adaptive",
+        "average_waiting_time_s": 43.437062610312225,
+        "passengers_picked_up": 146,
+        "total_waiting_time_s": 6341.811141105585,
+        "simulation_duration_s": 1865.3999999988512,
+        "passengers_dropped_off": 146,
+        "average_riding_time_s": 24.970202116267032,
+        "average_journey_time_s": 68.40726472657924,
+        "total_journey_time_s": 9987.460650080568,
+        "maximum_waiting_time_s": 208.5563053128609,
+        "p95_waiting_time_s": 120.03461007152305
+      },
+      "validated_passengers": 146,
+      "policy_stats": {
+        "E1": {
+          "insertion": 103,
+          "look": 0
+        },
+        "E2": {
+          "insertion": 157,
+          "look": 0
+        }
+      },
+      "request_sha256": "3d187a34a56fdd9e4aae15ca73146423fefe19177144141de7a255aacbadade9",
+      "output_sha256": "8fe8ca759793b27431fa7f6de18df184e3f19875ab4d1ef9e6311f68b19f9ab3",
+      "config_sha256": "416b92ddec75404ea707362acdb8f73c27245604e39c1cb295fdac89daad432c"
+    },
+    {
+      "building": "tower",
+      "seed": 48,
+      "rate": 0.08,
+      "algorithm": "alg_nn_traffic",
+      "benchmark": {
+        "algorithm": "alg_nn_traffic",
+        "average_waiting_time_s": 42.86331047363017,
+        "passengers_picked_up": 146,
+        "total_waiting_time_s": 6258.043329150005,
+        "simulation_duration_s": 1857.4499999988584,
+        "passengers_dropped_off": 146,
+        "average_riding_time_s": 25.03062488402792,
+        "average_journey_time_s": 67.89393535765807,
+        "total_journey_time_s": 9912.514562218077,
+        "maximum_waiting_time_s": 184.6907321168933,
+        "p95_waiting_time_s": 137.58777665382502
+      },
+      "validated_passengers": 146,
+      "policy_stats": {
+        "E1": {
+          "insertion": 105,
+          "look": 0,
+          "overrides": 0
+        },
+        "E2": {
+          "insertion": 148,
+          "look": 14,
+          "overrides": 5
+        }
+      },
+      "request_sha256": "3d187a34a56fdd9e4aae15ca73146423fefe19177144141de7a255aacbadade9",
+      "output_sha256": "634a2ef3e7cb02be13bb882d024ea569eb20939cf7962ed5c514ca0dd6297210",
+      "config_sha256": "416b92ddec75404ea707362acdb8f73c27245604e39c1cb295fdac89daad432c"
+    },
+    {
+      "building": "tower",
+      "seed": 48,
+      "rate": 0.12,
+      "algorithm": "alg_look",
+      "benchmark": {
+        "algorithm": "alg_look",
+        "average_waiting_time_s": 81.83218788654248,
+        "passengers_picked_up": 198,
+        "total_waiting_time_s": 16202.773201535412,
+        "simulation_duration_s": 1931.7999999987908,
+        "passengers_dropped_off": 198,
+        "average_riding_time_s": 36.584823680839975,
+        "average_journey_time_s": 118.41701156738252,
+        "total_journey_time_s": 23446.568290341736,
+        "maximum_waiting_time_s": 277.0865162834622,
+        "p95_waiting_time_s": 236.41508404859815
+      },
+      "validated_passengers": 198,
+      "policy_stats": {},
+      "request_sha256": "58a0b919f753f92900e1224219fe9f7182c2ad169da96124f9275b34c0881f0a",
+      "output_sha256": "e9ca4445470969cce18cd751d55745ebd4b3b774b27db4f21f2fe064fdf0f261",
+      "config_sha256": "416b92ddec75404ea707362acdb8f73c27245604e39c1cb295fdac89daad432c"
+    },
+    {
+      "building": "tower",
+      "seed": 48,
+      "rate": 0.12,
+      "algorithm": "alg_hybrid_insertion",
+      "benchmark": {
+        "algorithm": "alg_hybrid_insertion",
+        "average_waiting_time_s": 105.60411792568723,
+        "passengers_picked_up": 198,
+        "total_waiting_time_s": 20909.615349286072,
+        "simulation_duration_s": 1882.4999999988356,
+        "passengers_dropped_off": 198,
+        "average_riding_time_s": 31.073094474822295,
+        "average_journey_time_s": 136.67721240050955,
+        "total_journey_time_s": 27062.088055300886,
+        "maximum_waiting_time_s": 472.2032750763261,
+        "p95_waiting_time_s": 246.73780488099976
+      },
+      "validated_passengers": 198,
+      "policy_stats": {
+        "E1": {
+          "insertion": 140,
+          "look": 0
+        },
+        "E2": {
+          "insertion": 163,
+          "look": 0
+        }
+      },
+      "request_sha256": "58a0b919f753f92900e1224219fe9f7182c2ad169da96124f9275b34c0881f0a",
+      "output_sha256": "062fb2fbb6e171cac0535edf1e5e24626c66af5a764fd5e285499fd1eaaee09e",
+      "config_sha256": "416b92ddec75404ea707362acdb8f73c27245604e39c1cb295fdac89daad432c"
+    },
+    {
+      "building": "tower",
+      "seed": 48,
+      "rate": 0.12,
+      "algorithm": "alg_hybrid_look",
+      "benchmark": {
+        "algorithm": "alg_hybrid_look",
+        "average_waiting_time_s": 72.13580993994016,
+        "passengers_picked_up": 198,
+        "total_waiting_time_s": 14282.890368108152,
+        "simulation_duration_s": 1907.5999999988128,
+        "passengers_dropped_off": 198,
+        "average_riding_time_s": 35.07107184485721,
+        "average_journey_time_s": 107.2068817847974,
+        "total_journey_time_s": 21226.962593389886,
+        "maximum_waiting_time_s": 253.33347669714863,
+        "p95_waiting_time_s": 192.02298711387277
+      },
+      "validated_passengers": 198,
+      "policy_stats": {
+        "E1": {
+          "insertion": 0,
+          "look": 124
+        },
+        "E2": {
+          "insertion": 0,
+          "look": 186
+        }
+      },
+      "request_sha256": "58a0b919f753f92900e1224219fe9f7182c2ad169da96124f9275b34c0881f0a",
+      "output_sha256": "b7f8984bd0fc96752b3b91112bab3614a007ef3f313450490da23a4587e6e48e",
+      "config_sha256": "416b92ddec75404ea707362acdb8f73c27245604e39c1cb295fdac89daad432c"
+    },
+    {
+      "building": "tower",
+      "seed": 48,
+      "rate": 0.12,
+      "algorithm": "alg_adaptive",
+      "benchmark": {
+        "algorithm": "alg_adaptive",
+        "average_waiting_time_s": 70.83333381896455,
+        "passengers_picked_up": 198,
+        "total_waiting_time_s": 14025.00009615498,
+        "simulation_duration_s": 1889.9999999988288,
+        "passengers_dropped_off": 198,
+        "average_riding_time_s": 35.43176082191001,
+        "average_journey_time_s": 106.2650946408745,
+        "total_journey_time_s": 21040.48873889315,
+        "maximum_waiting_time_s": 341.1546153547139,
+        "p95_waiting_time_s": 182.04265841304937
+      },
+      "validated_passengers": 198,
+      "policy_stats": {
+        "E1": {
+          "insertion": 141,
+          "look": 0
+        },
+        "E2": {
+          "insertion": 65,
+          "look": 112
+        }
+      },
+      "request_sha256": "58a0b919f753f92900e1224219fe9f7182c2ad169da96124f9275b34c0881f0a",
+      "output_sha256": "e2ef6cd05bbeccde72e64c980158f650d8f4ecea0a515070c45628cfb7fe4188",
+      "config_sha256": "416b92ddec75404ea707362acdb8f73c27245604e39c1cb295fdac89daad432c"
+    },
+    {
+      "building": "tower",
+      "seed": 48,
+      "rate": 0.12,
+      "algorithm": "alg_nn_adaptive",
+      "benchmark": {
+        "algorithm": "alg_nn_adaptive",
+        "average_waiting_time_s": 92.56288796571137,
+        "passengers_picked_up": 198,
+        "total_waiting_time_s": 18327.45181721085,
+        "simulation_duration_s": 1922.9499999987988,
+        "passengers_dropped_off": 198,
+        "average_riding_time_s": 32.37191806721841,
+        "average_journey_time_s": 124.93480603292983,
+        "total_journey_time_s": 24737.09159452011,
+        "maximum_waiting_time_s": 675.5109256462417,
+        "p95_waiting_time_s": 275.6644736496057
+      },
+      "validated_passengers": 198,
+      "policy_stats": {
+        "E1": {
+          "insertion": 135,
+          "look": 0
+        },
+        "E2": {
+          "insertion": 133,
+          "look": 44
+        }
+      },
+      "request_sha256": "58a0b919f753f92900e1224219fe9f7182c2ad169da96124f9275b34c0881f0a",
+      "output_sha256": "7840a29afa7199c0679ed82dada17a98871ad71880290b092367892ce942e012",
+      "config_sha256": "416b92ddec75404ea707362acdb8f73c27245604e39c1cb295fdac89daad432c"
+    },
+    {
+      "building": "tower",
+      "seed": 48,
+      "rate": 0.12,
+      "algorithm": "alg_nn_traffic",
+      "benchmark": {
+        "algorithm": "alg_nn_traffic",
+        "average_waiting_time_s": 71.75300141384116,
+        "passengers_picked_up": 198,
+        "total_waiting_time_s": 14207.094279940551,
+        "simulation_duration_s": 1885.499999998833,
+        "passengers_dropped_off": 198,
+        "average_riding_time_s": 34.28100762846291,
+        "average_journey_time_s": 106.03400904230413,
+        "total_journey_time_s": 20994.733790376216,
+        "maximum_waiting_time_s": 416.05160220603756,
+        "p95_waiting_time_s": 183.21417172047268
+      },
+      "validated_passengers": 198,
+      "policy_stats": {
+        "E1": {
+          "insertion": 121,
+          "look": 8,
+          "overrides": 11
+        },
+        "E2": {
+          "insertion": 94,
+          "look": 82,
+          "overrides": 21
+        }
+      },
+      "request_sha256": "58a0b919f753f92900e1224219fe9f7182c2ad169da96124f9275b34c0881f0a",
+      "output_sha256": "cfa56b2241d4df9032f1c7feb60fa679e7468300f2d209647f18253f4e17240d",
+      "config_sha256": "416b92ddec75404ea707362acdb8f73c27245604e39c1cb295fdac89daad432c"
+    },
+    {
+      "building": "tower",
+      "seed": 48,
+      "rate": 0.18,
+      "algorithm": "alg_look",
+      "benchmark": {
+        "algorithm": "alg_look",
+        "average_waiting_time_s": 109.13856593404263,
+        "passengers_picked_up": 283,
+        "total_waiting_time_s": 30886.214159334064,
+        "simulation_duration_s": 2102.699999998884,
+        "passengers_dropped_off": 283,
+        "average_riding_time_s": 50.024370984702834,
+        "average_journey_time_s": 159.16293691874543,
+        "total_journey_time_s": 45043.11114800496,
+        "maximum_waiting_time_s": 339.80439582895497,
+        "p95_waiting_time_s": 267.9508164783442
+      },
+      "validated_passengers": 283,
+      "policy_stats": {},
+      "request_sha256": "d3f36eae11287a10dd0d891d503d638c8dd69d330749116ac9b2d11272af433d",
+      "output_sha256": "f197a5a78fff96320eef68be0ec5b129f582eb72a40fa2b77cf3931c82ee1ae6",
+      "config_sha256": "416b92ddec75404ea707362acdb8f73c27245604e39c1cb295fdac89daad432c"
+    },
+    {
+      "building": "tower",
+      "seed": 48,
+      "rate": 0.18,
+      "algorithm": "alg_hybrid_insertion",
+      "benchmark": {
+        "algorithm": "alg_hybrid_insertion",
+        "average_waiting_time_s": 360.024676720001,
+        "passengers_picked_up": 283,
+        "total_waiting_time_s": 101886.98351176029,
+        "simulation_duration_s": 2554.1500000005262,
+        "passengers_dropped_off": 283,
+        "average_riding_time_s": 36.14378670065224,
+        "average_journey_time_s": 396.16846342065315,
+        "total_journey_time_s": 112115.67514804484,
+        "maximum_waiting_time_s": 827.1047775514085,
+        "p95_waiting_time_s": 648.4640068812846
+      },
+      "validated_passengers": 283,
+      "policy_stats": {
+        "E1": {
+          "insertion": 168,
+          "look": 0
+        },
+        "E2": {
+          "insertion": 228,
+          "look": 0
+        }
+      },
+      "request_sha256": "d3f36eae11287a10dd0d891d503d638c8dd69d330749116ac9b2d11272af433d",
+      "output_sha256": "e555a93afa400903c004682b77ee11a124e8d5d5ed29254ae3e898f2d39d17c8",
+      "config_sha256": "416b92ddec75404ea707362acdb8f73c27245604e39c1cb295fdac89daad432c"
+    },
+    {
+      "building": "tower",
+      "seed": 48,
+      "rate": 0.18,
+      "algorithm": "alg_hybrid_look",
+      "benchmark": {
+        "algorithm": "alg_hybrid_look",
+        "average_waiting_time_s": 115.32738933160016,
+        "passengers_picked_up": 283,
+        "total_waiting_time_s": 32637.651180842844,
+        "simulation_duration_s": 2002.5999999987264,
+        "passengers_dropped_off": 283,
+        "average_riding_time_s": 47.82962063806567,
+        "average_journey_time_s": 163.15700996966578,
+        "total_journey_time_s": 46173.43382141542,
+        "maximum_waiting_time_s": 338.56987327343074,
+        "p95_waiting_time_s": 291.20250441382143
+      },
+      "validated_passengers": 283,
+      "policy_stats": {
+        "E1": {
+          "insertion": 0,
+          "look": 167
+        },
+        "E2": {
+          "insertion": 0,
+          "look": 210
+        }
+      },
+      "request_sha256": "d3f36eae11287a10dd0d891d503d638c8dd69d330749116ac9b2d11272af433d",
+      "output_sha256": "b256c1f3dd565ab1de229da091080f212dc49b3f5364251a21f5da2cef80d5a9",
+      "config_sha256": "416b92ddec75404ea707362acdb8f73c27245604e39c1cb295fdac89daad432c"
+    },
+    {
+      "building": "tower",
+      "seed": 48,
+      "rate": 0.18,
+      "algorithm": "alg_adaptive",
+      "benchmark": {
+        "algorithm": "alg_adaptive",
+        "average_waiting_time_s": 125.76529794479413,
+        "passengers_picked_up": 283,
+        "total_waiting_time_s": 35591.57931837674,
+        "simulation_duration_s": 2029.5999999987018,
+        "passengers_dropped_off": 283,
+        "average_riding_time_s": 48.34934899419781,
+        "average_journey_time_s": 174.11464693899197,
+        "total_journey_time_s": 49274.445083734725,
+        "maximum_waiting_time_s": 428.9541300543601,
+        "p95_waiting_time_s": 288.604187916219
+      },
+      "validated_passengers": 283,
+      "policy_stats": {
+        "E1": {
+          "insertion": 78,
+          "look": 85
+        },
+        "E2": {
+          "insertion": 17,
+          "look": 195
+        }
+      },
+      "request_sha256": "d3f36eae11287a10dd0d891d503d638c8dd69d330749116ac9b2d11272af433d",
+      "output_sha256": "1f075d0840e42b7721020bc098a8f65cfeea45e26820e650bd0810c2b2af84e6",
+      "config_sha256": "416b92ddec75404ea707362acdb8f73c27245604e39c1cb295fdac89daad432c"
+    },
+    {
+      "building": "tower",
+      "seed": 48,
+      "rate": 0.18,
+      "algorithm": "alg_nn_adaptive",
+      "benchmark": {
+        "algorithm": "alg_nn_adaptive",
+        "average_waiting_time_s": 125.2218392379093,
+        "passengers_picked_up": 283,
+        "total_waiting_time_s": 35437.78050432833,
+        "simulation_duration_s": 2054.349999998708,
+        "passengers_dropped_off": 283,
+        "average_riding_time_s": 53.99788691837001,
+        "average_journey_time_s": 179.21972615627928,
+        "total_journey_time_s": 50719.18250222704,
+        "maximum_waiting_time_s": 488.71378489669337,
+        "p95_waiting_time_s": 312.2145673579373
+      },
+      "validated_passengers": 283,
+      "policy_stats": {
+        "E1": {
+          "insertion": 144,
+          "look": 15
+        },
+        "E2": {
+          "insertion": 75,
+          "look": 132
+        }
+      },
+      "request_sha256": "d3f36eae11287a10dd0d891d503d638c8dd69d330749116ac9b2d11272af433d",
+      "output_sha256": "1ada80e509ea39bcd99e3b103d19666ef6c42f9ccf46792d91322f2bccf086db",
+      "config_sha256": "416b92ddec75404ea707362acdb8f73c27245604e39c1cb295fdac89daad432c"
+    },
+    {
+      "building": "tower",
+      "seed": 48,
+      "rate": 0.18,
+      "algorithm": "alg_nn_traffic",
+      "benchmark": {
+        "algorithm": "alg_nn_traffic",
+        "average_waiting_time_s": 109.6545497763057,
+        "passengers_picked_up": 283,
+        "total_waiting_time_s": 31032.23758669451,
+        "simulation_duration_s": 2018.5499999987119,
+        "passengers_dropped_off": 283,
+        "average_riding_time_s": 53.32304933332659,
+        "average_journey_time_s": 162.97759910963222,
+        "total_journey_time_s": 46122.66054802592,
+        "maximum_waiting_time_s": 360.68804169817565,
+        "p95_waiting_time_s": 265.26492611355457
+      },
+      "validated_passengers": 283,
+      "policy_stats": {
+        "E1": {
+          "insertion": 76,
+          "look": 90,
+          "overrides": 32
+        },
+        "E2": {
+          "insertion": 31,
+          "look": 181,
+          "overrides": 22
+        }
+      },
+      "request_sha256": "d3f36eae11287a10dd0d891d503d638c8dd69d330749116ac9b2d11272af433d",
+      "output_sha256": "5c28c734ec55bcefe79c2e2a849582182656d719955fd82d8db8344420b32662",
+      "config_sha256": "416b92ddec75404ea707362acdb8f73c27245604e39c1cb295fdac89daad432c"
+    },
+    {
+      "building": "tower",
+      "seed": 49,
+      "rate": 0.08,
+      "algorithm": "alg_look",
+      "benchmark": {
+        "algorithm": "alg_look",
+        "average_waiting_time_s": 65.70925479728129,
+        "passengers_picked_up": 164,
+        "total_waiting_time_s": 10776.317786754133,
+        "simulation_duration_s": 1932.2499999987904,
+        "passengers_dropped_off": 164,
+        "average_riding_time_s": 32.02176252100997,
+        "average_journey_time_s": 97.73101731829126,
+        "total_journey_time_s": 16027.886840199766,
+        "maximum_waiting_time_s": 218.43717538768976,
+        "p95_waiting_time_s": 191.81381850426715
+      },
+      "validated_passengers": 164,
+      "policy_stats": {},
+      "request_sha256": "acfa795d3cff62e4fc3cc840018b48bf8421a97fc64decba0e193c6c0ef52ead",
+      "output_sha256": "07e19d7d5bcee6642ea93185cf24c6580f15e6c37f02a431ea732a71641b7bac",
+      "config_sha256": "416b92ddec75404ea707362acdb8f73c27245604e39c1cb295fdac89daad432c"
+    },
+    {
+      "building": "tower",
+      "seed": 49,
+      "rate": 0.08,
+      "algorithm": "alg_hybrid_insertion",
+      "benchmark": {
+        "algorithm": "alg_hybrid_insertion",
+        "average_waiting_time_s": 51.42968746116964,
+        "passengers_picked_up": 164,
+        "total_waiting_time_s": 8434.468743631822,
+        "simulation_duration_s": 1954.69999999877,
+        "passengers_dropped_off": 164,
+        "average_riding_time_s": 26.654525282933022,
+        "average_journey_time_s": 78.08421274410264,
+        "total_journey_time_s": 12805.810890032833,
+        "maximum_waiting_time_s": 295.08072246063875,
+        "p95_waiting_time_s": 141.1430843177934
+      },
+      "validated_passengers": 164,
+      "policy_stats": {
+        "E1": {
+          "insertion": 122,
+          "look": 0
+        },
+        "E2": {
+          "insertion": 170,
+          "look": 0
+        }
+      },
+      "request_sha256": "acfa795d3cff62e4fc3cc840018b48bf8421a97fc64decba0e193c6c0ef52ead",
+      "output_sha256": "5a4e9efc2f6b09cd817ed5e5b6973c8f80a8b0de0eab3b775f5e0f88b7f141ae",
+      "config_sha256": "416b92ddec75404ea707362acdb8f73c27245604e39c1cb295fdac89daad432c"
+    },
+    {
+      "building": "tower",
+      "seed": 49,
+      "rate": 0.08,
+      "algorithm": "alg_hybrid_look",
+      "benchmark": {
+        "algorithm": "alg_hybrid_look",
+        "average_waiting_time_s": 53.30008812004984,
+        "passengers_picked_up": 164,
+        "total_waiting_time_s": 8741.214451688174,
+        "simulation_duration_s": 1890.2999999988285,
+        "passengers_dropped_off": 164,
+        "average_riding_time_s": 29.601587323387648,
+        "average_journey_time_s": 82.90167544343747,
+        "total_journey_time_s": 13595.874772723746,
+        "maximum_waiting_time_s": 175.69906974067294,
+        "p95_waiting_time_s": 127.36211836954885
+      },
+      "validated_passengers": 164,
+      "policy_stats": {
+        "E1": {
+          "insertion": 0,
+          "look": 116
+        },
+        "E2": {
+          "insertion": 0,
+          "look": 178
+        }
+      },
+      "request_sha256": "acfa795d3cff62e4fc3cc840018b48bf8421a97fc64decba0e193c6c0ef52ead",
+      "output_sha256": "0358c4b0c5ea9fd4ab8db00c7a375f6fbe651acb6f4e009a10a0e3d58823ed86",
+      "config_sha256": "416b92ddec75404ea707362acdb8f73c27245604e39c1cb295fdac89daad432c"
+    },
+    {
+      "building": "tower",
+      "seed": 49,
+      "rate": 0.08,
+      "algorithm": "alg_adaptive",
+      "benchmark": {
+        "algorithm": "alg_adaptive",
+        "average_waiting_time_s": 43.53216835858209,
+        "passengers_picked_up": 164,
+        "total_waiting_time_s": 7139.275610807463,
+        "simulation_duration_s": 1896.399999998823,
+        "passengers_dropped_off": 164,
+        "average_riding_time_s": 25.950928424933068,
+        "average_journey_time_s": 69.48309678351515,
+        "total_journey_time_s": 11395.227872496484,
+        "maximum_waiting_time_s": 275.5394758755599,
+        "p95_waiting_time_s": 115.99638327273396
+      },
+      "validated_passengers": 164,
+      "policy_stats": {
+        "E1": {
+          "insertion": 121,
+          "look": 0
+        },
+        "E2": {
+          "insertion": 151,
+          "look": 10
+        }
+      },
+      "request_sha256": "acfa795d3cff62e4fc3cc840018b48bf8421a97fc64decba0e193c6c0ef52ead",
+      "output_sha256": "bec1028dd961f9c64fc4b60b800dbfaaccab90ad6942766a1539adde953c41d0",
+      "config_sha256": "416b92ddec75404ea707362acdb8f73c27245604e39c1cb295fdac89daad432c"
+    },
+    {
+      "building": "tower",
+      "seed": 49,
+      "rate": 0.08,
+      "algorithm": "alg_nn_adaptive",
+      "benchmark": {
+        "algorithm": "alg_nn_adaptive",
+        "average_waiting_time_s": 51.221955598788036,
+        "passengers_picked_up": 164,
+        "total_waiting_time_s": 8400.400718201237,
+        "simulation_duration_s": 1939.0499999987842,
+        "passengers_dropped_off": 164,
+        "average_riding_time_s": 26.7030934989939,
+        "average_journey_time_s": 77.92504909778192,
+        "total_journey_time_s": 12779.708052036234,
+        "maximum_waiting_time_s": 230.61577454581197,
+        "p95_waiting_time_s": 141.1430843177934
+      },
+      "validated_passengers": 164,
+      "policy_stats": {
+        "E1": {
+          "insertion": 126,
+          "look": 0
+        },
+        "E2": {
+          "insertion": 166,
+          "look": 3
+        }
+      },
+      "request_sha256": "acfa795d3cff62e4fc3cc840018b48bf8421a97fc64decba0e193c6c0ef52ead",
+      "output_sha256": "259fa1127e40fa904aea8cdb7eb2f273d7f03e6a6c01c9d45fc745e01896ae69",
+      "config_sha256": "416b92ddec75404ea707362acdb8f73c27245604e39c1cb295fdac89daad432c"
+    },
+    {
+      "building": "tower",
+      "seed": 49,
+      "rate": 0.08,
+      "algorithm": "alg_nn_traffic",
+      "benchmark": {
+        "algorithm": "alg_nn_traffic",
+        "average_waiting_time_s": 47.32199211768235,
+        "passengers_picked_up": 164,
+        "total_waiting_time_s": 7760.806707299906,
+        "simulation_duration_s": 1917.7499999988036,
+        "passengers_dropped_off": 164,
+        "average_riding_time_s": 27.70541617234619,
+        "average_journey_time_s": 75.02740829002856,
+        "total_journey_time_s": 12304.494959564683,
+        "maximum_waiting_time_s": 204.60030978756583,
+        "p95_waiting_time_s": 146.84181900882595
+      },
+      "validated_passengers": 164,
+      "policy_stats": {
+        "E1": {
+          "insertion": 118,
+          "look": 2,
+          "overrides": 2
+        },
+        "E2": {
+          "insertion": 147,
+          "look": 17,
+          "overrides": 13
+        }
+      },
+      "request_sha256": "acfa795d3cff62e4fc3cc840018b48bf8421a97fc64decba0e193c6c0ef52ead",
+      "output_sha256": "1a62d575d01c1eccaf37458b4823bfbabda675b6b8b8115c3894880a0aa89117",
+      "config_sha256": "416b92ddec75404ea707362acdb8f73c27245604e39c1cb295fdac89daad432c"
+    },
+    {
+      "building": "tower",
+      "seed": 49,
+      "rate": 0.12,
+      "algorithm": "alg_look",
+      "benchmark": {
+        "algorithm": "alg_look",
+        "average_waiting_time_s": 96.44943879974905,
+        "passengers_picked_up": 235,
+        "total_waiting_time_s": 22665.618117941027,
+        "simulation_duration_s": 1962.4999999987629,
+        "passengers_dropped_off": 235,
+        "average_riding_time_s": 42.673659187832456,
+        "average_journey_time_s": 139.12309798758147,
+        "total_journey_time_s": 32693.92802708165,
+        "maximum_waiting_time_s": 312.31418758213135,
+        "p95_waiting_time_s": 280.7002867623753
+      },
+      "validated_passengers": 235,
+      "policy_stats": {},
+      "request_sha256": "13ee80c932bb901a6fb0929e0f7dd4fdfbfb55c5512053e51d9665f59a20d18f",
+      "output_sha256": "d725e936cfa2a5cbaa8d76f57f4b9a697fed363bc8bf2ae27027f96985c196bb",
+      "config_sha256": "416b92ddec75404ea707362acdb8f73c27245604e39c1cb295fdac89daad432c"
+    },
+    {
+      "building": "tower",
+      "seed": 49,
+      "rate": 0.12,
+      "algorithm": "alg_hybrid_insertion",
+      "benchmark": {
+        "algorithm": "alg_hybrid_insertion",
+        "average_waiting_time_s": 168.49423603434988,
+        "passengers_picked_up": 235,
+        "total_waiting_time_s": 39596.14546807222,
+        "simulation_duration_s": 2201.0499999992417,
+        "passengers_dropped_off": 235,
+        "average_riding_time_s": 33.380105169537124,
+        "average_journey_time_s": 201.87434120388693,
+        "total_journey_time_s": 47440.47018291343,
+        "maximum_waiting_time_s": 487.6678329385402,
+        "p95_waiting_time_s": 395.23474849362924
+      },
+      "validated_passengers": 235,
+      "policy_stats": {
+        "E1": {
+          "insertion": 153,
+          "look": 0
+        },
+        "E2": {
+          "insertion": 195,
+          "look": 0
+        }
+      },
+      "request_sha256": "13ee80c932bb901a6fb0929e0f7dd4fdfbfb55c5512053e51d9665f59a20d18f",
+      "output_sha256": "655a700cc3f49cd5a98caf4d0f32a6bda862349bafc15f878710cd29989dbf69",
+      "config_sha256": "416b92ddec75404ea707362acdb8f73c27245604e39c1cb295fdac89daad432c"
+    },
+    {
+      "building": "tower",
+      "seed": 49,
+      "rate": 0.12,
+      "algorithm": "alg_hybrid_look",
+      "benchmark": {
+        "algorithm": "alg_hybrid_look",
+        "average_waiting_time_s": 99.70957501014914,
+        "passengers_picked_up": 235,
+        "total_waiting_time_s": 23431.750127385047,
+        "simulation_duration_s": 1892.8999999988262,
+        "passengers_dropped_off": 235,
+        "average_riding_time_s": 40.2937967163289,
+        "average_journey_time_s": 140.00337172647795,
+        "total_journey_time_s": 32900.79235572232,
+        "maximum_waiting_time_s": 282.5272505045484,
+        "p95_waiting_time_s": 222.08742658820802
+      },
+      "validated_passengers": 235,
+      "policy_stats": {
+        "E1": {
+          "insertion": 0,
+          "look": 146
+        },
+        "E2": {
+          "insertion": 0,
+          "look": 192
+        }
+      },
+      "request_sha256": "13ee80c932bb901a6fb0929e0f7dd4fdfbfb55c5512053e51d9665f59a20d18f",
+      "output_sha256": "a153275718c3dfff0afd7b58b1b5b16861b57b190a68bfa46d20f8fa2a46b833",
+      "config_sha256": "416b92ddec75404ea707362acdb8f73c27245604e39c1cb295fdac89daad432c"
+    },
+    {
+      "building": "tower",
+      "seed": 49,
+      "rate": 0.12,
+      "algorithm": "alg_adaptive",
+      "benchmark": {
+        "algorithm": "alg_adaptive",
+        "average_waiting_time_s": 100.9520696745959,
+        "passengers_picked_up": 235,
+        "total_waiting_time_s": 23723.73637353004,
+        "simulation_duration_s": 1940.1999999987831,
+        "passengers_dropped_off": 235,
+        "average_riding_time_s": 42.24412017275626,
+        "average_journey_time_s": 143.19618984735217,
+        "total_journey_time_s": 33651.104614127755,
+        "maximum_waiting_time_s": 476.26835858712,
+        "p95_waiting_time_s": 248.8390060938982
+      },
+      "validated_passengers": 235,
+      "policy_stats": {
+        "E1": {
+          "insertion": 129,
+          "look": 24
+        },
+        "E2": {
+          "insertion": 49,
+          "look": 150
+        }
+      },
+      "request_sha256": "13ee80c932bb901a6fb0929e0f7dd4fdfbfb55c5512053e51d9665f59a20d18f",
+      "output_sha256": "bf814014c6b04c4bce3e079b3c9010f421d51e673814ffef5706bed25e6ac00a",
+      "config_sha256": "416b92ddec75404ea707362acdb8f73c27245604e39c1cb295fdac89daad432c"
+    },
+    {
+      "building": "tower",
+      "seed": 49,
+      "rate": 0.12,
+      "algorithm": "alg_nn_adaptive",
+      "benchmark": {
+        "algorithm": "alg_nn_adaptive",
+        "average_waiting_time_s": 100.11025129439719,
+        "passengers_picked_up": 235,
+        "total_waiting_time_s": 23525.90905418334,
+        "simulation_duration_s": 1958.6499999987664,
+        "passengers_dropped_off": 235,
+        "average_riding_time_s": 39.188233814594135,
+        "average_journey_time_s": 139.29848510899137,
+        "total_journey_time_s": 32735.144000612974,
+        "maximum_waiting_time_s": 401.8566874227415,
+        "p95_waiting_time_s": 246.20255958619646
+      },
+      "validated_passengers": 235,
+      "policy_stats": {
+        "E1": {
+          "insertion": 146,
+          "look": 0
+        },
+        "E2": {
+          "insertion": 121,
+          "look": 67
+        }
+      },
+      "request_sha256": "13ee80c932bb901a6fb0929e0f7dd4fdfbfb55c5512053e51d9665f59a20d18f",
+      "output_sha256": "eaa02ad5d86eb680b49144c887ce88c4806977018a19e727a80eb300885007ec",
+      "config_sha256": "416b92ddec75404ea707362acdb8f73c27245604e39c1cb295fdac89daad432c"
+    },
+    {
+      "building": "tower",
+      "seed": 49,
+      "rate": 0.12,
+      "algorithm": "alg_nn_traffic",
+      "benchmark": {
+        "algorithm": "alg_nn_traffic",
+        "average_waiting_time_s": 99.95361213706708,
+        "passengers_picked_up": 235,
+        "total_waiting_time_s": 23489.098852210765,
+        "simulation_duration_s": 1957.1499999987677,
+        "passengers_dropped_off": 235,
+        "average_riding_time_s": 46.005674847803334,
+        "average_journey_time_s": 145.95928698487037,
+        "total_journey_time_s": 34300.43244144454,
+        "maximum_waiting_time_s": 506.50020978702287,
+        "p95_waiting_time_s": 226.01473906749015
+      },
+      "validated_passengers": 235,
+      "policy_stats": {
+        "E1": {
+          "insertion": 109,
+          "look": 36,
+          "overrides": 13
+        },
+        "E2": {
+          "insertion": 64,
+          "look": 126,
+          "overrides": 29
+        }
+      },
+      "request_sha256": "13ee80c932bb901a6fb0929e0f7dd4fdfbfb55c5512053e51d9665f59a20d18f",
+      "output_sha256": "2ad69a211a1a30aa7fea7c73a333a80c6d77687273d1e86b3c5e4511c1a7dfb6",
+      "config_sha256": "416b92ddec75404ea707362acdb8f73c27245604e39c1cb295fdac89daad432c"
+    },
+    {
+      "building": "tower",
+      "seed": 49,
+      "rate": 0.18,
+      "algorithm": "alg_look",
+      "benchmark": {
+        "algorithm": "alg_look",
+        "average_waiting_time_s": 155.68744090236814,
+        "passengers_picked_up": 343,
+        "total_waiting_time_s": 53400.79222951227,
+        "simulation_duration_s": 2202.799999999248,
+        "passengers_dropped_off": 343,
+        "average_riding_time_s": 59.38856042600666,
+        "average_journey_time_s": 215.0760013283748,
+        "total_journey_time_s": 73771.06845563254,
+        "maximum_waiting_time_s": 677.2509631495129,
+        "p95_waiting_time_s": 403.7040038518562
+      },
+      "validated_passengers": 343,
+      "policy_stats": {},
+      "request_sha256": "dde5d05f9e10bc3fda7ca59402e70105473ec73ee10cb097ddfa1f7676336cfd",
+      "output_sha256": "b966cbc907d3305fd322574c343045a5738840250dbe3e8592a68ecf0959082c",
+      "config_sha256": "416b92ddec75404ea707362acdb8f73c27245604e39c1cb295fdac89daad432c"
+    },
+    {
+      "building": "tower",
+      "seed": 49,
+      "rate": 0.18,
+      "algorithm": "alg_hybrid_insertion",
+      "benchmark": {
+        "algorithm": "alg_hybrid_insertion",
+        "average_waiting_time_s": 588.8029412101463,
+        "passengers_picked_up": 343,
+        "total_waiting_time_s": 201959.40883508016,
+        "simulation_duration_s": 3232.0000000029922,
+        "passengers_dropped_off": 343,
+        "average_riding_time_s": 33.9334053303299,
+        "average_journey_time_s": 622.7363465404765,
+        "total_journey_time_s": 213598.56686338343,
+        "maximum_waiting_time_s": 1539.745347750216,
+        "p95_waiting_time_s": 1260.7489865392604
+      },
+      "validated_passengers": 343,
+      "policy_stats": {
+        "E1": {
+          "insertion": 190,
+          "look": 0
+        },
+        "E2": {
+          "insertion": 284,
+          "look": 0
+        }
+      },
+      "request_sha256": "dde5d05f9e10bc3fda7ca59402e70105473ec73ee10cb097ddfa1f7676336cfd",
+      "output_sha256": "674a1b9ab9e97a8d70607751aa4d1a503dd5e9935e7224b6def5aabb70458923",
+      "config_sha256": "416b92ddec75404ea707362acdb8f73c27245604e39c1cb295fdac89daad432c"
+    },
+    {
+      "building": "tower",
+      "seed": 49,
+      "rate": 0.18,
+      "algorithm": "alg_hybrid_look",
+      "benchmark": {
+        "algorithm": "alg_hybrid_look",
+        "average_waiting_time_s": 142.06467651712663,
+        "passengers_picked_up": 343,
+        "total_waiting_time_s": 48728.18404537443,
+        "simulation_duration_s": 2029.1999999987022,
+        "passengers_dropped_off": 343,
+        "average_riding_time_s": 57.159221863526035,
+        "average_journey_time_s": 199.22389838065266,
+        "total_journey_time_s": 68333.79714456385,
+        "maximum_waiting_time_s": 378.2938372783109,
+        "p95_waiting_time_s": 322.66802015516714
+      },
+      "validated_passengers": 343,
+      "policy_stats": {
+        "E1": {
+          "insertion": 0,
+          "look": 179
+        },
+        "E2": {
+          "insertion": 0,
+          "look": 208
+        }
+      },
+      "request_sha256": "dde5d05f9e10bc3fda7ca59402e70105473ec73ee10cb097ddfa1f7676336cfd",
+      "output_sha256": "676565f9bae2eed149934cfb80545ae7da4178a7f94a3c8f42fd078f33a176ac",
+      "config_sha256": "416b92ddec75404ea707362acdb8f73c27245604e39c1cb295fdac89daad432c"
+    },
+    {
+      "building": "tower",
+      "seed": 49,
+      "rate": 0.18,
+      "algorithm": "alg_adaptive",
+      "benchmark": {
+        "algorithm": "alg_adaptive",
+        "average_waiting_time_s": 137.91217498046828,
+        "passengers_picked_up": 343,
+        "total_waiting_time_s": 47303.87601830062,
+        "simulation_duration_s": 2076.299999998788,
+        "passengers_dropped_off": 343,
+        "average_riding_time_s": 57.119365645318716,
+        "average_journey_time_s": 195.03154062578704,
+        "total_journey_time_s": 66895.81843464496,
+        "maximum_waiting_time_s": 380.9716622631481,
+        "p95_waiting_time_s": 314.18957735511117
+      },
+      "validated_passengers": 343,
+      "policy_stats": {
+        "E1": {
+          "insertion": 37,
+          "look": 136
+        },
+        "E2": {
+          "insertion": 13,
+          "look": 202
+        }
+      },
+      "request_sha256": "dde5d05f9e10bc3fda7ca59402e70105473ec73ee10cb097ddfa1f7676336cfd",
+      "output_sha256": "3f25aade5c7f0d166efc2811c9a08061ac8434da30b8546dca47c7fc469ff6cb",
+      "config_sha256": "416b92ddec75404ea707362acdb8f73c27245604e39c1cb295fdac89daad432c"
+    },
+    {
+      "building": "tower",
+      "seed": 49,
+      "rate": 0.18,
+      "algorithm": "alg_nn_adaptive",
+      "benchmark": {
+        "algorithm": "alg_nn_adaptive",
+        "average_waiting_time_s": 149.46171289286673,
+        "passengers_picked_up": 343,
+        "total_waiting_time_s": 51265.36752225329,
+        "simulation_duration_s": 2090.7999999988406,
+        "passengers_dropped_off": 343,
+        "average_riding_time_s": 55.29068159858228,
+        "average_journey_time_s": 204.752394491449,
+        "total_journey_time_s": 70230.07131056701,
+        "maximum_waiting_time_s": 716.1302432117583,
+        "p95_waiting_time_s": 358.2321106415641
+      },
+      "validated_passengers": 343,
+      "policy_stats": {
+        "E1": {
+          "insertion": 109,
+          "look": 64
+        },
+        "E2": {
+          "insertion": 47,
+          "look": 167
+        }
+      },
+      "request_sha256": "dde5d05f9e10bc3fda7ca59402e70105473ec73ee10cb097ddfa1f7676336cfd",
+      "output_sha256": "2115550c1fa6b575a58f25c66422d41776403870122b40d62a8ae0bb56402bef",
+      "config_sha256": "416b92ddec75404ea707362acdb8f73c27245604e39c1cb295fdac89daad432c"
+    },
+    {
+      "building": "tower",
+      "seed": 49,
+      "rate": 0.18,
+      "algorithm": "alg_nn_traffic",
+      "benchmark": {
+        "algorithm": "alg_nn_traffic",
+        "average_waiting_time_s": 133.81333929362515,
+        "passengers_picked_up": 343,
+        "total_waiting_time_s": 45897.975377713425,
+        "simulation_duration_s": 2056.6999999987165,
+        "passengers_dropped_off": 343,
+        "average_riding_time_s": 59.7826715120009,
+        "average_journey_time_s": 193.5960108056261,
+        "total_journey_time_s": 66403.43170632975,
+        "maximum_waiting_time_s": 589.1972109806413,
+        "p95_waiting_time_s": 311.62797064203073
+      },
+      "validated_passengers": 343,
+      "policy_stats": {
+        "E1": {
+          "insertion": 51,
+          "look": 121,
+          "overrides": 30
+        },
+        "E2": {
+          "insertion": 31,
+          "look": 183,
+          "overrides": 30
+        }
+      },
+      "request_sha256": "dde5d05f9e10bc3fda7ca59402e70105473ec73ee10cb097ddfa1f7676336cfd",
+      "output_sha256": "24ffdc43f403bd25c781b10a25363a6665d5b4371068033928605677cd1649cd",
+      "config_sha256": "416b92ddec75404ea707362acdb8f73c27245604e39c1cb295fdac89daad432c"
+    },
+    {
+      "building": "terraced",
+      "seed": 47,
+      "rate": 0.08,
+      "algorithm": "alg_look",
+      "benchmark": {
+        "algorithm": "alg_look",
+        "average_waiting_time_s": 24.828531944001043,
+        "passengers_picked_up": 147,
+        "total_waiting_time_s": 3649.7941957681533,
+        "simulation_duration_s": 1872.5999999988446,
+        "passengers_dropped_off": 147,
+        "average_riding_time_s": 17.396985271013335,
+        "average_journey_time_s": 42.22551721501438,
+        "total_journey_time_s": 6207.151030607113,
+        "maximum_waiting_time_s": 99.23860011100192,
+        "p95_waiting_time_s": 62.08060014198276
+      },
+      "validated_passengers": 147,
+      "policy_stats": {},
+      "request_sha256": "02238b9bbff9521a2f199dff58820102b1fa6d736ab819494c387b6b0e69e0cb",
+      "output_sha256": "bcaa84be9e37a56a8ce85e50400934713d816ea320e934b86e6491c3650bd4f8",
+      "config_sha256": "ae4b9fa6773b2577620cc00513bbcc46a08138b155fd8cde9e492e7b19253b1a"
+    },
+    {
+      "building": "terraced",
+      "seed": 47,
+      "rate": 0.08,
+      "algorithm": "alg_hybrid_insertion",
+      "benchmark": {
+        "algorithm": "alg_hybrid_insertion",
+        "average_waiting_time_s": 20.30730451181337,
+        "passengers_picked_up": 147,
+        "total_waiting_time_s": 2985.1737632365657,
+        "simulation_duration_s": 1854.7499999988609,
+        "passengers_dropped_off": 147,
+        "average_riding_time_s": 18.686442965307506,
+        "average_journey_time_s": 38.993747477120884,
+        "total_journey_time_s": 5732.08087913677,
+        "maximum_waiting_time_s": 80.9027335082476,
+        "p95_waiting_time_s": 52.47684734921859
+      },
+      "validated_passengers": 147,
+      "policy_stats": {
+        "E1": {
+          "insertion": 120,
+          "look": 0
+        },
+        "E2": {
+          "insertion": 125,
+          "look": 0
+        }
+      },
+      "request_sha256": "02238b9bbff9521a2f199dff58820102b1fa6d736ab819494c387b6b0e69e0cb",
+      "output_sha256": "9453c1b11ce3eb19307ebc953bbf25ddc87aca84b7f74e92fb9c8ba3665fd43e",
+      "config_sha256": "ae4b9fa6773b2577620cc00513bbcc46a08138b155fd8cde9e492e7b19253b1a"
+    },
+    {
+      "building": "terraced",
+      "seed": 47,
+      "rate": 0.08,
+      "algorithm": "alg_hybrid_look",
+      "benchmark": {
+        "algorithm": "alg_hybrid_look",
+        "average_waiting_time_s": 24.083275044622262,
+        "passengers_picked_up": 147,
+        "total_waiting_time_s": 3540.2414315594724,
+        "simulation_duration_s": 1854.9499999988607,
+        "passengers_dropped_off": 147,
+        "average_riding_time_s": 16.57919144041178,
+        "average_journey_time_s": 40.662466485034045,
+        "total_journey_time_s": 5977.382573300005,
+        "maximum_waiting_time_s": 82.4496761506266,
+        "p95_waiting_time_s": 61.32807707853942
+      },
+      "validated_passengers": 147,
+      "policy_stats": {
+        "E1": {
+          "insertion": 0,
+          "look": 120
+        },
+        "E2": {
+          "insertion": 0,
+          "look": 129
+        }
+      },
+      "request_sha256": "02238b9bbff9521a2f199dff58820102b1fa6d736ab819494c387b6b0e69e0cb",
+      "output_sha256": "779911e35f1d3b4a48c00280d37ea8d72f2ecf8e2b8263ea40df42f15397f36a",
+      "config_sha256": "ae4b9fa6773b2577620cc00513bbcc46a08138b155fd8cde9e492e7b19253b1a"
+    },
+    {
+      "building": "terraced",
+      "seed": 47,
+      "rate": 0.08,
+      "algorithm": "alg_adaptive",
+      "benchmark": {
+        "algorithm": "alg_adaptive",
+        "average_waiting_time_s": 20.30730451181337,
+        "passengers_picked_up": 147,
+        "total_waiting_time_s": 2985.1737632365657,
+        "simulation_duration_s": 1854.7499999988609,
+        "passengers_dropped_off": 147,
+        "average_riding_time_s": 18.686442965307506,
+        "average_journey_time_s": 38.993747477120884,
+        "total_journey_time_s": 5732.08087913677,
+        "maximum_waiting_time_s": 80.9027335082476,
+        "p95_waiting_time_s": 52.47684734921859
+      },
+      "validated_passengers": 147,
+      "policy_stats": {
+        "E1": {
+          "insertion": 114,
+          "look": 6
+        },
+        "E2": {
+          "insertion": 125,
+          "look": 0
+        }
+      },
+      "request_sha256": "02238b9bbff9521a2f199dff58820102b1fa6d736ab819494c387b6b0e69e0cb",
+      "output_sha256": "9453c1b11ce3eb19307ebc953bbf25ddc87aca84b7f74e92fb9c8ba3665fd43e",
+      "config_sha256": "ae4b9fa6773b2577620cc00513bbcc46a08138b155fd8cde9e492e7b19253b1a"
+    },
+    {
+      "building": "terraced",
+      "seed": 47,
+      "rate": 0.08,
+      "algorithm": "alg_nn_adaptive",
+      "benchmark": {
+        "algorithm": "alg_nn_adaptive",
+        "average_waiting_time_s": 20.30730451181337,
+        "passengers_picked_up": 147,
+        "total_waiting_time_s": 2985.1737632365657,
+        "simulation_duration_s": 1854.7499999988609,
+        "passengers_dropped_off": 147,
+        "average_riding_time_s": 18.686442965307506,
+        "average_journey_time_s": 38.993747477120884,
+        "total_journey_time_s": 5732.08087913677,
+        "maximum_waiting_time_s": 80.9027335082476,
+        "p95_waiting_time_s": 52.47684734921859
+      },
+      "validated_passengers": 147,
+      "policy_stats": {
+        "E1": {
+          "insertion": 120,
+          "look": 0
+        },
+        "E2": {
+          "insertion": 125,
+          "look": 0
+        }
+      },
+      "request_sha256": "02238b9bbff9521a2f199dff58820102b1fa6d736ab819494c387b6b0e69e0cb",
+      "output_sha256": "9453c1b11ce3eb19307ebc953bbf25ddc87aca84b7f74e92fb9c8ba3665fd43e",
+      "config_sha256": "ae4b9fa6773b2577620cc00513bbcc46a08138b155fd8cde9e492e7b19253b1a"
+    },
+    {
+      "building": "terraced",
+      "seed": 47,
+      "rate": 0.08,
+      "algorithm": "alg_nn_traffic",
+      "benchmark": {
+        "algorithm": "alg_nn_traffic",
+        "average_waiting_time_s": 20.345697650650088,
+        "passengers_picked_up": 147,
+        "total_waiting_time_s": 2990.817554645563,
+        "simulation_duration_s": 1854.7499999988609,
+        "passengers_dropped_off": 147,
+        "average_riding_time_s": 18.39659889881664,
+        "average_journey_time_s": 38.74229654946673,
+        "total_journey_time_s": 5695.117592771609,
+        "maximum_waiting_time_s": 80.9027335082476,
+        "p95_waiting_time_s": 55.02706595437985
+      },
+      "validated_passengers": 147,
+      "policy_stats": {
+        "E1": {
+          "insertion": 112,
+          "look": 8,
+          "overrides": 2
+        },
+        "E2": {
+          "insertion": 123,
+          "look": 2,
+          "overrides": 2
+        }
+      },
+      "request_sha256": "02238b9bbff9521a2f199dff58820102b1fa6d736ab819494c387b6b0e69e0cb",
+      "output_sha256": "6c4fb611674e31dcd61e45c32d0f2a2b620bb9b112e72b99650d7f6a727e9900",
+      "config_sha256": "ae4b9fa6773b2577620cc00513bbcc46a08138b155fd8cde9e492e7b19253b1a"
+    },
+    {
+      "building": "terraced",
+      "seed": 47,
+      "rate": 0.12,
+      "algorithm": "alg_look",
+      "benchmark": {
+        "algorithm": "alg_look",
+        "average_waiting_time_s": 34.82551402230199,
+        "passengers_picked_up": 202,
+        "total_waiting_time_s": 7034.753832505002,
+        "simulation_duration_s": 1804.8999999989062,
+        "passengers_dropped_off": 202,
+        "average_riding_time_s": 21.23324104787862,
+        "average_journey_time_s": 56.05875507018061,
+        "total_journey_time_s": 11323.868524176483,
+        "maximum_waiting_time_s": 103.42253862608413,
+        "p95_waiting_time_s": 72.96108461862502
+      },
+      "validated_passengers": 202,
+      "policy_stats": {},
+      "request_sha256": "6d1756c1adf67db142b985e22f466e779be0ed8afcdfbd815975ccc1513bf136",
+      "output_sha256": "f3a8f611439a91951c6226107d6b8e6d5dc6863e1fa74e8831f3628a7ced7d22",
+      "config_sha256": "ae4b9fa6773b2577620cc00513bbcc46a08138b155fd8cde9e492e7b19253b1a"
+    },
+    {
+      "building": "terraced",
+      "seed": 47,
+      "rate": 0.12,
+      "algorithm": "alg_hybrid_insertion",
+      "benchmark": {
+        "algorithm": "alg_hybrid_insertion",
+        "average_waiting_time_s": 31.383039329978764,
+        "passengers_picked_up": 202,
+        "total_waiting_time_s": 6339.37394465571,
+        "simulation_duration_s": 1802.3999999989085,
+        "passengers_dropped_off": 202,
+        "average_riding_time_s": 22.402093405745223,
+        "average_journey_time_s": 53.78513273572401,
+        "total_journey_time_s": 10864.59681261625,
+        "maximum_waiting_time_s": 101.56842414620553,
+        "p95_waiting_time_s": 77.83250951496393
+      },
+      "validated_passengers": 202,
+      "policy_stats": {
+        "E1": {
+          "insertion": 128,
+          "look": 0
+        },
+        "E2": {
+          "insertion": 142,
+          "look": 0
+        }
+      },
+      "request_sha256": "6d1756c1adf67db142b985e22f466e779be0ed8afcdfbd815975ccc1513bf136",
+      "output_sha256": "c0f5d6bf77c72d11644ccda384d0797b081a5d7664c84546d916035f0bbc7b0b",
+      "config_sha256": "ae4b9fa6773b2577620cc00513bbcc46a08138b155fd8cde9e492e7b19253b1a"
+    },
+    {
+      "building": "terraced",
+      "seed": 47,
+      "rate": 0.12,
+      "algorithm": "alg_hybrid_look",
+      "benchmark": {
+        "algorithm": "alg_hybrid_look",
+        "average_waiting_time_s": 35.557258105000194,
+        "passengers_picked_up": 202,
+        "total_waiting_time_s": 7182.566137210039,
+        "simulation_duration_s": 1804.4999999989066,
+        "passengers_dropped_off": 202,
+        "average_riding_time_s": 21.62118778145748,
+        "average_journey_time_s": 57.1784458864577,
+        "total_journey_time_s": 11550.046069064456,
+        "maximum_waiting_time_s": 120.14173011171192,
+        "p95_waiting_time_s": 84.22384776880767
+      },
+      "validated_passengers": 202,
+      "policy_stats": {
+        "E1": {
+          "insertion": 0,
+          "look": 141
+        },
+        "E2": {
+          "insertion": 0,
+          "look": 150
+        }
+      },
+      "request_sha256": "6d1756c1adf67db142b985e22f466e779be0ed8afcdfbd815975ccc1513bf136",
+      "output_sha256": "c48ee038c8b5d90e58077d291f9001d9d7a548e264da72d74082a551acca0b61",
+      "config_sha256": "ae4b9fa6773b2577620cc00513bbcc46a08138b155fd8cde9e492e7b19253b1a"
+    },
+    {
+      "building": "terraced",
+      "seed": 47,
+      "rate": 0.12,
+      "algorithm": "alg_adaptive",
+      "benchmark": {
+        "algorithm": "alg_adaptive",
+        "average_waiting_time_s": 33.10383406406686,
+        "passengers_picked_up": 202,
+        "total_waiting_time_s": 6686.974480941506,
+        "simulation_duration_s": 1802.3999999989085,
+        "passengers_dropped_off": 202,
+        "average_riding_time_s": 22.018772343637465,
+        "average_journey_time_s": 55.122606407704325,
+        "total_journey_time_s": 11134.766494356274,
+        "maximum_waiting_time_s": 107.83124451216258,
+        "p95_waiting_time_s": 80.72652812789147
+      },
+      "validated_passengers": 202,
+      "policy_stats": {
+        "E1": {
+          "insertion": 101,
+          "look": 35
+        },
+        "E2": {
+          "insertion": 123,
+          "look": 18
+        }
+      },
+      "request_sha256": "6d1756c1adf67db142b985e22f466e779be0ed8afcdfbd815975ccc1513bf136",
+      "output_sha256": "1d2036dd7f400ba467036e21a1346bd65ca0ec0f6be34c3252788109386e6e0c",
+      "config_sha256": "ae4b9fa6773b2577620cc00513bbcc46a08138b155fd8cde9e492e7b19253b1a"
+    },
+    {
+      "building": "terraced",
+      "seed": 47,
+      "rate": 0.12,
+      "algorithm": "alg_nn_adaptive",
+      "benchmark": {
+        "algorithm": "alg_nn_adaptive",
+        "average_waiting_time_s": 31.383039329978764,
+        "passengers_picked_up": 202,
+        "total_waiting_time_s": 6339.37394465571,
+        "simulation_duration_s": 1802.3999999989085,
+        "passengers_dropped_off": 202,
+        "average_riding_time_s": 22.402093405745223,
+        "average_journey_time_s": 53.78513273572401,
+        "total_journey_time_s": 10864.59681261625,
+        "maximum_waiting_time_s": 101.56842414620553,
+        "p95_waiting_time_s": 77.83250951496393
+      },
+      "validated_passengers": 202,
+      "policy_stats": {
+        "E1": {
+          "insertion": 128,
+          "look": 0
+        },
+        "E2": {
+          "insertion": 142,
+          "look": 0
+        }
+      },
+      "request_sha256": "6d1756c1adf67db142b985e22f466e779be0ed8afcdfbd815975ccc1513bf136",
+      "output_sha256": "c0f5d6bf77c72d11644ccda384d0797b081a5d7664c84546d916035f0bbc7b0b",
+      "config_sha256": "ae4b9fa6773b2577620cc00513bbcc46a08138b155fd8cde9e492e7b19253b1a"
+    },
+    {
+      "building": "terraced",
+      "seed": 47,
+      "rate": 0.12,
+      "algorithm": "alg_nn_traffic",
+      "benchmark": {
+        "algorithm": "alg_nn_traffic",
+        "average_waiting_time_s": 34.2982091094219,
+        "passengers_picked_up": 202,
+        "total_waiting_time_s": 6928.238240103223,
+        "simulation_duration_s": 1800.0999999989106,
+        "passengers_dropped_off": 202,
+        "average_riding_time_s": 22.1156848692063,
+        "average_journey_time_s": 56.41389397862817,
+        "total_journey_time_s": 11395.606583682891,
+        "maximum_waiting_time_s": 133.48057287569532,
+        "p95_waiting_time_s": 78.38138350993268
+      },
+      "validated_passengers": 202,
+      "policy_stats": {
+        "E1": {
+          "insertion": 93,
+          "look": 46,
+          "overrides": 17
+        },
+        "E2": {
+          "insertion": 109,
+          "look": 35,
+          "overrides": 16
+        }
+      },
+      "request_sha256": "6d1756c1adf67db142b985e22f466e779be0ed8afcdfbd815975ccc1513bf136",
+      "output_sha256": "dec9d6671dd44c98f798ab6f4fe71301adb2af90a40b93f5d4af5ba8b4cff826",
+      "config_sha256": "ae4b9fa6773b2577620cc00513bbcc46a08138b155fd8cde9e492e7b19253b1a"
+    },
+    {
+      "building": "terraced",
+      "seed": 47,
+      "rate": 0.18,
+      "algorithm": "alg_look",
+      "benchmark": {
+        "algorithm": "alg_look",
+        "average_waiting_time_s": 73.12930175275409,
+        "passengers_picked_up": 297,
+        "total_waiting_time_s": 21719.402620567966,
+        "simulation_duration_s": 1874.5499999988428,
+        "passengers_dropped_off": 297,
+        "average_riding_time_s": 24.384377142464004,
+        "average_journey_time_s": 97.51367889521809,
+        "total_journey_time_s": 28961.562631879773,
+        "maximum_waiting_time_s": 492.3312603468254,
+        "p95_waiting_time_s": 296.40391463958736
+      },
+      "validated_passengers": 297,
+      "policy_stats": {},
+      "request_sha256": "d447bfa59f6bc9ccf305b12e63ecad893c86e00a1a41cb10b024a7ddcfe208b2",
+      "output_sha256": "fe55c81ca591084ceefe6ebd39a6e168495b2ea9e1a4224a48a6648eddb250ba",
+      "config_sha256": "ae4b9fa6773b2577620cc00513bbcc46a08138b155fd8cde9e492e7b19253b1a"
+    },
+    {
+      "building": "terraced",
+      "seed": 47,
+      "rate": 0.18,
+      "algorithm": "alg_hybrid_insertion",
+      "benchmark": {
+        "algorithm": "alg_hybrid_insertion",
+        "average_waiting_time_s": 46.26769536232468,
+        "passengers_picked_up": 297,
+        "total_waiting_time_s": 13741.50552261043,
+        "simulation_duration_s": 1884.0999999988342,
+        "passengers_dropped_off": 297,
+        "average_riding_time_s": 26.60706886834319,
+        "average_journey_time_s": 72.87476423066789,
+        "total_journey_time_s": 21643.804976508363,
+        "maximum_waiting_time_s": 178.46638804110285,
+        "p95_waiting_time_s": 108.1417208114168
+      },
+      "validated_passengers": 297,
+      "policy_stats": {
+        "E1": {
+          "insertion": 148,
+          "look": 0
+        },
+        "E2": {
+          "insertion": 146,
+          "look": 0
+        }
+      },
+      "request_sha256": "d447bfa59f6bc9ccf305b12e63ecad893c86e00a1a41cb10b024a7ddcfe208b2",
+      "output_sha256": "7be8c64d14c7e8f322e632094dfa6aa8ce7110a31d1e4a0a5f7b7617e72557ec",
+      "config_sha256": "ae4b9fa6773b2577620cc00513bbcc46a08138b155fd8cde9e492e7b19253b1a"
+    },
+    {
+      "building": "terraced",
+      "seed": 47,
+      "rate": 0.18,
+      "algorithm": "alg_hybrid_look",
+      "benchmark": {
+        "algorithm": "alg_hybrid_look",
+        "average_waiting_time_s": 48.21104917497575,
+        "passengers_picked_up": 297,
+        "total_waiting_time_s": 14318.681604967796,
+        "simulation_duration_s": 1879.2999999988385,
+        "passengers_dropped_off": 297,
+        "average_riding_time_s": 23.878754551745438,
+        "average_journey_time_s": 72.08980372672116,
+        "total_journey_time_s": 21410.671706836183,
+        "maximum_waiting_time_s": 169.55509633917944,
+        "p95_waiting_time_s": 109.21507121277568
+      },
+      "validated_passengers": 297,
+      "policy_stats": {
+        "E1": {
+          "insertion": 0,
+          "look": 159
+        },
+        "E2": {
+          "insertion": 0,
+          "look": 167
+        }
+      },
+      "request_sha256": "d447bfa59f6bc9ccf305b12e63ecad893c86e00a1a41cb10b024a7ddcfe208b2",
+      "output_sha256": "2090c91b017dec4c936496bfabac4d55785bdf26d8dbc405751b8cdbf2f6dd98",
+      "config_sha256": "ae4b9fa6773b2577620cc00513bbcc46a08138b155fd8cde9e492e7b19253b1a"
+    },
+    {
+      "building": "terraced",
+      "seed": 47,
+      "rate": 0.18,
+      "algorithm": "alg_adaptive",
+      "benchmark": {
+        "algorithm": "alg_adaptive",
+        "average_waiting_time_s": 46.301050459295325,
+        "passengers_picked_up": 297,
+        "total_waiting_time_s": 13751.411986410712,
+        "simulation_duration_s": 1870.999999998846,
+        "passengers_dropped_off": 297,
+        "average_riding_time_s": 24.682908779309845,
+        "average_journey_time_s": 70.98395923860515,
+        "total_journey_time_s": 21082.23589386573,
+        "maximum_waiting_time_s": 170.2050963391796,
+        "p95_waiting_time_s": 101.28146412807104
+      },
+      "validated_passengers": 297,
+      "policy_stats": {
+        "E1": {
+          "insertion": 74,
+          "look": 80
+        },
+        "E2": {
+          "insertion": 44,
+          "look": 119
+        }
+      },
+      "request_sha256": "d447bfa59f6bc9ccf305b12e63ecad893c86e00a1a41cb10b024a7ddcfe208b2",
+      "output_sha256": "2020eb63c03d1dccaa87e66710cfa2cef4f196a078bfc389e6db99f81b38cc42",
+      "config_sha256": "ae4b9fa6773b2577620cc00513bbcc46a08138b155fd8cde9e492e7b19253b1a"
+    },
+    {
+      "building": "terraced",
+      "seed": 47,
+      "rate": 0.18,
+      "algorithm": "alg_nn_adaptive",
+      "benchmark": {
+        "algorithm": "alg_nn_adaptive",
+        "average_waiting_time_s": 46.66797950648687,
+        "passengers_picked_up": 297,
+        "total_waiting_time_s": 13860.389913426601,
+        "simulation_duration_s": 1889.0499999988297,
+        "passengers_dropped_off": 297,
+        "average_riding_time_s": 25.715063298371803,
+        "average_journey_time_s": 72.38304280485865,
+        "total_journey_time_s": 21497.76371304302,
+        "maximum_waiting_time_s": 171.3714906718659,
+        "p95_waiting_time_s": 121.16352174340102
+      },
+      "validated_passengers": 297,
+      "policy_stats": {
+        "E1": {
+          "insertion": 147,
+          "look": 0
+        },
+        "E2": {
+          "insertion": 146,
+          "look": 5
+        }
+      },
+      "request_sha256": "d447bfa59f6bc9ccf305b12e63ecad893c86e00a1a41cb10b024a7ddcfe208b2",
+      "output_sha256": "6cd509155097f4180fd1b3264a26d4f0ed206423ff2648c892146857e058db10",
+      "config_sha256": "ae4b9fa6773b2577620cc00513bbcc46a08138b155fd8cde9e492e7b19253b1a"
+    },
+    {
+      "building": "terraced",
+      "seed": 47,
+      "rate": 0.18,
+      "algorithm": "alg_nn_traffic",
+      "benchmark": {
+        "algorithm": "alg_nn_traffic",
+        "average_waiting_time_s": 46.3831205186445,
+        "passengers_picked_up": 297,
+        "total_waiting_time_s": 13775.786794037418,
+        "simulation_duration_s": 1861.0499999988551,
+        "passengers_dropped_off": 297,
+        "average_riding_time_s": 25.25390108048548,
+        "average_journey_time_s": 71.63702159913004,
+        "total_journey_time_s": 21276.19541494162,
+        "maximum_waiting_time_s": 165.15509633917844,
+        "p95_waiting_time_s": 105.5605854988737
+      },
+      "validated_passengers": 297,
+      "policy_stats": {
+        "E1": {
+          "insertion": 71,
+          "look": 80,
+          "overrides": 36
+        },
+        "E2": {
+          "insertion": 59,
+          "look": 99,
+          "overrides": 41
+        }
+      },
+      "request_sha256": "d447bfa59f6bc9ccf305b12e63ecad893c86e00a1a41cb10b024a7ddcfe208b2",
+      "output_sha256": "84c85fae40106027e6195f88335dbfc9e13927fade94c90012b8b3ca24c5e709",
+      "config_sha256": "ae4b9fa6773b2577620cc00513bbcc46a08138b155fd8cde9e492e7b19253b1a"
+    },
+    {
+      "building": "terraced",
+      "seed": 48,
+      "rate": 0.08,
+      "algorithm": "alg_look",
+      "benchmark": {
+        "algorithm": "alg_look",
+        "average_waiting_time_s": 30.6121935709267,
+        "passengers_picked_up": 146,
+        "total_waiting_time_s": 4469.380261355298,
+        "simulation_duration_s": 1865.0499999988515,
+        "passengers_dropped_off": 146,
+        "average_riding_time_s": 18.27831144886508,
+        "average_journey_time_s": 48.890505019791775,
+        "total_journey_time_s": 7138.013732889599,
+        "maximum_waiting_time_s": 95.39699566459086,
+        "p95_waiting_time_s": 66.86154281745507
+      },
+      "validated_passengers": 146,
+      "policy_stats": {},
+      "request_sha256": "3cb77680eb36cba11030ca99e7a5b91c046fb608ce586caa7c3cfef5998319aa",
+      "output_sha256": "ae588d287716c7c3538d5d2b12a777f17b6ba015594000a8ea9f50a60e993a27",
+      "config_sha256": "ae4b9fa6773b2577620cc00513bbcc46a08138b155fd8cde9e492e7b19253b1a"
+    },
+    {
+      "building": "terraced",
+      "seed": 48,
+      "rate": 0.08,
+      "algorithm": "alg_hybrid_insertion",
+      "benchmark": {
+        "algorithm": "alg_hybrid_insertion",
+        "average_waiting_time_s": 23.108789312337667,
+        "passengers_picked_up": 146,
+        "total_waiting_time_s": 3373.8832396012995,
+        "simulation_duration_s": 1827.3999999988857,
+        "passengers_dropped_off": 146,
+        "average_riding_time_s": 17.914167304760415,
+        "average_journey_time_s": 41.02295661709809,
+        "total_journey_time_s": 5989.3516660963205,
+        "maximum_waiting_time_s": 174.70755457299413,
+        "p95_waiting_time_s": 56.32031932191808
+      },
+      "validated_passengers": 146,
+      "policy_stats": {
+        "E1": {
+          "insertion": 119,
+          "look": 0
+        },
+        "E2": {
+          "insertion": 120,
+          "look": 0
+        }
+      },
+      "request_sha256": "3cb77680eb36cba11030ca99e7a5b91c046fb608ce586caa7c3cfef5998319aa",
+      "output_sha256": "bd2efe6cf74c576c4157eb3b1561718dae8d6cc64f31b7d641141b5f21024326",
+      "config_sha256": "ae4b9fa6773b2577620cc00513bbcc46a08138b155fd8cde9e492e7b19253b1a"
+    },
+    {
+      "building": "terraced",
+      "seed": 48,
+      "rate": 0.08,
+      "algorithm": "alg_hybrid_look",
+      "benchmark": {
+        "algorithm": "alg_hybrid_look",
+        "average_waiting_time_s": 21.321353032978436,
+        "passengers_picked_up": 146,
+        "total_waiting_time_s": 3112.917542814852,
+        "simulation_duration_s": 1827.3999999988857,
+        "passengers_dropped_off": 146,
+        "average_riding_time_s": 17.46880543927867,
+        "average_journey_time_s": 38.790158472257104,
+        "total_journey_time_s": 5663.363136949537,
+        "maximum_waiting_time_s": 106.66059204596252,
+        "p95_waiting_time_s": 56.55225333757721
+      },
+      "validated_passengers": 146,
+      "policy_stats": {
+        "E1": {
+          "insertion": 0,
+          "look": 122
+        },
+        "E2": {
+          "insertion": 0,
+          "look": 121
+        }
+      },
+      "request_sha256": "3cb77680eb36cba11030ca99e7a5b91c046fb608ce586caa7c3cfef5998319aa",
+      "output_sha256": "c8560dfb86e26f58111ec1f64b6860d759f8bf7e936ec81213608aed3011ebb0",
+      "config_sha256": "ae4b9fa6773b2577620cc00513bbcc46a08138b155fd8cde9e492e7b19253b1a"
+    },
+    {
+      "building": "terraced",
+      "seed": 48,
+      "rate": 0.08,
+      "algorithm": "alg_adaptive",
+      "benchmark": {
+        "algorithm": "alg_adaptive",
+        "average_waiting_time_s": 23.969672668120605,
+        "passengers_picked_up": 146,
+        "total_waiting_time_s": 3499.5722095456085,
+        "simulation_duration_s": 1827.3999999988857,
+        "passengers_dropped_off": 146,
+        "average_riding_time_s": 17.718752332616948,
+        "average_journey_time_s": 41.68842500073755,
+        "total_journey_time_s": 6086.510050107682,
+        "maximum_waiting_time_s": 164.80755457299188,
+        "p95_waiting_time_s": 58.91378871532561
+      },
+      "validated_passengers": 146,
+      "policy_stats": {
+        "E1": {
+          "insertion": 114,
+          "look": 8
+        },
+        "E2": {
+          "insertion": 112,
+          "look": 4
+        }
+      },
+      "request_sha256": "3cb77680eb36cba11030ca99e7a5b91c046fb608ce586caa7c3cfef5998319aa",
+      "output_sha256": "e0034a1b6c6bd1ca2b7dba5612160235e3a9ac5452aa71fe2d3829b71f2e278f",
+      "config_sha256": "ae4b9fa6773b2577620cc00513bbcc46a08138b155fd8cde9e492e7b19253b1a"
+    },
+    {
+      "building": "terraced",
+      "seed": 48,
+      "rate": 0.08,
+      "algorithm": "alg_nn_adaptive",
+      "benchmark": {
+        "algorithm": "alg_nn_adaptive",
+        "average_waiting_time_s": 23.108789312337667,
+        "passengers_picked_up": 146,
+        "total_waiting_time_s": 3373.8832396012995,
+        "simulation_duration_s": 1827.3999999988857,
+        "passengers_dropped_off": 146,
+        "average_riding_time_s": 17.914167304760415,
+        "average_journey_time_s": 41.02295661709809,
+        "total_journey_time_s": 5989.3516660963205,
+        "maximum_waiting_time_s": 174.70755457299413,
+        "p95_waiting_time_s": 56.32031932191808
+      },
+      "validated_passengers": 146,
+      "policy_stats": {
+        "E1": {
+          "insertion": 119,
+          "look": 0
+        },
+        "E2": {
+          "insertion": 120,
+          "look": 0
+        }
+      },
+      "request_sha256": "3cb77680eb36cba11030ca99e7a5b91c046fb608ce586caa7c3cfef5998319aa",
+      "output_sha256": "bd2efe6cf74c576c4157eb3b1561718dae8d6cc64f31b7d641141b5f21024326",
+      "config_sha256": "ae4b9fa6773b2577620cc00513bbcc46a08138b155fd8cde9e492e7b19253b1a"
+    },
+    {
+      "building": "terraced",
+      "seed": 48,
+      "rate": 0.08,
+      "algorithm": "alg_nn_traffic",
+      "benchmark": {
+        "algorithm": "alg_nn_traffic",
+        "average_waiting_time_s": 22.803569115233344,
+        "passengers_picked_up": 146,
+        "total_waiting_time_s": 3329.321090824068,
+        "simulation_duration_s": 1827.3999999988857,
+        "passengers_dropped_off": 146,
+        "average_riding_time_s": 17.912613762304062,
+        "average_journey_time_s": 40.7161828775374,
+        "total_journey_time_s": 5944.56270012046,
+        "maximum_waiting_time_s": 95.69967996098435,
+        "p95_waiting_time_s": 57.612474125804056
+      },
+      "validated_passengers": 146,
+      "policy_stats": {
+        "E1": {
+          "insertion": 117,
+          "look": 4,
+          "overrides": 3
+        },
+        "E2": {
+          "insertion": 107,
+          "look": 9,
+          "overrides": 7
+        }
+      },
+      "request_sha256": "3cb77680eb36cba11030ca99e7a5b91c046fb608ce586caa7c3cfef5998319aa",
+      "output_sha256": "4f847bba2322384d10a0c89f2176462c54015941fa3dddc5a8c297ee7af4f2a3",
+      "config_sha256": "ae4b9fa6773b2577620cc00513bbcc46a08138b155fd8cde9e492e7b19253b1a"
+    },
+    {
+      "building": "terraced",
+      "seed": 48,
+      "rate": 0.12,
+      "algorithm": "alg_look",
+      "benchmark": {
+        "algorithm": "alg_look",
+        "average_waiting_time_s": 39.96000566642319,
+        "passengers_picked_up": 198,
+        "total_waiting_time_s": 7912.081121951792,
+        "simulation_duration_s": 1871.099999998846,
+        "passengers_dropped_off": 198,
+        "average_riding_time_s": 22.007467486066844,
+        "average_journey_time_s": 61.96747315249004,
+        "total_journey_time_s": 12269.559684193027,
+        "maximum_waiting_time_s": 160.3391173990101,
+        "p95_waiting_time_s": 91.6951420750595
+      },
+      "validated_passengers": 198,
+      "policy_stats": {},
+      "request_sha256": "4393c1f559a2b48d0149519643ae59ebbede01e5ad372fc2205a1969a15499fd",
+      "output_sha256": "65be57b22e538fec9ac4115fbbd802d47b4842cd6d708df7c5e1da87a819dd40",
+      "config_sha256": "ae4b9fa6773b2577620cc00513bbcc46a08138b155fd8cde9e492e7b19253b1a"
+    },
+    {
+      "building": "terraced",
+      "seed": 48,
+      "rate": 0.12,
+      "algorithm": "alg_hybrid_insertion",
+      "benchmark": {
+        "algorithm": "alg_hybrid_insertion",
+        "average_waiting_time_s": 33.35497565170646,
+        "passengers_picked_up": 198,
+        "total_waiting_time_s": 6604.285179037879,
+        "simulation_duration_s": 1830.0499999988833,
+        "passengers_dropped_off": 198,
+        "average_riding_time_s": 21.249841662972905,
+        "average_journey_time_s": 54.604817314679345,
+        "total_journey_time_s": 10811.753828306511,
+        "maximum_waiting_time_s": 122.18546654355589,
+        "p95_waiting_time_s": 82.6162206545498
+      },
+      "validated_passengers": 198,
+      "policy_stats": {
+        "E1": {
+          "insertion": 137,
+          "look": 0
+        },
+        "E2": {
+          "insertion": 130,
+          "look": 0
+        }
+      },
+      "request_sha256": "4393c1f559a2b48d0149519643ae59ebbede01e5ad372fc2205a1969a15499fd",
+      "output_sha256": "bca2e41d33650ebf06c6000df11d3066184e1e042c31b5e1729c858378fede5c",
+      "config_sha256": "ae4b9fa6773b2577620cc00513bbcc46a08138b155fd8cde9e492e7b19253b1a"
+    },
+    {
+      "building": "terraced",
+      "seed": 48,
+      "rate": 0.12,
+      "algorithm": "alg_hybrid_look",
+      "benchmark": {
+        "algorithm": "alg_hybrid_look",
+        "average_waiting_time_s": 36.63331021927453,
+        "passengers_picked_up": 198,
+        "total_waiting_time_s": 7253.395423416357,
+        "simulation_duration_s": 1818.8499999988935,
+        "passengers_dropped_off": 198,
+        "average_riding_time_s": 21.086424106187618,
+        "average_journey_time_s": 57.71973432546216,
+        "total_journey_time_s": 11428.507396441508,
+        "maximum_waiting_time_s": 104.6056410444858,
+        "p95_waiting_time_s": 83.04774860688838
+      },
+      "validated_passengers": 198,
+      "policy_stats": {
+        "E1": {
+          "insertion": 0,
+          "look": 139
+        },
+        "E2": {
+          "insertion": 0,
+          "look": 148
+        }
+      },
+      "request_sha256": "4393c1f559a2b48d0149519643ae59ebbede01e5ad372fc2205a1969a15499fd",
+      "output_sha256": "d4499777c491f4de73a0ae5ddb3d8fdc34729747ec65f8348fe2a4d4cb37fe21",
+      "config_sha256": "ae4b9fa6773b2577620cc00513bbcc46a08138b155fd8cde9e492e7b19253b1a"
+    },
+    {
+      "building": "terraced",
+      "seed": 48,
+      "rate": 0.12,
+      "algorithm": "alg_adaptive",
+      "benchmark": {
+        "algorithm": "alg_adaptive",
+        "average_waiting_time_s": 33.52024123818608,
+        "passengers_picked_up": 198,
+        "total_waiting_time_s": 6637.007765160844,
+        "simulation_duration_s": 1843.649999998871,
+        "passengers_dropped_off": 198,
+        "average_riding_time_s": 21.91160605706705,
+        "average_journey_time_s": 55.43184729525314,
+        "total_journey_time_s": 10975.505764460122,
+        "maximum_waiting_time_s": 108.1695009194367,
+        "p95_waiting_time_s": 84.89229438636755
+      },
+      "validated_passengers": 198,
+      "policy_stats": {
+        "E1": {
+          "insertion": 109,
+          "look": 29
+        },
+        "E2": {
+          "insertion": 111,
+          "look": 31
+        }
+      },
+      "request_sha256": "4393c1f559a2b48d0149519643ae59ebbede01e5ad372fc2205a1969a15499fd",
+      "output_sha256": "412262726219c4919c14c7b01e4ee0901dcf4c2a06c7485f0fee7e04a1e711fd",
+      "config_sha256": "ae4b9fa6773b2577620cc00513bbcc46a08138b155fd8cde9e492e7b19253b1a"
+    },
+    {
+      "building": "terraced",
+      "seed": 48,
+      "rate": 0.12,
+      "algorithm": "alg_nn_adaptive",
+      "benchmark": {
+        "algorithm": "alg_nn_adaptive",
+        "average_waiting_time_s": 33.35497565170646,
+        "passengers_picked_up": 198,
+        "total_waiting_time_s": 6604.285179037879,
+        "simulation_duration_s": 1830.0499999988833,
+        "passengers_dropped_off": 198,
+        "average_riding_time_s": 21.249841662972905,
+        "average_journey_time_s": 54.604817314679345,
+        "total_journey_time_s": 10811.753828306511,
+        "maximum_waiting_time_s": 122.18546654355589,
+        "p95_waiting_time_s": 82.6162206545498
+      },
+      "validated_passengers": 198,
+      "policy_stats": {
+        "E1": {
+          "insertion": 137,
+          "look": 0
+        },
+        "E2": {
+          "insertion": 129,
+          "look": 1
+        }
+      },
+      "request_sha256": "4393c1f559a2b48d0149519643ae59ebbede01e5ad372fc2205a1969a15499fd",
+      "output_sha256": "bca2e41d33650ebf06c6000df11d3066184e1e042c31b5e1729c858378fede5c",
+      "config_sha256": "ae4b9fa6773b2577620cc00513bbcc46a08138b155fd8cde9e492e7b19253b1a"
+    },
+    {
+      "building": "terraced",
+      "seed": 48,
+      "rate": 0.12,
+      "algorithm": "alg_nn_traffic",
+      "benchmark": {
+        "algorithm": "alg_nn_traffic",
+        "average_waiting_time_s": 35.00106921381506,
+        "passengers_picked_up": 198,
+        "total_waiting_time_s": 6930.211704335381,
+        "simulation_duration_s": 1841.349999998873,
+        "passengers_dropped_off": 198,
+        "average_riding_time_s": 21.83695676835712,
+        "average_journey_time_s": 56.83802598217216,
+        "total_journey_time_s": 11253.929144470088,
+        "maximum_waiting_time_s": 183.49902864567161,
+        "p95_waiting_time_s": 87.05401592423198
+      },
+      "validated_passengers": 198,
+      "policy_stats": {
+        "E1": {
+          "insertion": 112,
+          "look": 24,
+          "overrides": 6
+        },
+        "E2": {
+          "insertion": 90,
+          "look": 59,
+          "overrides": 23
+        }
+      },
+      "request_sha256": "4393c1f559a2b48d0149519643ae59ebbede01e5ad372fc2205a1969a15499fd",
+      "output_sha256": "17d644bef3b7e6e9cf653021d9c520a3719df6928d060802670abd53e3712bc0",
+      "config_sha256": "ae4b9fa6773b2577620cc00513bbcc46a08138b155fd8cde9e492e7b19253b1a"
+    },
+    {
+      "building": "terraced",
+      "seed": 48,
+      "rate": 0.18,
+      "algorithm": "alg_look",
+      "benchmark": {
+        "algorithm": "alg_look",
+        "average_waiting_time_s": 47.349263559613384,
+        "passengers_picked_up": 283,
+        "total_waiting_time_s": 13399.841587370587,
+        "simulation_duration_s": 1868.949999998848,
+        "passengers_dropped_off": 283,
+        "average_riding_time_s": 24.949096092055605,
+        "average_journey_time_s": 72.29835965166899,
+        "total_journey_time_s": 20460.435781422326,
+        "maximum_waiting_time_s": 304.2715810071843,
+        "p95_waiting_time_s": 138.26028927719096
+      },
+      "validated_passengers": 283,
+      "policy_stats": {},
+      "request_sha256": "1c778409d1ed67dde09fc56e4b55a4e34a8746648e65ac8561ec5fa70020a95d",
+      "output_sha256": "4f4ff0bb36ff86e3d0d0f354dde18daeb24f2811cf7310f530f57c98bed2b2e5",
+      "config_sha256": "ae4b9fa6773b2577620cc00513bbcc46a08138b155fd8cde9e492e7b19253b1a"
+    },
+    {
+      "building": "terraced",
+      "seed": 48,
+      "rate": 0.18,
+      "algorithm": "alg_hybrid_insertion",
+      "benchmark": {
+        "algorithm": "alg_hybrid_insertion",
+        "average_waiting_time_s": 41.845032845410664,
+        "passengers_picked_up": 283,
+        "total_waiting_time_s": 11842.144295251219,
+        "simulation_duration_s": 1892.3999999988266,
+        "passengers_dropped_off": 283,
+        "average_riding_time_s": 26.659035202331996,
+        "average_journey_time_s": 68.50406804774263,
+        "total_journey_time_s": 19386.651257511166,
+        "maximum_waiting_time_s": 177.31943996684402,
+        "p95_waiting_time_s": 103.7974751070883
+      },
+      "validated_passengers": 283,
+      "policy_stats": {
+        "E1": {
+          "insertion": 146,
+          "look": 0
+        },
+        "E2": {
+          "insertion": 149,
+          "look": 0
+        }
+      },
+      "request_sha256": "1c778409d1ed67dde09fc56e4b55a4e34a8746648e65ac8561ec5fa70020a95d",
+      "output_sha256": "7eee7bdb6ebb8a357f12acb621e88a0fb3096a5cc3d50cbf5ff240b44c8ee742",
+      "config_sha256": "ae4b9fa6773b2577620cc00513bbcc46a08138b155fd8cde9e492e7b19253b1a"
+    },
+    {
+      "building": "terraced",
+      "seed": 48,
+      "rate": 0.18,
+      "algorithm": "alg_hybrid_look",
+      "benchmark": {
+        "algorithm": "alg_hybrid_look",
+        "average_waiting_time_s": 43.877056281869415,
+        "passengers_picked_up": 283,
+        "total_waiting_time_s": 12417.206927769044,
+        "simulation_duration_s": 1878.9499999988388,
+        "passengers_dropped_off": 283,
+        "average_riding_time_s": 24.700101578657918,
+        "average_journey_time_s": 68.57715786052731,
+        "total_journey_time_s": 19407.33567452923,
+        "maximum_waiting_time_s": 208.7415576921842,
+        "p95_waiting_time_s": 101.5791311267509
+      },
+      "validated_passengers": 283,
+      "policy_stats": {
+        "E1": {
+          "insertion": 0,
+          "look": 152
+        },
+        "E2": {
+          "insertion": 0,
+          "look": 163
+        }
+      },
+      "request_sha256": "1c778409d1ed67dde09fc56e4b55a4e34a8746648e65ac8561ec5fa70020a95d",
+      "output_sha256": "00a5dca4830c32a93872c5e48b73681468d4da46c7c79e710ad167afdf3a0034",
+      "config_sha256": "ae4b9fa6773b2577620cc00513bbcc46a08138b155fd8cde9e492e7b19253b1a"
+    },
+    {
+      "building": "terraced",
+      "seed": 48,
+      "rate": 0.18,
+      "algorithm": "alg_adaptive",
+      "benchmark": {
+        "algorithm": "alg_adaptive",
+        "average_waiting_time_s": 44.55358418753991,
+        "passengers_picked_up": 283,
+        "total_waiting_time_s": 12608.664325073794,
+        "simulation_duration_s": 1886.499999998832,
+        "passengers_dropped_off": 283,
+        "average_riding_time_s": 26.141597832061567,
+        "average_journey_time_s": 70.69518201960145,
+        "total_journey_time_s": 20006.73651154721,
+        "maximum_waiting_time_s": 180.57475174329198,
+        "p95_waiting_time_s": 100.47548190148734
+      },
+      "validated_passengers": 283,
+      "policy_stats": {
+        "E1": {
+          "insertion": 78,
+          "look": 77
+        },
+        "E2": {
+          "insertion": 48,
+          "look": 109
+        }
+      },
+      "request_sha256": "1c778409d1ed67dde09fc56e4b55a4e34a8746648e65ac8561ec5fa70020a95d",
+      "output_sha256": "56fb896900fd75ceaa5959fc8a627752977b3f9a2c84f36e1f7f63b2f0d42e1a",
+      "config_sha256": "ae4b9fa6773b2577620cc00513bbcc46a08138b155fd8cde9e492e7b19253b1a"
+    },
+    {
+      "building": "terraced",
+      "seed": 48,
+      "rate": 0.18,
+      "algorithm": "alg_nn_adaptive",
+      "benchmark": {
+        "algorithm": "alg_nn_adaptive",
+        "average_waiting_time_s": 43.00570390256648,
+        "passengers_picked_up": 283,
+        "total_waiting_time_s": 12170.614204426314,
+        "simulation_duration_s": 1885.8999999988325,
+        "passengers_dropped_off": 283,
+        "average_riding_time_s": 26.232404789131554,
+        "average_journey_time_s": 69.23810869169806,
+        "total_journey_time_s": 19594.384759750552,
+        "maximum_waiting_time_s": 176.30568493576374,
+        "p95_waiting_time_s": 109.26962579654594
+      },
+      "validated_passengers": 283,
+      "policy_stats": {
+        "E1": {
+          "insertion": 147,
+          "look": 0
+        },
+        "E2": {
+          "insertion": 141,
+          "look": 2
+        }
+      },
+      "request_sha256": "1c778409d1ed67dde09fc56e4b55a4e34a8746648e65ac8561ec5fa70020a95d",
+      "output_sha256": "58fa6deb2e6ddb5305bf89f4b2c76793756c20a864cabeb059127334372ed8e2",
+      "config_sha256": "ae4b9fa6773b2577620cc00513bbcc46a08138b155fd8cde9e492e7b19253b1a"
+    },
+    {
+      "building": "terraced",
+      "seed": 48,
+      "rate": 0.18,
+      "algorithm": "alg_nn_traffic",
+      "benchmark": {
+        "algorithm": "alg_nn_traffic",
+        "average_waiting_time_s": 44.665509914225595,
+        "passengers_picked_up": 283,
+        "total_waiting_time_s": 12640.339305725844,
+        "simulation_duration_s": 1896.299999998823,
+        "passengers_dropped_off": 283,
+        "average_riding_time_s": 27.72140257715703,
+        "average_journey_time_s": 72.38691249138262,
+        "total_journey_time_s": 20485.49623506128,
+        "maximum_waiting_time_s": 262.1715810072226,
+        "p95_waiting_time_s": 121.80764999593066
+      },
+      "validated_passengers": 283,
+      "policy_stats": {
+        "E1": {
+          "insertion": 78,
+          "look": 71,
+          "overrides": 31
+        },
+        "E2": {
+          "insertion": 65,
+          "look": 94,
+          "overrides": 36
+        }
+      },
+      "request_sha256": "1c778409d1ed67dde09fc56e4b55a4e34a8746648e65ac8561ec5fa70020a95d",
+      "output_sha256": "cf3909c82cd62e19f1a336b043b1548f10d5af4c28d71416addd3e9d5d06c943",
+      "config_sha256": "ae4b9fa6773b2577620cc00513bbcc46a08138b155fd8cde9e492e7b19253b1a"
+    },
+    {
+      "building": "terraced",
+      "seed": 49,
+      "rate": 0.08,
+      "algorithm": "alg_look",
+      "benchmark": {
+        "algorithm": "alg_look",
+        "average_waiting_time_s": 26.281451546333585,
+        "passengers_picked_up": 164,
+        "total_waiting_time_s": 4310.158053598708,
+        "simulation_duration_s": 1856.749999998859,
+        "passengers_dropped_off": 164,
+        "average_riding_time_s": 19.302072677959334,
+        "average_journey_time_s": 45.583524224292916,
+        "total_journey_time_s": 7475.697972784038,
+        "maximum_waiting_time_s": 131.41556253603198,
+        "p95_waiting_time_s": 57.285730242470095
+      },
+      "validated_passengers": 164,
+      "policy_stats": {},
+      "request_sha256": "1c0a979143618525a59dd8d1d8fb65a7f0eb65d59f029805a93d7450838fed82",
+      "output_sha256": "6efa528f3578aef9a5e95552adb2e1cbd5880a717ce67d63ba72acfdddc5ca75",
+      "config_sha256": "ae4b9fa6773b2577620cc00513bbcc46a08138b155fd8cde9e492e7b19253b1a"
+    },
+    {
+      "building": "terraced",
+      "seed": 49,
+      "rate": 0.08,
+      "algorithm": "alg_hybrid_insertion",
+      "benchmark": {
+        "algorithm": "alg_hybrid_insertion",
+        "average_waiting_time_s": 25.060234408796337,
+        "passengers_picked_up": 164,
+        "total_waiting_time_s": 4109.878443042599,
+        "simulation_duration_s": 1853.549999998862,
+        "passengers_dropped_off": 164,
+        "average_riding_time_s": 20.494292380777093,
+        "average_journey_time_s": 45.55452678957343,
+        "total_journey_time_s": 7470.942393490042,
+        "maximum_waiting_time_s": 95.14669109182046,
+        "p95_waiting_time_s": 62.64200587561254
+      },
+      "validated_passengers": 164,
+      "policy_stats": {
+        "E1": {
+          "insertion": 120,
+          "look": 0
+        },
+        "E2": {
+          "insertion": 133,
+          "look": 0
+        }
+      },
+      "request_sha256": "1c0a979143618525a59dd8d1d8fb65a7f0eb65d59f029805a93d7450838fed82",
+      "output_sha256": "eec21a3789b8979aa9f87989b4a1e82005df50a0dff71182c93ea82e2a87b446",
+      "config_sha256": "ae4b9fa6773b2577620cc00513bbcc46a08138b155fd8cde9e492e7b19253b1a"
+    },
+    {
+      "building": "terraced",
+      "seed": 49,
+      "rate": 0.08,
+      "algorithm": "alg_hybrid_look",
+      "benchmark": {
+        "algorithm": "alg_hybrid_look",
+        "average_waiting_time_s": 26.835660709618246,
+        "passengers_picked_up": 164,
+        "total_waiting_time_s": 4401.048356377392,
+        "simulation_duration_s": 1859.3999999988566,
+        "passengers_dropped_off": 164,
+        "average_riding_time_s": 19.093628914927194,
+        "average_journey_time_s": 45.92928962454544,
+        "total_journey_time_s": 7532.403498425453,
+        "maximum_waiting_time_s": 92.32977699544483,
+        "p95_waiting_time_s": 62.278398055135995
+      },
+      "validated_passengers": 164,
+      "policy_stats": {
+        "E1": {
+          "insertion": 0,
+          "look": 123
+        },
+        "E2": {
+          "insertion": 0,
+          "look": 138
+        }
+      },
+      "request_sha256": "1c0a979143618525a59dd8d1d8fb65a7f0eb65d59f029805a93d7450838fed82",
+      "output_sha256": "d4567f6b8c99102acba8278e4c897bc59b233ce54fd4fc1dd495d4462d62cbed",
+      "config_sha256": "ae4b9fa6773b2577620cc00513bbcc46a08138b155fd8cde9e492e7b19253b1a"
+    },
+    {
+      "building": "terraced",
+      "seed": 49,
+      "rate": 0.08,
+      "algorithm": "alg_adaptive",
+      "benchmark": {
+        "algorithm": "alg_adaptive",
+        "average_waiting_time_s": 25.32683305798559,
+        "passengers_picked_up": 164,
+        "total_waiting_time_s": 4153.600621509637,
+        "simulation_duration_s": 1872.5499999988447,
+        "passengers_dropped_off": 164,
+        "average_riding_time_s": 20.356696589930714,
+        "average_journey_time_s": 45.68352964791629,
+        "total_journey_time_s": 7492.098862258272,
+        "maximum_waiting_time_s": 95.14669109182046,
+        "p95_waiting_time_s": 66.67954134872753
+      },
+      "validated_passengers": 164,
+      "policy_stats": {
+        "E1": {
+          "insertion": 115,
+          "look": 7
+        },
+        "E2": {
+          "insertion": 129,
+          "look": 5
+        }
+      },
+      "request_sha256": "1c0a979143618525a59dd8d1d8fb65a7f0eb65d59f029805a93d7450838fed82",
+      "output_sha256": "33dfc1196c887bbaa45301f15efda8631a4a67ba45c6049c8bc5631b2070d876",
+      "config_sha256": "ae4b9fa6773b2577620cc00513bbcc46a08138b155fd8cde9e492e7b19253b1a"
+    },
+    {
+      "building": "terraced",
+      "seed": 49,
+      "rate": 0.08,
+      "algorithm": "alg_nn_adaptive",
+      "benchmark": {
+        "algorithm": "alg_nn_adaptive",
+        "average_waiting_time_s": 25.060234408796337,
+        "passengers_picked_up": 164,
+        "total_waiting_time_s": 4109.878443042599,
+        "simulation_duration_s": 1853.549999998862,
+        "passengers_dropped_off": 164,
+        "average_riding_time_s": 20.494292380777093,
+        "average_journey_time_s": 45.55452678957343,
+        "total_journey_time_s": 7470.942393490042,
+        "maximum_waiting_time_s": 95.14669109182046,
+        "p95_waiting_time_s": 62.64200587561254
+      },
+      "validated_passengers": 164,
+      "policy_stats": {
+        "E1": {
+          "insertion": 120,
+          "look": 0
+        },
+        "E2": {
+          "insertion": 133,
+          "look": 0
+        }
+      },
+      "request_sha256": "1c0a979143618525a59dd8d1d8fb65a7f0eb65d59f029805a93d7450838fed82",
+      "output_sha256": "eec21a3789b8979aa9f87989b4a1e82005df50a0dff71182c93ea82e2a87b446",
+      "config_sha256": "ae4b9fa6773b2577620cc00513bbcc46a08138b155fd8cde9e492e7b19253b1a"
+    },
+    {
+      "building": "terraced",
+      "seed": 49,
+      "rate": 0.08,
+      "algorithm": "alg_nn_traffic",
+      "benchmark": {
+        "algorithm": "alg_nn_traffic",
+        "average_waiting_time_s": 24.858757123933824,
+        "passengers_picked_up": 164,
+        "total_waiting_time_s": 4076.836168325147,
+        "simulation_duration_s": 1872.5499999988447,
+        "passengers_dropped_off": 164,
+        "average_riding_time_s": 20.141051218403582,
+        "average_journey_time_s": 44.999808342337396,
+        "total_journey_time_s": 7379.968568143333,
+        "maximum_waiting_time_s": 97.22396966173233,
+        "p95_waiting_time_s": 63.900552437722126
+      },
+      "validated_passengers": 164,
+      "policy_stats": {
+        "E1": {
+          "insertion": 110,
+          "look": 11,
+          "overrides": 3
+        },
+        "E2": {
+          "insertion": 129,
+          "look": 7,
+          "overrides": 2
+        }
+      },
+      "request_sha256": "1c0a979143618525a59dd8d1d8fb65a7f0eb65d59f029805a93d7450838fed82",
+      "output_sha256": "870281892825bd56d6a5cf2ec0df729d891e807439fa07e4c86cc57b915254db",
+      "config_sha256": "ae4b9fa6773b2577620cc00513bbcc46a08138b155fd8cde9e492e7b19253b1a"
+    },
+    {
+      "building": "terraced",
+      "seed": 49,
+      "rate": 0.12,
+      "algorithm": "alg_look",
+      "benchmark": {
+        "algorithm": "alg_look",
+        "average_waiting_time_s": 54.5719012545333,
+        "passengers_picked_up": 235,
+        "total_waiting_time_s": 12824.396794815326,
+        "simulation_duration_s": 1866.59999999885,
+        "passengers_dropped_off": 235,
+        "average_riding_time_s": 22.791094917793195,
+        "average_journey_time_s": 77.3629961723265,
+        "total_journey_time_s": 18180.304100496727,
+        "maximum_waiting_time_s": 352.18561098839086,
+        "p95_waiting_time_s": 211.38673966736974
+      },
+      "validated_passengers": 235,
+      "policy_stats": {},
+      "request_sha256": "5157a7154aef587f464f1ec8f8e17aad639cb74e0b46d449d9dd46a9330b5aff",
+      "output_sha256": "bc867519f1c7403b43e75a86f125cb52e6d8039fed6b8dcd9b040f3f6419e6e6",
+      "config_sha256": "ae4b9fa6773b2577620cc00513bbcc46a08138b155fd8cde9e492e7b19253b1a"
+    },
+    {
+      "building": "terraced",
+      "seed": 49,
+      "rate": 0.12,
+      "algorithm": "alg_hybrid_insertion",
+      "benchmark": {
+        "algorithm": "alg_hybrid_insertion",
+        "average_waiting_time_s": 35.48719856208357,
+        "passengers_picked_up": 235,
+        "total_waiting_time_s": 8339.491662089638,
+        "simulation_duration_s": 1807.4499999989039,
+        "passengers_dropped_off": 235,
+        "average_riding_time_s": 24.685278116328398,
+        "average_journey_time_s": 60.17247667841195,
+        "total_journey_time_s": 14140.532019426808,
+        "maximum_waiting_time_s": 286.34613733531125,
+        "p95_waiting_time_s": 90.71455162458903
+      },
+      "validated_passengers": 235,
+      "policy_stats": {
+        "E1": {
+          "insertion": 145,
+          "look": 0
+        },
+        "E2": {
+          "insertion": 142,
+          "look": 0
+        }
+      },
+      "request_sha256": "5157a7154aef587f464f1ec8f8e17aad639cb74e0b46d449d9dd46a9330b5aff",
+      "output_sha256": "baedd559097fb7087133895721053ca8fc22c3a6a78af1fb7c8d15a0aa527905",
+      "config_sha256": "ae4b9fa6773b2577620cc00513bbcc46a08138b155fd8cde9e492e7b19253b1a"
+    },
+    {
+      "building": "terraced",
+      "seed": 49,
+      "rate": 0.12,
+      "algorithm": "alg_hybrid_look",
+      "benchmark": {
+        "algorithm": "alg_hybrid_look",
+        "average_waiting_time_s": 42.91334718581815,
+        "passengers_picked_up": 235,
+        "total_waiting_time_s": 10084.636588667265,
+        "simulation_duration_s": 1818.299999998894,
+        "passengers_dropped_off": 235,
+        "average_riding_time_s": 22.15279400403069,
+        "average_journey_time_s": 65.06614118984884,
+        "total_journey_time_s": 15290.543179614477,
+        "maximum_waiting_time_s": 175.4396377468263,
+        "p95_waiting_time_s": 93.26529480690704
+      },
+      "validated_passengers": 235,
+      "policy_stats": {
+        "E1": {
+          "insertion": 0,
+          "look": 144
+        },
+        "E2": {
+          "insertion": 0,
+          "look": 151
+        }
+      },
+      "request_sha256": "5157a7154aef587f464f1ec8f8e17aad639cb74e0b46d449d9dd46a9330b5aff",
+      "output_sha256": "07e09fe2720d6f7cfa8c9cd6152fa32395ac5fbb3e41a284c3187ca02eaeb18a",
+      "config_sha256": "ae4b9fa6773b2577620cc00513bbcc46a08138b155fd8cde9e492e7b19253b1a"
+    },
+    {
+      "building": "terraced",
+      "seed": 49,
+      "rate": 0.12,
+      "algorithm": "alg_adaptive",
+      "benchmark": {
+        "algorithm": "alg_adaptive",
+        "average_waiting_time_s": 36.89679163787959,
+        "passengers_picked_up": 235,
+        "total_waiting_time_s": 8670.746034901704,
+        "simulation_duration_s": 1815.6999999988964,
+        "passengers_dropped_off": 235,
+        "average_riding_time_s": 23.03003546274031,
+        "average_journey_time_s": 59.9268271006199,
+        "total_journey_time_s": 14082.804368645677,
+        "maximum_waiting_time_s": 164.1763152885706,
+        "p95_waiting_time_s": 83.69025177714911
+      },
+      "validated_passengers": 235,
+      "policy_stats": {
+        "E1": {
+          "insertion": 98,
+          "look": 49
+        },
+        "E2": {
+          "insertion": 99,
+          "look": 46
+        }
+      },
+      "request_sha256": "5157a7154aef587f464f1ec8f8e17aad639cb74e0b46d449d9dd46a9330b5aff",
+      "output_sha256": "ef8e80298ad6d1db25f6ef589f62675d53b133593778c3d9edaceb835064cd65",
+      "config_sha256": "ae4b9fa6773b2577620cc00513bbcc46a08138b155fd8cde9e492e7b19253b1a"
+    },
+    {
+      "building": "terraced",
+      "seed": 49,
+      "rate": 0.12,
+      "algorithm": "alg_nn_adaptive",
+      "benchmark": {
+        "algorithm": "alg_nn_adaptive",
+        "average_waiting_time_s": 35.23726317038155,
+        "passengers_picked_up": 235,
+        "total_waiting_time_s": 8280.756845039665,
+        "simulation_duration_s": 1804.6499999989064,
+        "passengers_dropped_off": 235,
+        "average_riding_time_s": 24.557979465477555,
+        "average_journey_time_s": 59.795242635859104,
+        "total_journey_time_s": 14051.88201942689,
+        "maximum_waiting_time_s": 286.34613733531125,
+        "p95_waiting_time_s": 90.71455162458903
+      },
+      "validated_passengers": 235,
+      "policy_stats": {
+        "E1": {
+          "insertion": 143,
+          "look": 1
+        },
+        "E2": {
+          "insertion": 142,
+          "look": 0
+        }
+      },
+      "request_sha256": "5157a7154aef587f464f1ec8f8e17aad639cb74e0b46d449d9dd46a9330b5aff",
+      "output_sha256": "238b9943b510b1dc62a73c170183278ee99086eb87494aa707c985c1c79e0315",
+      "config_sha256": "ae4b9fa6773b2577620cc00513bbcc46a08138b155fd8cde9e492e7b19253b1a"
+    },
+    {
+      "building": "terraced",
+      "seed": 49,
+      "rate": 0.12,
+      "algorithm": "alg_nn_traffic",
+      "benchmark": {
+        "algorithm": "alg_nn_traffic",
+        "average_waiting_time_s": 37.5786603779876,
+        "passengers_picked_up": 235,
+        "total_waiting_time_s": 8830.985188827086,
+        "simulation_duration_s": 1810.0499999989015,
+        "passengers_dropped_off": 235,
+        "average_riding_time_s": 24.105462487513112,
+        "average_journey_time_s": 61.6841228655007,
+        "total_journey_time_s": 14495.768873392664,
+        "maximum_waiting_time_s": 131.17682682567033,
+        "p95_waiting_time_s": 88.28198020088598
+      },
+      "validated_passengers": 235,
+      "policy_stats": {
+        "E1": {
+          "insertion": 89,
+          "look": 52,
+          "overrides": 17
+        },
+        "E2": {
+          "insertion": 85,
+          "look": 62,
+          "overrides": 33
+        }
+      },
+      "request_sha256": "5157a7154aef587f464f1ec8f8e17aad639cb74e0b46d449d9dd46a9330b5aff",
+      "output_sha256": "eff968e3c8e4ba18c2eafbbcd34f61199e6af8f9697ac40d5d91f3a6a14e9345",
+      "config_sha256": "ae4b9fa6773b2577620cc00513bbcc46a08138b155fd8cde9e492e7b19253b1a"
+    },
+    {
+      "building": "terraced",
+      "seed": 49,
+      "rate": 0.18,
+      "algorithm": "alg_look",
+      "benchmark": {
+        "algorithm": "alg_look",
+        "average_waiting_time_s": 103.74961610815257,
+        "passengers_picked_up": 343,
+        "total_waiting_time_s": 35586.11832509633,
+        "simulation_duration_s": 2011.4499999987183,
+        "passengers_dropped_off": 343,
+        "average_riding_time_s": 25.890275906312088,
+        "average_journey_time_s": 129.6398920144647,
+        "total_journey_time_s": 44466.482960961395,
+        "maximum_waiting_time_s": 886.1822677994257,
+        "p95_waiting_time_s": 375.3952082256692
+      },
+      "validated_passengers": 343,
+      "policy_stats": {},
+      "request_sha256": "8ee6f8b48258200204a95307c1b1649f1c11a996a8f2777ed4eaf99d3cbef3e2",
+      "output_sha256": "c5a57c32f7942a2422f640091e734e823f13c469159a7022aabb8620ac80696a",
+      "config_sha256": "ae4b9fa6773b2577620cc00513bbcc46a08138b155fd8cde9e492e7b19253b1a"
+    },
+    {
+      "building": "terraced",
+      "seed": 49,
+      "rate": 0.18,
+      "algorithm": "alg_hybrid_insertion",
+      "benchmark": {
+        "algorithm": "alg_hybrid_insertion",
+        "average_waiting_time_s": 66.62834628268695,
+        "passengers_picked_up": 343,
+        "total_waiting_time_s": 22853.522774961624,
+        "simulation_duration_s": 1884.8999999988334,
+        "passengers_dropped_off": 343,
+        "average_riding_time_s": 28.193536629306337,
+        "average_journey_time_s": 94.82188291199324,
+        "total_journey_time_s": 32523.905838813684,
+        "maximum_waiting_time_s": 251.88379600014923,
+        "p95_waiting_time_s": 153.3308460668411
+      },
+      "validated_passengers": 343,
+      "policy_stats": {
+        "E1": {
+          "insertion": 146,
+          "look": 0
+        },
+        "E2": {
+          "insertion": 144,
+          "look": 0
+        }
+      },
+      "request_sha256": "8ee6f8b48258200204a95307c1b1649f1c11a996a8f2777ed4eaf99d3cbef3e2",
+      "output_sha256": "220fbf080a4dd77352832b6a42afac87c2c2ea63b8f62413fb75d6c02b93ca02",
+      "config_sha256": "ae4b9fa6773b2577620cc00513bbcc46a08138b155fd8cde9e492e7b19253b1a"
+    },
+    {
+      "building": "terraced",
+      "seed": 49,
+      "rate": 0.18,
+      "algorithm": "alg_hybrid_look",
+      "benchmark": {
+        "algorithm": "alg_hybrid_look",
+        "average_waiting_time_s": 59.19374419298401,
+        "passengers_picked_up": 343,
+        "total_waiting_time_s": 20303.454258193517,
+        "simulation_duration_s": 1900.4999999988192,
+        "passengers_dropped_off": 343,
+        "average_riding_time_s": 26.101016017681587,
+        "average_journey_time_s": 85.29476021066554,
+        "total_journey_time_s": 29256.10275225828,
+        "maximum_waiting_time_s": 187.27150558577955,
+        "p95_waiting_time_s": 123.68873943631684
+      },
+      "validated_passengers": 343,
+      "policy_stats": {
+        "E1": {
+          "insertion": 0,
+          "look": 157
+        },
+        "E2": {
+          "insertion": 0,
+          "look": 165
+        }
+      },
+      "request_sha256": "8ee6f8b48258200204a95307c1b1649f1c11a996a8f2777ed4eaf99d3cbef3e2",
+      "output_sha256": "45cae2752c39a9299d5de62fe3309228269e356e9ca70c7ddf4548f3ac7c090e",
+      "config_sha256": "ae4b9fa6773b2577620cc00513bbcc46a08138b155fd8cde9e492e7b19253b1a"
+    },
+    {
+      "building": "terraced",
+      "seed": 49,
+      "rate": 0.18,
+      "algorithm": "alg_adaptive",
+      "benchmark": {
+        "algorithm": "alg_adaptive",
+        "average_waiting_time_s": 51.8603746249312,
+        "passengers_picked_up": 343,
+        "total_waiting_time_s": 17788.1084963514,
+        "simulation_duration_s": 1894.9499999988243,
+        "passengers_dropped_off": 343,
+        "average_riding_time_s": 26.84316919543116,
+        "average_journey_time_s": 78.70354382036231,
+        "total_journey_time_s": 26995.315530384276,
+        "maximum_waiting_time_s": 160.96968994155282,
+        "p95_waiting_time_s": 115.80935692915114
+      },
+      "validated_passengers": 343,
+      "policy_stats": {
+        "E1": {
+          "insertion": 36,
+          "look": 122
+        },
+        "E2": {
+          "insertion": 24,
+          "look": 140
+        }
+      },
+      "request_sha256": "8ee6f8b48258200204a95307c1b1649f1c11a996a8f2777ed4eaf99d3cbef3e2",
+      "output_sha256": "54435f43d80369fca905da8baa26cb1e1348ed748ffa7eb1c0e2d3a312419cd7",
+      "config_sha256": "ae4b9fa6773b2577620cc00513bbcc46a08138b155fd8cde9e492e7b19253b1a"
+    },
+    {
+      "building": "terraced",
+      "seed": 49,
+      "rate": 0.18,
+      "algorithm": "alg_nn_adaptive",
+      "benchmark": {
+        "algorithm": "alg_nn_adaptive",
+        "average_waiting_time_s": 58.2907798122459,
+        "passengers_picked_up": 343,
+        "total_waiting_time_s": 19993.737475600345,
+        "simulation_duration_s": 1886.599999998832,
+        "passengers_dropped_off": 343,
+        "average_riding_time_s": 28.873547095865593,
+        "average_journey_time_s": 87.16432690811146,
+        "total_journey_time_s": 29897.364129482234,
+        "maximum_waiting_time_s": 324.5452088469823,
+        "p95_waiting_time_s": 135.84001219919048
+      },
+      "validated_passengers": 343,
+      "policy_stats": {
+        "E1": {
+          "insertion": 145,
+          "look": 5
+        },
+        "E2": {
+          "insertion": 130,
+          "look": 22
+        }
+      },
+      "request_sha256": "8ee6f8b48258200204a95307c1b1649f1c11a996a8f2777ed4eaf99d3cbef3e2",
+      "output_sha256": "a61284775f5552f8a7b9ae09ff8d8b5acea4014cbd8d69d1e741aae7836d4f53",
+      "config_sha256": "ae4b9fa6773b2577620cc00513bbcc46a08138b155fd8cde9e492e7b19253b1a"
+    },
+    {
+      "building": "terraced",
+      "seed": 49,
+      "rate": 0.18,
+      "algorithm": "alg_nn_traffic",
+      "benchmark": {
+        "algorithm": "alg_nn_traffic",
+        "average_waiting_time_s": 52.818137911181196,
+        "passengers_picked_up": 343,
+        "total_waiting_time_s": 18116.62130353515,
+        "simulation_duration_s": 1871.2499999988459,
+        "passengers_dropped_off": 343,
+        "average_riding_time_s": 28.864617645870524,
+        "average_journey_time_s": 81.6827555570517,
+        "total_journey_time_s": 28017.185156068736,
+        "maximum_waiting_time_s": 191.21889222899017,
+        "p95_waiting_time_s": 118.82834692144093
+      },
+      "validated_passengers": 343,
+      "policy_stats": {
+        "E1": {
+          "insertion": 70,
+          "look": 80,
+          "overrides": 46
+        },
+        "E2": {
+          "insertion": 47,
+          "look": 112,
+          "overrides": 37
+        }
+      },
+      "request_sha256": "8ee6f8b48258200204a95307c1b1649f1c11a996a8f2777ed4eaf99d3cbef3e2",
+      "output_sha256": "1c081d28493b90df885d4296a00c1138a4bf5d3a7390856dd2d97bae59d24ee6",
+      "config_sha256": "ae4b9fa6773b2577620cc00513bbcc46a08138b155fd8cde9e492e7b19253b1a"
+    }
+  ],
+  "verification": {
+    "validated_runs": 108,
+    "completed_journeys": 24180,
+    "checks": [
+      "identical request streams within comparisons",
+      "one assignment, pickup and dropoff per generated passenger",
+      "compatible and consistent elevator, correct floors, ordered times",
+      "capacity respected and no passengers left onboard"
+    ]
+  },
+  "source_sha256": {
+    "allocation_algorithm/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "allocation_algorithm/allocator_server.py": "dba9e5f41cc630ce139164969871a092b4a029b16c708b79030e4436f6cb00a9",
+    "allocation_algorithm/discovery.py": "bff6f4d6b44d9846f33bde3813792845c3ddb7283615bd7257e39172ca2c9f87",
+    "allocation_algorithm/native/core.h": "fcb8aa113bac78aad38076213f5957b6ea4119cbf3f8dd6f581eb501c3acb4ad",
+    "allocation_algorithm/native/elevator_types.h": "93f95fa925308a67b8ac61a8c77d27bbfdfc722f9a35c113d791fcd258f3174d",
+    "allocation_algorithm/native/hybrid.h": "24775387734fc4e67a4eb4400c40f182dbbe27f5aaf7e41b6677854c85a5c1fc",
+    "allocation_algorithm/native/learned_model.h": "13ecc4c21bf3534c700a21bc9baac194c82b499ee50ad807aac0f6eb36f88ac7",
+    "allocation_algorithm/native/main.cpp": "39b0f0c01d3d12d8d75c508e64feff3104104922daed3c77c507fd474278be71",
+    "allocation_algorithm/native/trace_writer.h": "d8afe457c8dbe01fed3310abcd009e643aa8bd77cbdddc2e848fac1b92704d92",
+    "allocation_algorithm/native/traffic_features.h": "1841f1a6fb77c3a422d6306a72632b29b43c1e6e026c4929fde91b88274dae0d",
+    "allocation_algorithm/native/traffic_model.h": "b747b15e58b7f7dcbfb51aa9f1a482648172d059cf830fcd8d8afb144c4354d7",
+    "simulator/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "simulator/interfaces.py": "50ca5a667e1b497715b8650e0945d63a0fae3fd9ad4b0e1d736662a19ce2ac85",
+    "simulator/parallel.py": "03539da9c001e28f7a2fe394a02242d0d5f61e009eaf510a1943e1873c2ca6ab",
+    "simulator/research.py": "767b5e55d6e0958333ecc153cd313202f95f5be582639b6dd499ff5fe31fa89d",
+    "simulator/sessions.py": "5bd38a23fcd98311aee2e8a0b49ac9631fff77cb6546ca69bc53a576a966b34d",
+    "simulator/simulator.py": "3f632ef64558658a9b528e867c06d91b42ea628ceb97afbe1f489505b584fc49",
+    "request_generator/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "request_generator/generator.py": "e84f933110dbf4030a0c1b84aa9e671bdadd0d6b9ec470138be9895ee27ee3f3",
+    "request_generator/generator_server.py": "bf8e88d5c7a90f34dbb5f9657dac7d059847e54f348473197b9e5a4034fa266e",
+    "shared/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shared/common.py": "5d1530fc2d59c615e8152b233b6e015604ac8d9a17d7bad35700ea6ad69569c2",
+    "shared/transport.py": "3e04ea8cea480652a12ffd53409622bf4a3915b0a2044b4674c0d30f5af44dea",
+    "research/__init__.py": "01aa9f394d2f4c10a5e7f70bb7e1513427117fc8198f4f6518b1c778d4ca1f26",
+    "research/collect_traffic_data.py": "5df863c5d07eb27accd30924145a09caa5335c28b39cb4ae1fd38ebfd9243c10",
+    "research/evaluate_traffic.py": "41c49622766055c30bf9ff6d2063f15b5b09ab779218391b832b3e94b5217963",
+    "research/generate_training_data.cpp": "456ca4fc8c5436ecb3db2ad045c36e58c525c56c3d840f7e30c3ce0304e37cec",
+    "research/simulation_runner.py": "8d37b48e1176e464849e0301af86a4c84081ec9a102d5f09ddae23363d615f86",
+    "research/traffic_teacher.cpp": "6a622dd894d54a08d3dd703262cff94f8a3aa63cd76c49968471cf0b76acf704",
+    "research/train.py": "90f2fa818b562f8f2237941f3e05f4e1f8b458c96db97c240230116fe11d5ae0",
+    "research/train_traffic.py": "2966111a8cd247851b9bfb411f03299f49fd789b7aae8c41e7c80f16e286aa16"
+  }
+}

@@ -58,12 +58,13 @@ class Simulator:
         port=None,
         algorithm='alg_1',
         generator=None,
-        optimize_esp32=False
+        optimize_esp32=False,
+        allocator=None,
     ):
         self.t = 0
         self.rng = random.Random(config['seed'])
         self.cars = [Car(e) for e in config['building']['elevators']]
-        self.algorithm = RemoteAllocator(
+        self.algorithm = allocator if allocator is not None else RemoteAllocator(
             config,
             host,
             port,
@@ -85,6 +86,7 @@ class Simulator:
         self.hybrid = algorithm in (
             'alg_adaptive',
             'alg_nn_adaptive',
+            'alg_nn_traffic',
             'alg_hybrid_insertion',
             'alg_hybrid_look'
         )

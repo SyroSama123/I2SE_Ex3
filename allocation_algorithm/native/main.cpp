@@ -1,4 +1,5 @@
 #include "core.h"
+#include "trace_writer.h"
 #include <iostream>
 #include <sstream>
 #include <iomanip>
@@ -12,7 +13,12 @@ void write_jobs(const std::vector<Job>& jobs) {
     }
 }
 
-int main() {
+int main(int argc, char** argv) {
+    if (argc != 1 && (argc != 3 || std::string(argv[1]) != "--trace")) {
+        std::cerr << "Usage: elevator_allocator [--trace FILE]\n";
+        return 1;
+    }
+    TraceWriter trace(argc == 3 ? argv[2] : nullptr);
     Core core;
     std::string line;
     std::cout << std::setprecision(17);
@@ -36,12 +42,15 @@ int main() {
                     input >> floor;
                     car.served.push_back(floor);
                 }
+                // Optional trailing field keeps older pipe clients compatible.
+                if (!(input >> car.door_open)) car.door_open = car.doors / 2;
                 if (!core.add(car)) throw std::runtime_error("Invalid elevator");
             } else if (op == "request") {
                 Job job;
                 input >> std::quoted(job.id) >> job.time >> job.src >> job.dst;
                 const auto car = core.assign(job);
                 if (!car) throw std::runtime_error("No compatible elevator");
+                trace.assignment(*car, job);
                 std::cout << "ok " << std::quoted(car->id) << std::endl;
                 continue;
             } else if (op == "dynamic_boarding") {
@@ -52,6 +61,8 @@ int main() {
                 for (const auto& car : core.elevators()) {
                     std::cout << ' ' << std::quoted(car.id)
                               << ' ' << car.insertion_decisions << ' ' << car.look_decisions;
+                    if (core.name() == "alg_nn_traffic")
+                        std::cout << ' ' << car.override_decisions;
                 }
                 std::cout << std::endl;
                 continue;
@@ -68,6 +79,9 @@ int main() {
                 } else if (op == "complete") {
                     while (input >> std::quoted(id)) core.complete(*car, id);
                 } else if (op == "plan") {
+                    double decision_time;
+                    if (!(input >> decision_time)) decision_time = core.clock();
+                    trace.decision(*car, decision_time, core.clock());
                     auto route = core.plan(*car);
                     std::cout << "ok " << route.size();
                     for (const auto& stop : route) {
