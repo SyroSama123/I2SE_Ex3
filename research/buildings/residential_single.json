@@ -1,0 +1,37 @@
+{
+  "seed": 42,
+  "building": {
+    "name": "Single-elevator residential building",
+    "floors": {
+      "min": -1,
+      "max": 7
+    },
+    "metadata": {
+      "building_type": "residential",
+      "lobby_floor": 0,
+      "occupants": 80,
+      "notes": "Synthetic building for held-out allocation experiments."
+    },
+    "elevators": [
+      {
+        "id": "E1",
+        "floors": {
+          "min": -1,
+          "max": 7
+        },
+        "initial_floor": 0,
+        "max_weight_kg": 450,
+        "max_persons": 6,
+        "door_open_s": 2.1,
+        "door_close_s": 2.8,
+        "max_speed_floors_per_s": 0.55,
+        "acceleration_floors_per_s2": 0.22,
+        "boarding_time_s": {
+          "mean": 1.4,
+          "std": 0.28,
+          "min": 0.3
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "seed": 42,
+  "building": {
+    "name": "Hotel with asymmetric elevator pair",
+    "floors": {
+      "min": -2,
+      "max": 14
+    },
+    "metadata": {
+      "building_type": "hotel",
+      "lobby_floor": 0,
+      "occupants": 250,
+      "notes": "Synthetic building for held-out allocation experiments."
+    },
+    "elevators": [
+      {
+        "id": "E1",
+        "floors": {
+          "min": -2,
+          "max": 14
+        },
+        "initial_floor": 0,
+        "max_weight_kg": 300,
+        "max_persons": 4,
+        "door_open_s": 2.2,
+        "door_close_s": 2.8,
+        "max_speed_floors_per_s": 0.65,
+        "acceleration_floors_per_s2": 0.25,
+        "boarding_time_s": {
+          "mean": 1.6,
+          "std": 0.32,
+          "min": 0.3
+        }
+      },
+      {
+        "id": "E2",
+        "floors": {
+          "min": -2,
+          "max": 14
+        },
+        "initial_floor": 10,
+        "max_weight_kg": 1050,
+        "max_persons": 14,
+        "door_open_s": 1.7,
+        "door_close_s": 2.1,
+        "max_speed_floors_per_s": 1.3,
+        "acceleration_floors_per_s2": 0.42,
+        "boarding_time_s": {
+          "mean": 1.15,
+          "std": 0.23,
+          "min": 0.3
+        }
+      }
+    ]
+  }
+}

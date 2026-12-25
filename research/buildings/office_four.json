@@ -1,0 +1,94 @@
+{
+  "seed": 42,
+  "building": {
+    "name": "Office with four full-service elevators",
+    "floors": {
+      "min": -3,
+      "max": 24
+    },
+    "metadata": {
+      "building_type": "office",
+      "lobby_floor": 0,
+      "occupants": 1000,
+      "notes": "Synthetic building for held-out allocation experiments."
+    },
+    "elevators": [
+      {
+        "id": "E1",
+        "floors": {
+          "min": -3,
+          "max": 24
+        },
+        "initial_floor": -3,
+        "max_weight_kg": 600,
+        "max_persons": 8,
+        "door_open_s": 2.1,
+        "door_close_s": 2.5,
+        "max_speed_floors_per_s": 0.8,
+        "acceleration_floors_per_s2": 0.3,
+        "boarding_time_s": {
+          "mean": 1.25,
+          "std": 0.25,
+          "min": 0.3
+        }
+      },
+      {
+        "id": "E2",
+        "floors": {
+          "min": -3,
+          "max": 24
+        },
+        "initial_floor": 0,
+        "max_weight_kg": 900,
+        "max_persons": 12,
+        "door_open_s": 1.9,
+        "door_close_s": 2.3,
+        "max_speed_floors_per_s": 1.05,
+        "acceleration_floors_per_s2": 0.35,
+        "boarding_time_s": {
+          "mean": 1.1,
+          "std": 0.22,
+          "min": 0.3
+        }
+      },
+      {
+        "id": "E3",
+        "floors": {
+          "min": -3,
+          "max": 24
+        },
+        "initial_floor": 11,
+        "max_weight_kg": 1200,
+        "max_persons": 16,
+        "door_open_s": 1.8,
+        "door_close_s": 2.2,
+        "max_speed_floors_per_s": 1.4,
+        "acceleration_floors_per_s2": 0.45,
+        "boarding_time_s": {
+          "mean": 1.0,
+          "std": 0.2,
+          "min": 0.3
+        }
+      },
+      {
+        "id": "E4",
+        "floors": {
+          "min": -3,
+          "max": 24
+        },
+        "initial_floor": 24,
+        "max_weight_kg": 1500,
+        "max_persons": 20,
+        "door_open_s": 1.6,
+        "door_close_s": 2.0,
+        "max_speed_floors_per_s": 1.7,
+        "acceleration_floors_per_s2": 0.5,
+        "boarding_time_s": {
+          "mean": 0.9,
+          "std": 0.18,
+          "min": 0.3
+        }
+      }
+    ]
+  }
+}

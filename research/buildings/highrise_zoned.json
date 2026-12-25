@@ -1,0 +1,141 @@
+{
+  "seed": 42,
+  "building": {
+    "name": "High-rise with local and express elevators",
+    "floors": {
+      "min": -4,
+      "max": 38
+    },
+    "metadata": {
+      "building_type": "office",
+      "lobby_floor": 0,
+      "occupants": 1500,
+      "notes": "Synthetic building for held-out allocation experiments."
+    },
+    "elevators": [
+      {
+        "id": "E1",
+        "floors": {
+          "min": -4,
+          "max": 12
+        },
+        "initial_floor": -4,
+        "max_weight_kg": 750,
+        "max_persons": 10,
+        "door_open_s": 2.1,
+        "door_close_s": 2.4,
+        "max_speed_floors_per_s": 0.85,
+        "acceleration_floors_per_s2": 0.3,
+        "boarding_time_s": {
+          "mean": 1.25,
+          "std": 0.25,
+          "min": 0.3
+        }
+      },
+      {
+        "id": "E2",
+        "floors": {
+          "min": -4,
+          "max": 12
+        },
+        "initial_floor": 8,
+        "max_weight_kg": 1050,
+        "max_persons": 14,
+        "door_open_s": 1.9,
+        "door_close_s": 2.2,
+        "max_speed_floors_per_s": 1.15,
+        "acceleration_floors_per_s2": 0.38,
+        "boarding_time_s": {
+          "mean": 1.1,
+          "std": 0.22,
+          "min": 0.3
+        }
+      },
+      {
+        "id": "E3",
+        "floors": [
+          0,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25
+        ],
+        "initial_floor": 20,
+        "max_weight_kg": 1200,
+        "max_persons": 16,
+        "door_open_s": 1.8,
+        "door_close_s": 2.2,
+        "max_speed_floors_per_s": 1.6,
+        "acceleration_floors_per_s2": 0.46,
+        "boarding_time_s": {
+          "mean": 1.0,
+          "std": 0.2,
+          "min": 0.3
+        }
+      },
+      {
+        "id": "E4",
+        "floors": [
+          0,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38
+        ],
+        "initial_floor": 36,
+        "max_weight_kg": 1350,
+        "max_persons": 18,
+        "door_open_s": 1.7,
+        "door_close_s": 2.1,
+        "max_speed_floors_per_s": 2.0,
+        "acceleration_floors_per_s2": 0.55,
+        "boarding_time_s": {
+          "mean": 1.0,
+          "std": 0.2,
+          "min": 0.3
+        }
+      },
+      {
+        "id": "E5",
+        "floors": [
+          0,
+          12,
+          13,
+          25,
+          26,
+          38
+        ],
+        "initial_floor": 0,
+        "max_weight_kg": 1650,
+        "max_persons": 22,
+        "door_open_s": 1.8,
+        "door_close_s": 2.1,
+        "max_speed_floors_per_s": 2.3,
+        "acceleration_floors_per_s2": 0.6,
+        "boarding_time_s": {
+          "mean": 1.1,
+          "std": 0.22,
+          "min": 0.3
+        }
+      }
+    ]
+  }
+}

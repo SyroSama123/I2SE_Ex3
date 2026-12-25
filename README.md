@@ -146,3 +146,27 @@ g++ -std=c++17 -O2 allocation_algorithm/native/main.cpp -o allocation_algorithm/
 For ESP32 use the normal PlatformIO upload process after rebuilding the firmware
 with the included model, then select `alg_nn_traffic` using `--esp32`. Physical
 board performance of the new model has not yet been verified.
+
+## Generalization across building configurations
+
+Six new held-out building configurations in `research/buildings/` exercise
+different service ranges, numbers of cars, speeds, accelerations and
+capacities. They do not replace the default building. To compare the six
+research controllers across the new fixtures, run from Windows CMD:
+
+```cmd
+run_building_experiments.bat
+```
+
+The default grid uses two traffic rates and three fresh seeds for each
+building (36 comparisons). A shorter batch can be selected by passing
+quoted lists of building names, seeds and rates:
+
+```cmd
+run_building_experiments.bat highrise_zoned "55 56" "0.08 0.18"
+```
+
+Every comparison saves the normal session files, including its config in
+`metadata.json`, under `sessions/`. See
+[Building generalization](docs/research/Building_Generalization.md) for the
+configurations, experiment protocol and limitations.
