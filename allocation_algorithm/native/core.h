@@ -10,6 +10,7 @@
 #include "hybrid.h"
 #include "learned_model.h"
 #include "traffic_model.h"
+#include "age_sensitive.h"
 
 class Core {
     std::vector<Elevator> cars;
@@ -18,10 +19,15 @@ class Core {
     double now = 0;
     std::string mode = "alg_1";
 
+    bool age_mode() const {
+        return mode == "alg_age_adaptive" || mode == "alg_age_look";
+    }
+
     bool hybrid_mode() const {
         return mode == "alg_adaptive" || mode == "alg_nn_adaptive" ||
                mode == "alg_nn_traffic" ||
-               mode == "alg_hybrid_insertion" || mode == "alg_hybrid_look";
+               mode == "alg_hybrid_insertion" || mode == "alg_hybrid_look" ||
+               age_mode();
     }
 
     bool standby() const { return mode.find("alg_standby_") == 0; }
@@ -181,7 +187,8 @@ class Core {
     std::vector<Stop> plan_hybrid(Elevator& car) {
         if (car.jobs.empty() && car.on.empty()) return {};
         bool insertion = mode == "alg_hybrid_insertion" ||
-            (mode == "alg_adaptive" && hybrid::heuristic_insertion(car)) ||
+            ((mode == "alg_adaptive" || mode == "alg_age_adaptive") &&
+             hybrid::heuristic_insertion(car)) ||
             (mode == "alg_nn_adaptive" &&
              learned_model::insertion_probability(hybrid::features(car, now)) >= 0.5f);
 
@@ -191,13 +198,22 @@ class Core {
             insertion = heuristic != override;
             if (override) ++car.override_decisions;
         }
-        car.active_stop = hybrid::choose_stop(car, insertion);
+        const bool priority = age_mode() &&
+            age_sensitive::priority_stop(car, now, car.active_stop);
+        if (priority) {
+            // The existing explicit-pickup boarding path also handles priority
+            // stops. Count these separately from ordinary insertion decisions.
+            insertion = true;
+            ++car.priority_decisions;
+        } else {
+            car.active_stop = hybrid::choose_stop(car, insertion);
+            if (insertion) ++car.insertion_decisions;
+            else ++car.look_decisions;
+        }
         if (insertion && car.active_stop.floor != car.floor)
             car.dir = car.active_stop.floor > car.floor ? 1 : -1;
         car.has_active_stop = true;
         car.active_insertion = insertion;
-        if (insertion) ++car.insertion_decisions;
-        else ++car.look_decisions;
         return {{car.active_stop.floor, {}, {}}};
     }
 
@@ -268,7 +284,8 @@ public:
             "alg_eta", "alg_insertion", "alg_standby_greedy", "alg_standby_linear",
             "alg_standby_exp", "alg_standby_quadratic", "alg_standby_clean",
             "alg_standby_look", "alg_adaptive", "alg_nn_adaptive",
-            "alg_hybrid_insertion", "alg_hybrid_look", "alg_nn_traffic"
+            "alg_hybrid_insertion", "alg_hybrid_look", "alg_nn_traffic",
+            "alg_age_adaptive", "alg_age_look"
         };
         for (const char* candidate : modes) {
             if (name == candidate) {

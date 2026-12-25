@@ -63,6 +63,8 @@ int main(int argc, char** argv) {
                               << ' ' << car.insertion_decisions << ' ' << car.look_decisions;
                     if (core.name() == "alg_nn_traffic")
                         std::cout << ' ' << car.override_decisions;
+                    if (core.name() == "alg_age_adaptive" || core.name() == "alg_age_look")
+                        std::cout << ' ' << car.priority_decisions;
                 }
                 std::cout << std::endl;
                 continue;

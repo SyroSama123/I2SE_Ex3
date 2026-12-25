@@ -5,6 +5,8 @@ def available_algorithms():
     return [
         "alg_1",
         "alg_adaptive",
+        "alg_age_adaptive",
+        "alg_age_look",
         "alg_eta",
         "alg_hybrid_insertion",
         "alg_hybrid_look",

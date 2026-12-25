@@ -13,7 +13,7 @@ On Linux use `python3` instead of `py`. Rebuild after changing the C++ core. The
 
 ## Algorithms
 
-`alg_1`, `alg_linear`, `alg_nearest`, `alg_scan`, `alg_look`, `alg_eta`, `alg_insertion`, `alg_standby_greedy`, `alg_standby_linear`, `alg_standby_exp`, `alg_standby_quadratic`, `alg_standby_clean`, `alg_standby_look`. The additional research modes are `alg_hybrid_insertion`, `alg_hybrid_look`, `alg_adaptive`, `alg_nn_adaptive`, and `alg_nn_traffic`. The native core and discovery registry define the supported algorithms. `py main.py` opens the selector. `py main.py alg_1 alg_look` compares two algorithms. `py main.py all --headless 300` compares up to the configured limit (10 by default), with a shared request stream and independent simulation states. `--rate 0.5` changes arrivals per second; `--config PATH` selects a building. Stop requests and drain to finalize results under `sessions/`. The maximum number of parallel local sessions is configured in `config/simulator.json`.
+`alg_1`, `alg_linear`, `alg_nearest`, `alg_scan`, `alg_look`, `alg_eta`, `alg_insertion`, `alg_standby_greedy`, `alg_standby_linear`, `alg_standby_exp`, `alg_standby_quadratic`, `alg_standby_clean`, `alg_standby_look`. The additional research modes are `alg_hybrid_insertion`, `alg_hybrid_look`, `alg_adaptive`, `alg_nn_adaptive`, and `alg_nn_traffic`. The two age-sensitive modes are `alg_age_adaptive` and `alg_age_look`. The native core and discovery registry define the supported algorithms. `py main.py` opens the selector. `py main.py alg_1 alg_look` compares two algorithms. `py main.py all --headless 300` compares up to the configured limit (10 by default), with a shared request stream and independent simulation states. `--rate 0.5` changes arrivals per second; `--config PATH` selects a building. Stop requests and drain to finalize results under `sessions/`. The maximum number of parallel local sessions is configured in `config/simulator.json`.
 
 ## ESP32
 
@@ -31,7 +31,7 @@ From the project root, with the actual board IP:
 py main.py alg_look --esp32 192.168.1.222
 ```
 
-All eighteen algorithms are selectable without reflashing after this firmware update. One ESP32 session at a time; parallel comparisons remain local. The board receives `select` before `config`, and reports whether dynamic boarding is supported. The existing JSON contract payloads are unchanged. ESP32 mode filters duplicate floor updates; advanced algorithms also track remaining route length. Standby empty-plan caches are invalidated on every new request. Wi-Fi power saving is disabled; optional `set ELEVATOR_RPC_PROFILE=1` reports RPC timings on Windows CMD.
+All twenty algorithms are selectable without reflashing after this firmware update. One ESP32 session at a time; parallel comparisons remain local. The board receives `select` before `config`, and reports whether dynamic boarding is supported. The existing JSON contract payloads are unchanged. ESP32 mode filters duplicate floor updates; advanced algorithms also track remaining route length. Standby empty-plan caches are invalidated on every new request. Wi-Fi power saving is disabled; optional `set ELEVATOR_RPC_PROFILE=1` reports RPC timings on Windows CMD.
 
 ## Tests
 
@@ -59,7 +59,7 @@ py main.py alg_hybrid_insertion alg_hybrid_look alg_adaptive alg_nn_adaptive alg
 ```
 
 The pretrained model is included in `allocation_algorithm/native/learned_model.h`;
-NumPy is **not** required to run the simulator or firmware. All five hybrid modes
+NumPy is **not** required to run the simulator or firmware. The original five hybrid modes
 also generate `policy_stats.json` alongside the normal benchmark and event files.
 The default limit remains 10; select algorithms explicitly if they fall outside
 the first ten alphabetically.
@@ -170,3 +170,37 @@ Every comparison saves the normal session files, including its config in
 `metadata.json`, under `sessions/`. See
 [Building generalization](docs/research/Building_Generalization.md) for the
 configurations, experiment protocol and limitations.
+
+
+## Age-sensitive scheduling
+
+The two new modes add an overdue-request priority mechanism to adaptive
+routing (`alg_age_adaptive`) and fixed hybrid LOOK (`alg_age_look`). They
+share the existing assignment rule, use each car's motion and service
+parameters, protect onboard passengers as well as waiting passengers, and
+do not change the simulator or request generator.
+
+After rebuilding the native allocator, run from Windows CMD:
+
+```cmd
+run_age_experiments.bat
+```
+
+The default batch uses three buildings, two rates and three fresh seeds
+(18 paired comparisons of eight algorithms). For a smaller batch:
+
+```cmd
+run_age_experiments.bat "residential_single tower highrise_zoned" 58 0.18
+```
+
+The batch accepts optional building names (without .json), seeds and rates,
+in that order. Space-separated lists must be quoted. Individual results
+are stored in the standard session directories.
+
+The algorithm is described in [Age-sensitive routing](docs/algorithms/age_sensitive.md).
+The existing simulator writes its normal benchmark and event files for
+both new modes, but its existing policy-statistics allowlist does not
+automatically save a policy-statistics file for them. The allocator
+exposes the decision counts through the existing policy_stats operation.
+No new model weights or simulator modifications are required. Rebuild and
+reflash the ESP32 firmware before selecting the new modes on the board.

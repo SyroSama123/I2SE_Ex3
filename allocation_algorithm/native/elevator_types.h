@@ -33,6 +33,7 @@ struct Elevator {
     bool active_insertion = false;
     size_t insertion_decisions = 0, look_decisions = 0;
     size_t override_decisions = 0;
+    size_t priority_decisions = 0; // age-sensitive interventions
 
     // Traffic model: exponentially decayed arrivals assigned to this car.
     double recent_assignments = 0, last_assignment = 0;

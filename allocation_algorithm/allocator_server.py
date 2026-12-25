@@ -77,6 +77,8 @@ class NativeAllocator:
                 counts[elevator_id] = dict(insertion=int(next(tokens)), look=int(next(tokens)))
                 if self.algorithm == "alg_nn_traffic":
                     counts[elevator_id]["overrides"] = int(next(tokens))
+                if self.algorithm in ("alg_age_adaptive", "alg_age_look"):
+                    counts[elevator_id]["priority"] = int(next(tokens))
             return counts
         elif op == "request":
             validate("Request", data)
