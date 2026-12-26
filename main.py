@@ -2,7 +2,7 @@ import argparse
 from allocation_algorithm.discovery import available_algorithms
 from request_generator.generator import TRAFFIC_PATTERNS
 from pathlib import Path
-from shared.common import load, floors, ROOT, validate
+from shared.common import load, ROOT, validate
 from simulator.sessions import create_session
 from simulator.parallel import Comparison
 import json
@@ -76,53 +76,21 @@ if args.allocator_port is None and (not available_algorithms()):
     p.error('No native algorithms found')
 if args.headless is None:
     import tkinter as tk
-    from tkinter import ttk
+    from simulator.ui.window import choose_algorithm, run_gui
+
     root = tk.Tk()
     root.withdraw()
     if algorithm is None and args.allocator_port is None:
-        dialog = tk.Toplevel(root)
-        dialog.title('Select allocation algorithm')
-        dialog.configure(bg='#171b22', padx=24, pady=20)
-        tk.Label(
-            dialog,
-            text='Choose an allocation algorithm',
-            bg='#171b22',
-            fg='#d4dbe5',
-            font=('Arial', 14, 'bold')
-        ).pack(pady=(0, 14))
-        platform = tk.StringVar(value='PC')
-        ttk.Combobox(dialog, textvariable=platform, values=['PC', 'ESP32'], state='readonly').pack(pady=4)
-        ip = tk.StringVar()
-        tk.Label(dialog, text='ESP32 IP (ESP32 mode only)', bg='#171b22', fg='#d4dbe5').pack()
-        ttk.Entry(dialog, textvariable=ip).pack(pady=4)
-        selected = tk.StringVar(value=available_algorithms()[0])
-        ttk.Combobox(
-            dialog,
-            textvariable=selected,
-            values=available_algorithms(),
-            state='readonly',
-            width=30
-        ).pack(pady=8)
-
-        def start():
-            global algorithm
-            if platform.get() == 'ESP32':
-                from tkinter import messagebox
-                if not ip.get().strip():
-                    messagebox.showerror('ESP32', 'Enter the ESP32 IP address', parent=dialog)
-                    return
-                args.esp32 = ip.get().strip()
-                args.allocator_host = args.esp32
-                args.allocator_port = 8765
-            algorithm = selected.get()
-            dialog.destroy()
-        ttk.Button(dialog, text='Start simulation', command=start).pack(pady=10)
-        dialog.protocol('WM_DELETE_WINDOW', dialog.destroy)
-        dialog.grab_set()
-        root.wait_window(dialog)
-        if algorithm is None:
+        selection = choose_algorithm(root, available_algorithms())
+        if selection is None:
             root.destroy()
             raise SystemExit(0)
+        algorithm, address = selection
+        if address is not None:
+            args.esp32 = address
+            args.allocator_host = address
+            args.allocator_port = 8765
+
 if algorithm is None:
     algorithm = 'alg_1' if 'alg_1' in available_algorithms() else next(iter(available_algorithms()), 'alg_1')
 folder = create_session(Path(args.output))
@@ -198,181 +166,9 @@ if args.headless is not None:
     finally:
         comparison.close()
     raise SystemExit
-# UI palette: muted colors and a dark canvas.
-BG = '#171b22'
-PANEL = '#222833'
-TEXT = '#d4dbe5'
-MUTED = '#a2adbd'
-LINE = '#343d4a'
-COLORS = ['#344b68', '#31594e', '#51456b', '#68503e']
-
-
-def capacity(car):
-    # Match the existing simulator's assumed passenger weight and allocator limit.
-    weight = min(75, car.e['max_weight_kg'])
-    limit = min(car.e['max_persons'], max(1, int(car.e['max_weight_kg'] // weight)))
-    count = len(car.on)
-    ratio = count / limit
-    color = '#d87979' if ratio >= 1 else '#d3aa61' if ratio >= 0.75 else '#69b39a'
-    return (count, limit, ratio, color)
-
-
-def draw(sim, canvas, awt, status):
-    awt.config(text=f'Average Waiting Time: {format_awt(sim.average_waiting_time)} | Picked up: {sim.picked_up}')
-    canvas.delete('all')
-    w, h = (canvas.winfo_width(), canvas.winfo_height())
-    if w < 100 or h < 100:
-        return
-    dy = (h - 65) / max(1, max(fs) - min(fs) + 1)
-    y = lambda f: h - 20 - (f - min(fs)) * dy
-    shaft = min(100, w * 0.55 / len(sim.cars))
-    left = 55
-    for f in fs:
-        yy = y(f)
-        canvas.create_line(40, yy, w - 15, yy, fill=LINE)
-        canvas.create_text(20, yy - dy / 2, text=str(f), fill=MUTED)
-    for j, c in enumerate(sim.cars):
-        x = left + j * shaft
-        x1, x2 = (x + 3, x + shaft - 11)
-        count, limit, ratio, color = capacity(c)
-        canvas.create_rectangle(x, 40, x + shaft - 8, h - 15, outline=LINE)
-        canvas.create_text((x1 + x2) / 2, 12, text=c.id, fill=TEXT)
-        canvas.create_text((x1 + x2) / 2, 26, text=f'{count}/{limit}', fill=color, font=('Arial', 9, 'bold'))
-        yy = y(c.pos)
-        top, bottom = (yy - dy + 2, yy - 2)
-        canvas.create_rectangle(x1, top, x2, bottom, fill=COLORS[j % len(COLORS)], outline='#526174')
-        if dy >= 19 and shaft >= 42:
-            canvas.create_text(
-                (x1 + x2) / 2,
-                (top + bottom) / 2 - 2,
-                text=f'{count}/{limit}',
-                fill=TEXT,
-                font=('Arial', 9, 'bold')
-            )
-        # The bar travels with the car; the header stays readable on dense buildings.
-        bx1, bx2 = (x1 + 3, x2 - 3)
-        if bx2 > bx1 and bottom - top >= 6:
-            canvas.create_rectangle(bx1, bottom - 5, bx2, bottom - 2, fill=BG, outline='')
-            if count:
-                canvas.create_rectangle(
-                    bx1,
-                    bottom - 5,
-                    bx1 + (bx2 - bx1) * min(1, ratio),
-                    bottom - 2,
-                    fill=color,
-                    outline=''
-                )
-    counts = {}
-    for r, i in sim.waiting.values():
-        f = r['src']
-        n = counts.get(f, 0)
-        counts[f] = n + 1
-        x = left + len(sim.cars) * shaft + 10 + n * 25
-        if x < w - 20:
-            yy = y(f) - dy / 2
-            canvas.create_oval(x, yy - 4, x + 8, yy + 4, fill=MUTED, outline='')
-            canvas.create_text(x + 15, yy, text=str(r['dst']), font=('Arial', 8), fill=TEXT)
-    onboard = sum(len(car.on) for car in sim.cars)
-    phase = (
-        f'Finished: results saved in {sim.folder.name}' if sim.done
-        else 'Generating' if sim.generator.active else 'Draining'
-    )
-    status.config(
-        text=f'Time {sim.t:.1f}s | Waiting {len(sim.waiting)} | Onboard {onboard} | {phase}'
-    )
-speed = tk.DoubleVar(value=1)
-paused = tk.BooleanVar()
-views = []
-fs = floors(config['building']['floors'])
-
-
-def stop_all():
-    comparison.stop()
-    paused.set(False)
-
-
-def make_view(sim, window):
-    window.title(f'{sim.algorithm_name} simulation')
-    window.geometry('1000x760')
-    window.configure(bg=BG)
-    bar = tk.Frame(window, bg=PANEL, padx=12, pady=8)
-    bar.pack(fill='x')
-    tk.Label(
-        bar,
-        text=f'Algorithm: {sim.algorithm_name}' if args.allocator_port is None or args.esp32 else 'Algorithm: external allocator',
-        bg=PANEL,
-        fg='#a8c7fa',
-        font=('Arial', 11, 'bold')
-    ).pack(side='right', padx=(12, 0))
-    tk.Label(bar, text='Speed', bg=PANEL, fg=TEXT).pack(side='left')
-    tk.Scale(
-        bar,
-        from_=0.25,
-        to=16,
-        resolution=0.25,
-        orient='horizontal',
-        variable=speed,
-        bg=PANEL,
-        fg=TEXT,
-        troughcolor=BG,
-        activebackground='#46566b',
-        highlightthickness=0,
-        relief='flat'
-    ).pack(side='left')
-    tk.Checkbutton(
-        bar,
-        text='Pause',
-        variable=paused,
-        bg=PANEL,
-        fg=TEXT,
-        selectcolor=BG,
-        activebackground=PANEL,
-        activeforeground=TEXT,
-        highlightthickness=0
-    ).pack(side='left', padx=12)
-    tk.Button(
-        bar,
-        text='Stop requests & drain',
-        command=stop_all,
-        bg='#384353',
-        fg=TEXT,
-        activebackground='#48576a',
-        activeforeground=TEXT,
-        relief='flat',
-        padx=12,
-        pady=6
-    ).pack(side='left')
-    status = tk.Label(window, bg=BG, fg=TEXT, pady=8)
-    status.pack(fill='x')
-    awt = tk.Label(window, bg=BG, fg='#69b39a', font=('Arial', 13, 'bold'), pady=4)
-    awt.pack(fill='x')
-    canvas = tk.Canvas(window, bg=BG, highlightthickness=0)
-    canvas.pack(fill='both', expand=True)
-    views.append((sim, canvas, awt, status))
-    window.protocol('WM_DELETE_WINDOW', stop_all)
-for i, sim in enumerate(sims):
-    window = root if i == 0 else tk.Toplevel(root)
-    make_view(sim, window)
-root.deiconify()
-accumulator = 0
-
-
-def tick():
-    global accumulator
-    if not paused.get() and (not comparison.done):
-        accumulator += 0.03 * speed.get()
-        while accumulator >= 0.05 and (not comparison.done):
-            comparison.step()
-            accumulator -= 0.05
-    for view in views:
-        draw(*view)
-    if comparison.done:
-        for window in [root, *[w for w in root.winfo_children() if isinstance(w, tk.Toplevel)]]:
-            window.protocol('WM_DELETE_WINDOW', root.destroy if window is root else window.destroy)
-    else:
-        root.after(30, tick)
+# The desktop view is optional. All simulation and session logic above is
+# shared with the headless runner and is independent of the 3D renderer.
 try:
-    tick()
-    root.mainloop()
+    run_gui(root, comparison, config['building'])
 finally:
     comparison.close()

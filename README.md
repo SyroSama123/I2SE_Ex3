@@ -15,6 +15,63 @@ On Linux use `python3` instead of `py`. Rebuild after changing the C++ core. The
 
 `alg_1`, `alg_linear`, `alg_nearest`, `alg_scan`, `alg_look`, `alg_eta`, `alg_insertion`, `alg_standby_greedy`, `alg_standby_linear`, `alg_standby_exp`, `alg_standby_quadratic`, `alg_standby_clean`, `alg_standby_look`. The additional research modes are `alg_hybrid_insertion`, `alg_hybrid_look`, `alg_adaptive`, `alg_nn_adaptive`, and `alg_nn_traffic`. The hard age-sensitive modes are `alg_age_adaptive` and `alg_age_look`. Their soft-priority counterparts are `alg_soft_age_adaptive` and `alg_soft_age_look`. The native core and discovery registry define the supported algorithms. `py main.py` opens the selector. `py main.py alg_1 alg_look` compares two algorithms. `py main.py all --headless 300` compares up to the configured limit (10 by default), with a shared request stream and independent simulation states. `--rate 0.5` changes arrivals per second; `--config PATH` selects a building. Stop requests and drain to finalize results under `sessions/`. The maximum number of parallel local sessions is configured in `config/simulator.json`.
 
+## 3D desktop simulator
+
+The desktop simulator uses a dark, interactive orthographic 3D cutaway of the
+configured building. Floor slabs, guide rails, elevator cabins and waiting
+passenger markers are projected from three-dimensional coordinates using a
+small Tkinter renderer. It does not need a separate OpenGL engine or any extra
+Python package. The view is schematic, not an engineering-scale model.
+
+Launch as before:
+
+```bat
+py main.py
+py main.py alg_look
+py main.py alg_look alg_adaptive alg_nn_traffic
+py main.py alg_look --config research/buildings/highrise_zoned.json
+py main.py alg_adaptive --esp32 192.168.1.222
+```
+
+- **Left-drag** rotates the cutaway; **right-drag** pans; **mouse wheel** zooms.
+- **Fit 3D** resets the camera and fits the building. **Front view** gives a
+  straight-on view, useful for judging floors in a tall building.
+- Click a floor or select its number in the sidebar to inspect every waiting
+  destination and its passenger count. Green markers travel up and amber
+  markers travel down. On crowded floors, the 3D view shows a limited number
+  of individual markers; the count at the end of the floor shows the total
+  and, in parentheses, how many additional markers are not drawn. Zooming in
+  makes dense floors and destination labels easier to see.
+- Each elevator's card shows its current position, door/motion state, served
+  floors and effective passenger capacity. Its 3D cabin moves with its
+  simulated position and its doors follow the opening/boarding/closing phases.
+- The live metrics show average waiting time, simulation time, waiting,
+  onboard, picked-up and dropped-off passengers.
+- Speed (0.25×–16×), pause and **Stop requests & drain** remain shared by
+  all windows in a parallel comparison. Each window has its own camera and
+  selected floor. The target speed may be limited by rendering or RPC work,
+  as with the previous desktop scheduler; use headless mode for benchmarks.
+- Closing a window while the comparison is active stops the shared request
+  generation and allows all sessions to drain. Once all sessions have finished,
+  their windows can be closed normally.
+- The building view uses configured floor numbers, including basements,
+  nonconsecutive floors and elevators with limited service zones. It does not
+  change the building or any allocation decisions.
+
+The presentation is isolated in `simulator/ui/`: `geometry.py` implements
+the camera/projection, `building_view.py` draws the scene, `window.py` handles
+desktop controls and synchronized windows, and `theme.py` contains shared
+colors/display helpers. `simulator/simulator.py`, the request generator,
+the comparison/session machinery, the C++ allocator and the ESP32 firmware
+are independent of the view. Headless runs do not import the GUI.
+
+No native rebuild or ESP32 upload is needed for this UI-only change if the
+current allocator is already built. Preserve your existing allocator build and
+local Wi-Fi credentials when updating the project. All CSV and benchmark
+formats are unchanged; recorded source hashes reflect the new UI files and
+entry point, so start a new benchmark batch rather than combining it with data
+from an older manifest.
+
 ## ESP32
 
 Open the `esp32` folder in PlatformIO. Keep the adjacent `allocation_algorithm` directory in place. Copy `include/wifi_credentials.example.h` to `include/wifi_credentials.h` and enter credentials locally; do not commit it. Upload and monitor:
