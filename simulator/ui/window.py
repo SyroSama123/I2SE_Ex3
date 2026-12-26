@@ -320,6 +320,7 @@ class SimulationWindow:
         label(toolbar, 'Building view', font=BOLD).pack(side='left', padx=3)
         button(toolbar, 'Fit 3D', self.scene.reset_view).pack(side='right', padx=(4, 0))
         button(toolbar, 'Front view', self.scene.front_view).pack(side='right')
+        self._make_graphics_controls(toolbar)
         self.scene.pack(fill='both', expand=True)
         legend = tk.Frame(view_area, bg=theme.PANEL, padx=10, pady=6)
         legend.pack(fill='x')
@@ -333,6 +334,39 @@ class SimulationWindow:
         window.protocol('WM_DELETE_WINDOW', self._close_requested)
         window.bind('<Map>', self._mapped, add='+')
         self.update(force=True)
+
+    def _make_graphics_controls(self, parent):
+        """Independent AA and lighting preferences for this particular view."""
+        self.aa_option = tk.BooleanVar(self.window, value=self.scene.antialias)
+        self.shading_option = tk.BooleanVar(self.window, value=self.scene.shading)
+
+        def checkbox(text, variable):
+            control = tk.Checkbutton(
+                parent, text=text, variable=variable, command=self._update_graphics,
+                bg=theme.PANEL, fg=theme.TEXT, selectcolor=theme.BACKGROUND,
+                activebackground=theme.PANEL, activeforeground=theme.TEXT,
+                disabledforeground=theme.MUTED, highlightthickness=0, font=SMALL,
+            )
+            control.pack(side='left', padx=(6, 0))
+            return control
+
+        aa_text = 'AA 2×' if self.scene.antialias_available else 'AA (install Pillow)'
+        self.aa_checkbox = checkbox(aa_text, self.aa_option)
+        self.shading_checkbox = checkbox('Shading', self.shading_option)
+        self.scene.on_view_changed = self._refresh_graphics_controls
+        self._refresh_graphics_controls()
+
+    def _update_graphics(self):
+        self.scene.set_render_options(self.aa_option.get(), self.shading_option.get())
+
+    def _refresh_graphics_controls(self):
+        # Straight-on mode deliberately uses the inexpensive flat renderer.
+        # Preferences remain checked/unchecked as chosen for the next 3D view.
+        is_3d = self.scene.camera.is_3d
+        self.aa_checkbox.configure(
+            state='normal' if is_3d and self.scene.antialias_available else 'disabled',
+        )
+        self.shading_checkbox.configure(state='normal' if is_3d else 'disabled')
 
     def _make_controls(self, parent):
         bar = tk.Frame(parent, bg=theme.PANEL, padx=16, pady=5)

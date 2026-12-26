@@ -20,8 +20,16 @@ On Linux use `python3` instead of `py`. Rebuild after changing the C++ core. The
 The desktop simulator uses a dark, interactive orthographic 3D cutaway of the
 configured building. Floor slabs, guide rails, elevator cabins and waiting
 passenger markers are projected from three-dimensional coordinates using a
-small Tkinter renderer. It does not need a separate OpenGL engine or any extra
-Python package. The view is schematic, not an engineering-scale model.
+small Tkinter renderer. The view is schematic, not an engineering-scale model.
+The optional anti-aliasing backend uses Pillow; no OpenGL engine is required.
+Install the GUI requirements to enable it:
+
+```bat
+py -m pip install -r requirements-gui.txt
+```
+
+A base installation can still use the normal renderer and shading without Pillow.
+Headless runs continue to require only `requirements.txt`.
 
 Launch as before:
 
@@ -36,6 +44,18 @@ py main.py alg_adaptive --esp32 192.168.1.222
 - **Left-drag** rotates the cutaway; **right-drag** pans; **mouse wheel** zooms.
 - **Fit 3D** resets the camera and fits the building. **Front view** gives a
   straight-on view, useful for judging floors in a tall building.
+- **AA 2×** renders the 3D geometry at twice the viewport's width and height
+  (four times the number of pixels), then downsamples using a Lanczos filter.
+  This reduces jagged diagonal edges. Native Tk labels remain at screen
+  resolution. The extra rendering work may slow large parallel GUI comparisons.
+  Turn AA off in any window to use the direct canvas renderer instead.
+- **Shading** enables ambient and directional diffuse lighting on the 3D faces
+  and small contact shadows under waiting passengers. With it disabled,
+  the faces use their flat material colors. AA and shading are independent,
+  enabled by default when supported, and apply only to angled 3D views.
+  In Front view the controls are disabled and the preferences are retained;
+  returning to 3D restores them. If Pillow is absent, AA is disabled and the
+  toolbar indicates that it needs to be installed.
 - Click a floor or select its number in the sidebar to inspect every waiting
   destination and its passenger count. Green markers travel up and amber
   markers travel down. On crowded floors, the 3D view shows a limited number
@@ -59,7 +79,8 @@ py main.py alg_adaptive --esp32 192.168.1.222
   change the building or any allocation decisions.
 
 The presentation is isolated in `simulator/ui/`: `geometry.py` implements
-the camera/projection, `building_view.py` draws the scene, `window.py` handles
+the camera/projection and lighting, `raster.py` provides the optional
+supersampled backend, `building_view.py` draws the scene, `window.py` handles
 desktop controls and synchronized windows, and `theme.py` contains shared
 colors/display helpers. `simulator/simulator.py`, the request generator,
 the comparison/session machinery, the C++ allocator and the ESP32 firmware

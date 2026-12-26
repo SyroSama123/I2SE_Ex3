@@ -4,11 +4,13 @@ The cutaway omits the walls in front of the elevator shafts. Real floor
 numbers are world heights, including basements and gaps in sparse buildings.
 """
 from collections import defaultdict
+from math import cos, pi, sin
 import tkinter as tk
 
 from shared.common import floors
 from simulator.ui import theme
 from simulator.ui.geometry import Camera, Renderer, box_faces, clamp
+from simulator.ui.raster import ANTIALIAS_AVAILABLE, AntialiasedScene
 
 
 class BuildingCanvas(tk.Canvas):
@@ -30,6 +32,10 @@ class BuildingCanvas(tk.Canvas):
             -0.4, self.right_x + 0.4, -0.2, self.DECK_DEPTH,
             self.floors[0] - 0.22, self.floors[-1] + 0.92,
         ))
+        self.antialias = ANTIALIAS_AVAILABLE
+        self.shading = True
+        self.raster = AntialiasedScene(self, self.camera)
+        self.on_view_changed = None
         self.structure_dirty = True
         self.last_state = None
         self.drag = None
@@ -48,8 +54,28 @@ class BuildingCanvas(tk.Canvas):
         self.camera.resize(event.width, event.height)
         self._camera_changed()
 
+    @property
+    def antialias_available(self):
+        return ANTIALIAS_AVAILABLE
+
+    @property
+    def antialias_active(self):
+        return self.camera.is_3d and self.antialias and self.antialias_available
+
+    @property
+    def shading_active(self):
+        return self.camera.is_3d and self.shading
+
+    def set_render_options(self, antialias, shading):
+        """Change only this window's presentation preferences."""
+        self.antialias = bool(antialias) and self.antialias_available
+        self.shading = bool(shading)
+        self._camera_changed()
+
     def _camera_changed(self):
         self.structure_dirty = True
+        if self.on_view_changed is not None:
+            self.on_view_changed()
         self.render(force=True)
 
     def reset_view(self):
@@ -124,12 +150,18 @@ class BuildingCanvas(tk.Canvas):
     def _shaft_center(self, index):
         return (index + 0.5) * self.SHAFT_WIDTH
 
+    def _deck_color(self, floor):
+        return '#384c56' if floor == self.lobby_floor else '#273543'
+
     def _draw_structure(self):
         self.delete('structure')
-        renderer = Renderer(self, self.camera, 'structure')
+        if self.antialias_active:
+            renderer = self.raster.begin_structure(self.shading_active)
+        else:
+            renderer = Renderer(self, self.camera, 'structure', shading=self.shading_active)
         deck_faces = []
         for floor in self.floors:
-            color = '#384c56' if floor == self.lobby_floor else '#273543'
+            color = self._deck_color(floor)
             deck_faces.extend(box_faces(
                 self.camera, self.lobby_x, self.right_x, 0, self.DECK_DEPTH,
                 floor - 0.11, floor, color, '#344456',
@@ -217,8 +249,13 @@ class BuildingCanvas(tk.Canvas):
         opened = self._door_fraction(car, self.sim.t)
         door_rect(left, right, bottom, top, '#101b25')
         panel_width = (right - left) * (1 - opened) / 2
-        door_rect(left, left + panel_width, bottom, top, theme.shade(color, 0.86))
-        door_rect(right - panel_width, right, bottom, top, theme.shade(color, 0.76))
+        panel_color = renderer.surface_color(theme.shade(color, 0.82), (0, -1, 0))
+        door_rect(left, left + panel_width, bottom, top, panel_color)
+        door_rect(right - panel_width, right, bottom, top, panel_color)
+        if opened <= 0.02:
+            renderer.line(
+                ((center, door_y, bottom), (center, door_y, top)), '#24313e',
+            )
         if opened > 0.02:
             # A small lit threshold indicates opening/boarding/closing.
             door_rect(left, right, bottom, bottom + 0.035, theme.GREEN)
@@ -231,6 +268,22 @@ class BuildingCanvas(tk.Canvas):
                 (center, -0.11, z0 + 0.02), f'{count}/{limit}',
                 theme.TEXT, size=8, anchor='s', bold=True,
             )
+
+    def _passenger_shadow(self, renderer, x, floor):
+        """A subtle directional contact shadow on the waiting-area slab."""
+        if not renderer.shading:
+            return
+        base = renderer.surface_color(self._deck_color(floor), (0, 0, 1))
+        # The light comes from the upper left/front, so shadows fall right/back.
+        points = tuple(
+            (
+                x + 0.065 + 0.155 * cos(2 * pi * step / 16),
+                0.17 + 0.135 * sin(2 * pi * step / 16),
+                floor + 0.004,
+            )
+            for step in range(16)
+        )
+        renderer.polygon(points, theme.shade(base, 0.60))
 
     def _draw_passengers(self, renderer, waiting):
         # Keep individual destinations readable when space permits. The exact
@@ -252,6 +305,7 @@ class BuildingCanvas(tk.Canvas):
                 z = floor + 0.025
                 color = theme.UP if request['dst'] > floor else theme.DOWN
                 # A standing 3D marker above the floor slab.
+                self._passenger_shadow(renderer, x, floor)
                 renderer.faces(box_faces(
                     self.camera, x - 0.105, x + 0.105, 0.02, 0.22,
                     z, z + 0.32, color,
@@ -277,10 +331,15 @@ class BuildingCanvas(tk.Canvas):
         state = (self.sim.t, self.sim.done, self.sim.generator.active, self.selected_floor)
         if not force and not self.structure_dirty and state == self.last_state:
             return
+        if not self.antialias_active:
+            self.raster.clear()
         if self.structure_dirty:
             self._draw_structure()
         self.delete('live')
-        renderer = Renderer(self, self.camera, 'live')
+        if self.antialias_active:
+            renderer = self.raster.begin_frame(self.shading_active)
+        else:
+            renderer = Renderer(self, self.camera, 'live', shading=self.shading_active)
 
         # Selected floor outline is intentionally above the static model.
         floor = self.selected_floor
@@ -307,4 +366,6 @@ class BuildingCanvas(tk.Canvas):
         )
         for index, car in order:
             self._draw_car(renderer, index, car)
+        if self.antialias_active:
+            self.raster.present()
         self.last_state = state

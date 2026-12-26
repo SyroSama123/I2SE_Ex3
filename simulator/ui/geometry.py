@@ -1,11 +1,12 @@
 """Small orthographic 3D renderer for the open-front building diagram.
 
 World coordinates are (x, depth, floor). All geometry uses these coordinates;
-the camera projects them to the Tk canvas. No GPU or extra dependency is
-required. Opaque solids use visible-face selection and painter ordering.
+the camera projects them to the selected renderer. Opaque solids use visible
+face selection and painter ordering. Lighting is optional and independent
+of the canvas or supersampled raster backend.
 """
 from dataclasses import dataclass
-from math import cos, radians, sin
+from math import cos, radians, sin, sqrt
 
 from simulator.ui.theme import shade
 
@@ -17,7 +18,25 @@ Point = tuple[float, float, float]
 class Face:
     points: tuple[Point, ...]
     color: str
+    normal: Point
     outline: str = ''
+
+
+# A fixed light above, in front of and slightly to the left of the model.
+# Keeping it in world space makes illumination consistent while orbiting.
+_light = (-0.45, -0.52, 0.73)
+_light_length = sqrt(sum(component ** 2 for component in _light))
+LIGHT_DIRECTION = tuple(component / _light_length for component in _light)
+AMBIENT_LIGHT = 0.60
+DIFFUSE_LIGHT = 0.82
+
+
+def surface_color(color, normal, enabled):
+    """Ambient plus Lambertian directional lighting for a solid face."""
+    if not enabled:
+        return color
+    diffuse = max(0.0, sum(a * b for a, b in zip(normal, LIGHT_DIRECTION)))
+    return shade(color, AMBIENT_LIGHT + DIFFUSE_LIGHT * diffuse)
 
 
 def clamp(value, low, high):
@@ -91,6 +110,10 @@ class Camera:
         ))
 
     @property
+    def is_3d(self):
+        return abs(self.yaw) > 1e-6 or abs(self.pitch) > 1e-6
+
+    @property
     def scale(self):
         return self.fit_scale * self.zoom
 
@@ -137,32 +160,36 @@ def box_faces(camera, x0, x1, y0, y1, z0, z1, color, outline=''):
     front = (
         (x0, y0, z0), (x1, y0, z0), (x1, y0, z1), (x0, y0, z1)
     )
-    faces = [Face(front, color, outline)]
+    faces = [Face(front, color, (0, -1, 0), outline)]
     if camera.pitch > 0:
         top = (
             (x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1)
         )
-        faces.append(Face(top, shade(color, 1.24), outline))
+        faces.append(Face(top, color, (0, 0, 1), outline))
     if camera.yaw > 0:
         side = (
             (x1, y0, z0), (x1, y1, z0), (x1, y1, z1), (x1, y0, z1)
         )
-        faces.append(Face(side, shade(color, 0.70), outline))
+        faces.append(Face(side, color, (1, 0, 0), outline))
     elif camera.yaw < 0:
         side = (
             (x0, y0, z0), (x0, y1, z0), (x0, y1, z1), (x0, y0, z1)
         )
-        faces.append(Face(side, shade(color, 0.70), outline))
+        faces.append(Face(side, color, (-1, 0, 0), outline))
     return faces
 
 
 class Renderer:
     """Canvas drawing helpers. Scene layers share the same 3D camera."""
 
-    def __init__(self, canvas, camera, tag):
+    def __init__(self, canvas, camera, tag, shading=False):
         self.canvas = canvas
         self.camera = camera
         self.tag = tag
+        self.shading = shading
+
+    def surface_color(self, color, normal):
+        return surface_color(color, normal, self.shading)
 
     def coordinates(self, points):
         return [coordinate for point in points for coordinate in self.camera.project(point)]
@@ -174,12 +201,12 @@ class Renderer:
 
     def faces(self, faces):
         for face in sorted(faces, key=lambda item: self.camera.depth(item.points), reverse=True):
-            self.polygon(face.points, face.color, face.outline)
+            color = self.surface_color(face.color, face.normal)
+            self.polygon(face.points, color, face.outline)
 
-    def line(self, points, color, width=1, dash=None):
-        kwargs = {'dash': dash} if dash else {}
+    def line(self, points, color, width=1):
         self.canvas.create_line(
-            *self.coordinates(points), fill=color, width=width, tags=(self.tag,), **kwargs
+            *self.coordinates(points), fill=color, width=width, tags=(self.tag,)
         )
 
     def text(self, point, text, color, size=9, anchor='center', bold=False):
