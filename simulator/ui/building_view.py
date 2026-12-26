@@ -67,10 +67,19 @@ class BuildingCanvas(tk.Canvas):
         return self.camera.is_3d and self.shading
 
     def set_render_options(self, antialias, shading):
-        """Change only this window's presentation preferences."""
+        """Apply session preferences without changing this window's camera."""
+        previous = (self.antialias_active, self.shading_active)
         self.antialias = bool(antialias) and self.antialias_available
         self.shading = bool(shading)
-        self._camera_changed()
+        if previous == (self.antialias_active, self.shading_active):
+            return
+
+        self.structure_dirty = True
+        if not self.antialias_active:
+            self.raster.clear()
+        # Hidden windows keep their new settings and redraw when mapped.
+        if self.winfo_viewable():
+            self.render(force=True)
 
     def _camera_changed(self):
         self.structure_dirty = True
@@ -328,7 +337,17 @@ class BuildingCanvas(tk.Canvas):
     def render(self, force=False):
         if self.winfo_width() < 50 or self.winfo_height() < 50:
             return
-        state = (self.sim.t, self.sim.done, self.sim.generator.active, self.selected_floor)
+        # Do not redraw an idle building merely because simulation time moved.
+        # A moving cabin or door, changed occupancy, waiting requests and floor
+        # selection are the only simulation values used by this renderer.
+        state = (
+            self.selected_floor,
+            tuple(self.sim.waiting),
+            tuple(
+                (car.pos, self._door_fraction(car, self.sim.t), len(car.on))
+                for car in self.sim.cars
+            ),
+        )
         if not force and not self.structure_dirty and state == self.last_state:
             return
         if not self.antialias_active:

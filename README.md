@@ -47,14 +47,18 @@ py main.py alg_adaptive --esp32 192.168.1.222
 - **AA 2×** renders the 3D geometry at twice the viewport's width and height
   (four times the number of pixels), then downsamples using a Lanczos filter.
   This reduces jagged diagonal edges. Native Tk labels remain at screen
-  resolution. The extra rendering work may slow large parallel GUI comparisons.
-  Turn AA off in any window to use the direct canvas renderer instead.
+  resolution. The renderer caches the antialiased structure and updates only
+  the screen tiles affected by changes to the live geometry. Turn AA off in
+  any window to use the direct canvas renderer throughout that comparison
+  session.
 - **Shading** enables ambient and directional diffuse lighting on the 3D faces
   and small contact shadows under waiting passengers. With it disabled,
   the faces use their flat material colors. AA and shading are independent,
   enabled by default when supported, and apply only to angled 3D views.
-  In Front view the controls are disabled and the preferences are retained;
-  returning to 3D restores them. If Pillow is absent, AA is disabled and the
+  Changing either setting in a window updates all windows of the same session.
+  Front view keeps both effects inactive and its controls disabled, but still
+  receives session preference changes; returning to 3D applies the latest
+  settings. If Pillow is absent, AA is disabled and the
   toolbar indicates that it needs to be installed.
 - Click a floor or select its number in the sidebar to inspect every waiting
   destination and its passenger count. Green markers travel up and amber
@@ -69,8 +73,15 @@ py main.py alg_adaptive --esp32 192.168.1.222
   onboard, picked-up and dropped-off passengers.
 - Speed (0.25×–16×), pause and **Stop requests & drain** remain shared by
   all windows in a parallel comparison. Each window has its own camera and
-  selected floor. The target speed may be limited by rendering or RPC work,
-  as with the previous desktop scheduler; use headless mode for benchmarks.
+  selected floor. The GUI uses elapsed monotonic wall time to pace the same
+  fixed 0.05-second simulation steps, rather than assuming rendering is
+  instantaneous. The **Actual** speed indicator reports the observed simulated
+  seconds per real second over approximately one-second intervals. Rendering
+  is staggered across visible windows and temporarily reduced when the
+  simulator is behind schedule. If the allocator, Wi-Fi or rendering cannot
+  sustain the requested speed, the GUI limits catch-up work to remain
+  responsive; it never skips simulation steps or requests. Use headless mode
+  for benchmarks.
 - Closing a window while the comparison is active stops the shared request
   generation and allows all sessions to drain. Once all sessions have finished,
   their windows can be closed normally.
@@ -80,8 +91,9 @@ py main.py alg_adaptive --esp32 192.168.1.222
 
 The presentation is isolated in `simulator/ui/`: `geometry.py` implements
 the camera/projection and lighting, `raster.py` provides the optional
-supersampled backend, `building_view.py` draws the scene, `window.py` handles
-desktop controls and synchronized windows, and `theme.py` contains shared
+incremental supersampled backend, `building_view.py` draws the scene,
+`clock.py` handles wall-clock pacing, `window.py` handles desktop controls
+and synchronized windows, and `theme.py` contains shared
 colors/display helpers. `simulator/simulator.py`, the request generator,
 the comparison/session machinery, the C++ allocator and the ESP32 firmware
 are independent of the view. Headless runs do not import the GUI.

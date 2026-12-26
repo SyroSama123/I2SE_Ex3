@@ -1,8 +1,8 @@
 """Desktop controls and synchronized simulation windows.
 
 The renderer reads the simulator's public state only. The controller retains
-the fixed 0.05-second step and shared speed/pause/stop controls used by the
-previous desktop UI.
+the fixed 0.05-second step and shared session controls. Camera and floor
+selection remain local to each view.
 """
 from collections import Counter
 from time import monotonic
@@ -12,6 +12,8 @@ from tkinter import messagebox, ttk
 from shared.common import floors
 from simulator.ui import theme
 from simulator.ui.building_view import BuildingCanvas
+from simulator.ui.clock import SimulationClock
+from simulator.ui.raster import ANTIALIAS_AVAILABLE
 
 
 FONT = ('Segoe UI', 10)
@@ -262,6 +264,7 @@ class SimulationWindow:
         self.floor_numbers = floors(building['floors'])
         self.selected_floor = building.get('metadata', {}).get('lobby_floor', self.floor_numbers[0])
         self.last_state = None
+        self.last_draw_at = 0.0
 
         window.title(f'{sim.algorithm_name} simulation')
         window.geometry('1160x800')
@@ -336,13 +339,11 @@ class SimulationWindow:
         self.update(force=True)
 
     def _make_graphics_controls(self, parent):
-        """Independent AA and lighting preferences for this particular view."""
-        self.aa_option = tk.BooleanVar(self.window, value=self.scene.antialias)
-        self.shading_option = tk.BooleanVar(self.window, value=self.scene.shading)
+        """Bind the toolbar to the comparison's shared graphics preferences."""
 
         def checkbox(text, variable):
             control = tk.Checkbutton(
-                parent, text=text, variable=variable, command=self._update_graphics,
+                parent, text=text, variable=variable, command=self.controls.apply_graphics_settings,
                 bg=theme.PANEL, fg=theme.TEXT, selectcolor=theme.BACKGROUND,
                 activebackground=theme.PANEL, activeforeground=theme.TEXT,
                 disabledforeground=theme.MUTED, highlightthickness=0, font=SMALL,
@@ -351,13 +352,10 @@ class SimulationWindow:
             return control
 
         aa_text = 'AA 2×' if self.scene.antialias_available else 'AA (install Pillow)'
-        self.aa_checkbox = checkbox(aa_text, self.aa_option)
-        self.shading_checkbox = checkbox('Shading', self.shading_option)
+        self.aa_checkbox = checkbox(aa_text, self.controls.antialias)
+        self.shading_checkbox = checkbox('Shading', self.controls.shading)
         self.scene.on_view_changed = self._refresh_graphics_controls
         self._refresh_graphics_controls()
-
-    def _update_graphics(self):
-        self.scene.set_render_options(self.aa_option.get(), self.shading_option.get())
 
     def _refresh_graphics_controls(self):
         # Straight-on mode deliberately uses the inexpensive flat renderer.
@@ -393,6 +391,10 @@ class SimulationWindow:
 
         self.window.bind('<Destroy>', remove_trace, add='+')
         refresh_speed()
+        label(
+            bar, color=theme.MUTED, font=SMALL,
+            textvariable=self.controls.actual_speed,
+        ).pack(side='left', padx=(0, 4))
 
         self.pause = tk.Checkbutton(
             bar, text='Pause', variable=self.controls.paused,
@@ -516,17 +518,28 @@ class SimulationWindow:
 
 class SimulationController:
     STEP = 0.05
-    TICK_MS = 30
+    TICK_MS = 10
+    STEP_BUDGET_S = 0.015
+    MAX_STEPS_PER_TICK = 32
     RENDER_INTERVAL_S = 1 / 20
+    RENDER_BUDGET_S = 0.010
+    BACKLOG_RENDER_INTERVAL_S = 0.20
 
     def __init__(self, root, comparison, building):
         self.root = root
         self.comparison = comparison
         self.speed = tk.DoubleVar(root, value=1.0)
         self.paused = tk.BooleanVar(root, value=False)
+        self.antialias = tk.BooleanVar(root, value=ANTIALIAS_AVAILABLE)
+        self.shading = tk.BooleanVar(root, value=True)
+        self.actual_speed = tk.StringVar(root, value='Actual —')
+        self.clock = SimulationClock(self.STEP)
         self.views = []
-        self.accumulator = 0.0
-        self.last_render = 0.0
+        self.render_index = 0
+        self.sample_wall = None
+        self.sample_sim = comparison.time
+        self.speed.trace_add('write', self._speed_changed)
+        self.paused.trace_add('write', self._pause_changed)
         configure_style(root)
 
         for index, sim in enumerate(comparison.simulators):
@@ -536,35 +549,108 @@ class SimulationController:
             ))
         root.deiconify()
 
+    def _speed_changed(self, *_args):
+        self.clock.set_speed(self.speed.get(), monotonic())
+
+    def _pause_changed(self, *_args):
+        now = monotonic()
+        paused = self.paused.get()
+        changed = paused != self.clock.paused
+        self.clock.set_paused(paused, now)
+        if changed:
+            self.sample_wall = now
+            self.sample_sim = self.comparison.time
+            self.actual_speed.set('Actual 0.00×' if paused else 'Actual —')
+
+    def _measure_speed(self, now):
+        if self.clock.paused:
+            return
+        if self.sample_wall is None:
+            self.sample_wall = now
+            self.sample_sim = self.comparison.time
+            return
+        elapsed = now - self.sample_wall
+        if elapsed >= 1.0:
+            observed = (self.comparison.time - self.sample_sim) / elapsed
+            self.actual_speed.set(f'Actual {observed:.2f}×')
+            self.sample_wall = now
+            self.sample_sim = self.comparison.time
+
     def stop_all(self):
         self.comparison.stop()
         self.paused.set(False)
         self.refresh_views()
 
+    def apply_graphics_settings(self):
+        """Apply the shared choices to every open view, including hidden ones."""
+        antialias = self.antialias.get()
+        shading = self.shading.get()
+        for view in self.views:
+            view.scene.set_render_options(antialias, shading)
+
     def refresh_views(self):
         for view in self.views:
             if view.window.winfo_viewable():
                 view.update(force=True)
+                view.last_draw_at = monotonic()
+
+    def _advance_simulation(self):
+        """Consume elapsed-time credit in bounded, fixed-size steps."""
+        self.clock.observe(monotonic())
+        deadline = monotonic() + self.STEP_BUDGET_S
+        steps = 0
+        while self.clock.step_due and not self.comparison.done:
+            self.comparison.step(self.STEP)
+            self.clock.consume_step()
+            steps += 1
+            if steps >= self.MAX_STEPS_PER_TICK or monotonic() >= deadline:
+                break
+
+    def _render_due_views(self):
+        """Stagger drawing across windows instead of redrawing every view at once."""
+        if not self.views:
+            return
+        started = monotonic()
+        count = len(self.views)
+        # If the simulation is behind its target, lower the visual frame rate
+        # temporarily. Round-robin selection keeps every visible view updated.
+        interval = (
+            self.BACKLOG_RENDER_INTERVAL_S
+            if self.clock.step_due else self.RENDER_INTERVAL_S
+        )
+        for _ in range(count):
+            index = self.render_index % count
+            self.render_index = (index + 1) % count
+            view = self.views[index]
+            now = monotonic()
+            if not view.window.winfo_viewable() or now - view.last_draw_at < interval:
+                continue
+            view.update()
+            view.last_draw_at = monotonic()
+            if view.last_draw_at - started >= self.RENDER_BUDGET_S:
+                break
 
     def tick(self):
-        if not self.paused.get() and not self.comparison.done:
-            # Retain the old scheduler. Simulation physics and arrivals use
-            # simulated time, not render time. Camera interaction changes no
-            # allocation or benchmarking state.
-            self.accumulator += self.TICK_MS / 1000 * self.speed.get()
-            while self.accumulator >= self.STEP and not self.comparison.done:
-                self.comparison.step(self.STEP)
-                self.accumulator -= self.STEP
+        # Drawing and RPC calls can take longer than the callback interval.
+        # The monotonic clock accounts for that real elapsed time, rather than
+        # assuming a callback always advances exactly TICK_MS milliseconds.
+        self._advance_simulation()
         now = monotonic()
-        if self.comparison.done or now - self.last_render >= self.RENDER_INTERVAL_S:
-            for view in self.views:
-                if view.window.winfo_viewable():
-                    view.update()
-            self.last_render = now
-        if not self.comparison.done:
-            self.root.after(self.TICK_MS, self.tick)
+        self._measure_speed(now)
+        if self.comparison.done:
+            self.actual_speed.set('Actual —')
+            self.refresh_views()
+            return
+        if not self.clock.paused:
+            self._render_due_views()
+        delay = 1 if self.clock.step_due else self.TICK_MS
+        self.root.after(delay, self.tick)
 
     def run(self):
+        now = monotonic()
+        self.clock.start(now)
+        self.sample_wall = now
+        self.sample_sim = self.comparison.time
         self.tick()
         self.root.mainloop()
 
