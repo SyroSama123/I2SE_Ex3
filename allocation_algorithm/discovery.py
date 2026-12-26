@@ -17,6 +17,8 @@ def available_algorithms():
         "alg_nn_adaptive",
         "alg_nn_traffic",
         "alg_scan",
+        "alg_soft_age_adaptive",
+        "alg_soft_age_look",
         "alg_standby_clean",
         "alg_standby_exp",
         "alg_standby_greedy",

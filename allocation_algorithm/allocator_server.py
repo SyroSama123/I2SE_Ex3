@@ -79,6 +79,9 @@ class NativeAllocator:
                     counts[elevator_id]["overrides"] = int(next(tokens))
                 if self.algorithm in ("alg_age_adaptive", "alg_age_look"):
                     counts[elevator_id]["priority"] = int(next(tokens))
+                if self.algorithm in ("alg_soft_age_adaptive", "alg_soft_age_look"):
+                    counts[elevator_id]["soft_age_comparisons"] = int(next(tokens))
+                    counts[elevator_id]["soft_age_switches"] = int(next(tokens))
             return counts
         elif op == "request":
             validate("Request", data)

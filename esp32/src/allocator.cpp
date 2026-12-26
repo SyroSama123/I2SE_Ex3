@@ -71,6 +71,10 @@ bool ElevatorAllocator::handle(const char* op, JsonVariantConst data, JsonDocume
                 counts["overrides"] = car.override_decisions;
             if (core.name() == "alg_age_adaptive" || core.name() == "alg_age_look")
                 counts["priority"] = car.priority_decisions;
+            if (core.name() == "alg_soft_age_adaptive" || core.name() == "alg_soft_age_look") {
+                counts["soft_age_comparisons"] = car.soft_age_comparisons;
+                counts["soft_age_switches"] = car.soft_age_switches;
+            }
         }
         return true;
     }

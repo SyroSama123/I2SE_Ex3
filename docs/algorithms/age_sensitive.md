@@ -107,10 +107,10 @@ Both algorithms are registered in the PC and ESP32 allocator.
 The `policy_stats` operation returns the three decision counts
 (insertion, LOOK and priority) for the new modes; priority decisions
 are counted separately from insertion even though they use the same
-explicit-pickup boarding path. Since the simulator's hard-coded
-statistics allowlist has not been changed, normal sessions do not
-automatically write `policy_stats.json` for the new modes. All regular
-request, output, benchmark and diagnostic files are still produced.
+explicit-pickup boarding path. At the time of the original hard-priority experiment, the simulator's
+statistics allowlist did not include these modes. That omission is corrected
+with the addition of the soft age-based variants: subsequent sessions also
+write `policy_stats.json` for the hard-priority algorithms.
 
 ## Evaluation
 
@@ -137,7 +137,8 @@ an improvement if average journey times or threshold counts become
 substantially worse. If the threshold is modified using these
 results, evaluate the revised policy on a separate set of seeds.
 
-This is an experimental algorithm. No benchmark results for these
-modes are included yet. PC compilation and focused native unit
-checks were completed during implementation; full simulation
-experiments and physical ESP32 validation remain to be run.
+The completed PC experiment is documented in
+[Age-sensitive benchmark results](../research/Age_Sensitive_Benchmark_Results.md).
+The hard-priority modes performed worse than their baseline counterparts.
+They remain available for comparison with [soft age-based routing](soft_age.md).
+Physical ESP32 validation remains outstanding.

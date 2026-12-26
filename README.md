@@ -13,7 +13,7 @@ On Linux use `python3` instead of `py`. Rebuild after changing the C++ core. The
 
 ## Algorithms
 
-`alg_1`, `alg_linear`, `alg_nearest`, `alg_scan`, `alg_look`, `alg_eta`, `alg_insertion`, `alg_standby_greedy`, `alg_standby_linear`, `alg_standby_exp`, `alg_standby_quadratic`, `alg_standby_clean`, `alg_standby_look`. The additional research modes are `alg_hybrid_insertion`, `alg_hybrid_look`, `alg_adaptive`, `alg_nn_adaptive`, and `alg_nn_traffic`. The two age-sensitive modes are `alg_age_adaptive` and `alg_age_look`. The native core and discovery registry define the supported algorithms. `py main.py` opens the selector. `py main.py alg_1 alg_look` compares two algorithms. `py main.py all --headless 300` compares up to the configured limit (10 by default), with a shared request stream and independent simulation states. `--rate 0.5` changes arrivals per second; `--config PATH` selects a building. Stop requests and drain to finalize results under `sessions/`. The maximum number of parallel local sessions is configured in `config/simulator.json`.
+`alg_1`, `alg_linear`, `alg_nearest`, `alg_scan`, `alg_look`, `alg_eta`, `alg_insertion`, `alg_standby_greedy`, `alg_standby_linear`, `alg_standby_exp`, `alg_standby_quadratic`, `alg_standby_clean`, `alg_standby_look`. The additional research modes are `alg_hybrid_insertion`, `alg_hybrid_look`, `alg_adaptive`, `alg_nn_adaptive`, and `alg_nn_traffic`. The hard age-sensitive modes are `alg_age_adaptive` and `alg_age_look`. Their soft-priority counterparts are `alg_soft_age_adaptive` and `alg_soft_age_look`. The native core and discovery registry define the supported algorithms. `py main.py` opens the selector. `py main.py alg_1 alg_look` compares two algorithms. `py main.py all --headless 300` compares up to the configured limit (10 by default), with a shared request stream and independent simulation states. `--rate 0.5` changes arrivals per second; `--config PATH` selects a building. Stop requests and drain to finalize results under `sessions/`. The maximum number of parallel local sessions is configured in `config/simulator.json`.
 
 ## ESP32
 
@@ -198,9 +198,54 @@ in that order. Space-separated lists must be quoted. Individual results
 are stored in the standard session directories.
 
 The algorithm is described in [Age-sensitive routing](docs/algorithms/age_sensitive.md).
-The existing simulator writes its normal benchmark and event files for
-both new modes, but its existing policy-statistics allowlist does not
-automatically save a policy-statistics file for them. The allocator
-exposes the decision counts through the existing policy_stats operation.
+The simulator writes the normal benchmark and event files for these
+modes. Since the addition of the soft age-based modes, it also writes
+the hard-priority decision counts to `policy_stats.json`.
 No new model weights or simulator modifications are required. Rebuild and
 reflash the ESP32 firmware before selecting the new modes on the board.
+
+
+## Soft age-based scheduling
+
+The hard-priority benchmark showed that an overdue-request override
+can make both throughput and long waiting times worse. The new modes,
+`alg_soft_age_adaptive` and `alg_soft_age_look`, instead use a bounded age
+bonus to influence LOOK direction selection when the car is empty.
+They preserve normal LOOK boarding and onboard service, and the
+adaptive variant keeps its ordinary insertion decisions unchanged.
+
+Rebuild the native executable before running the experiments. From
+Windows CMD, using the existing CMake build directory:
+
+```cmd
+cmake --build allocation_algorithm/native/build --config Release
+run_soft_age_experiments.bat
+```
+
+If you have been building directly with MinGW g++, use:
+
+```cmd
+if not exist allocation_algorithm\native\build mkdir allocation_algorithm\native\build
+g++ -std=c++17 -O2 allocation_algorithm/native/main.cpp -o allocation_algorithm/native/build/elevator_allocator.exe
+run_soft_age_experiments.bat
+```
+
+The default batch uses ten algorithms, three buildings, two arrival
+rates and seeds 61, 62 and 63 (18 comparisons). The configurable
+parallel-algorithm limit remains 10. For a smaller comparison:
+
+```cmd
+run_soft_age_experiments.bat tower 61 0.18
+```
+
+The optional arguments are building names, seeds and rates; quote
+space-separated lists. Sessions include `policy_stats.json` for both
+hard and soft age variants. The soft modes record eligible directional
+comparisons and selected alternatives separately from ordinary LOOK
+and insertion decisions.
+
+See [Soft age-based routing](docs/algorithms/soft_age.md) for the
+formula, design constraints and experimental protocol. Both modes
+are registered in the shared PC/ESP32 core; rebuild and reflash the
+firmware before selecting them on the board. This update has not been
+compiled or benchmarked.

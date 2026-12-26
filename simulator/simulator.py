@@ -88,7 +88,11 @@ class Simulator:
             'alg_nn_adaptive',
             'alg_nn_traffic',
             'alg_hybrid_insertion',
-            'alg_hybrid_look'
+            'alg_hybrid_look',
+            'alg_age_adaptive',
+            'alg_age_look',
+            'alg_soft_age_adaptive',
+            'alg_soft_age_look',
         )
         self.clean_standby = algorithm in ('alg_standby_clean', 'alg_standby_look')
         self.advanced = self.standby or algorithm in ('alg_eta', 'alg_insertion')

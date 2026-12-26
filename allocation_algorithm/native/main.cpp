@@ -65,6 +65,9 @@ int main(int argc, char** argv) {
                         std::cout << ' ' << car.override_decisions;
                     if (core.name() == "alg_age_adaptive" || core.name() == "alg_age_look")
                         std::cout << ' ' << car.priority_decisions;
+                    if (core.name() == "alg_soft_age_adaptive" || core.name() == "alg_soft_age_look")
+                        std::cout << ' ' << car.soft_age_comparisons
+                                  << ' ' << car.soft_age_switches;
                 }
                 std::cout << std::endl;
                 continue;
