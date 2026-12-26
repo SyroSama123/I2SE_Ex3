@@ -31,7 +31,7 @@ From the project root, with the actual board IP:
 py main.py alg_look --esp32 192.168.1.222
 ```
 
-All twenty algorithms are selectable without reflashing after this firmware update. One ESP32 session at a time; parallel comparisons remain local. The board receives `select` before `config`, and reports whether dynamic boarding is supported. The existing JSON contract payloads are unchanged. ESP32 mode filters duplicate floor updates; advanced algorithms also track remaining route length. Standby empty-plan caches are invalidated on every new request. Wi-Fi power saving is disabled; optional `set ELEVATOR_RPC_PROFILE=1` reports RPC timings on Windows CMD.
+All registered algorithms are selectable without reflashing after this firmware update. One ESP32 session at a time; parallel comparisons remain local. The board receives `select` before `config`, and reports whether dynamic boarding is supported. The existing JSON contract payloads are unchanged. ESP32 mode filters duplicate floor updates; advanced algorithms also track remaining route length. Standby empty-plan caches are invalidated on every new request. Wi-Fi power saving is disabled; optional `set ELEVATOR_RPC_PROFILE=1` reports RPC timings on Windows CMD.
 
 ## Tests
 
@@ -47,7 +47,7 @@ Use `--seed 42` to override the configuration seed, and `--progress-interval 5` 
 py main.py alg_eta alg_standby_quadratic alg_standby_clean alg_look alg_standby_look --headless 1800 --rate 0.05 --seed 42
 ```
 
-Each CLI/GUI session saves `metadata.json` with the effective configuration, requested duration, actual stop time, rate, platform, Git revision (when available), tracked-file dirty status and source hashes. The metadata is marked completed only after all simulations finish. Hashes describe source files, not the compiled executable or firmware. Each algorithm writes `diagnostics.csv` with approximately one-second samples and phase/occupancy/target changes, including standby starts and door-free arrivals. These are sampled simulator observations, not exact event timestamps or allocator-internal scoring logs. Direction is the current motion direction; idle duration and direction changes can be estimated from these observations. Parallel reports retain existing rankings and add `tied_rankings` and `best_ties` (exact numeric equality). The parallel limit remains 10. The new standby modes require rebuilding the native executable and reflashing the ESP32 before use.
+Each CLI/GUI session saves `metadata.json` with the effective configuration, requested duration, actual stop time, rate, platform, Git revision (when available), tracked-file dirty status and source hashes. The metadata is marked completed only after all simulations finish. Source hashes describe the source files; PC sessions additionally record the native executable hash, but the uploaded firmware is not independently hashed. Each algorithm writes `diagnostics.csv` with approximately one-second samples and phase/occupancy/target changes, including standby starts and door-free arrivals. These are sampled simulator observations, not exact event timestamps or allocator-internal scoring logs. Direction is the current motion direction; idle duration and direction changes can be estimated from these observations. Parallel reports retain existing rankings and add `tied_rankings` and `best_ties` (exact numeric equality). The parallel limit remains 10. The new standby modes require rebuilding the native executable and reflashing the ESP32 before use.
 
 ## Adaptive and machine learning research
 
@@ -291,3 +291,37 @@ soft-age executable, or rebuild if it is missing or outdated.
 See [Final benchmark](docs/research/Final_Benchmark.md) for the selected
 algorithms, traffic distributions, experiment design, resuming and
 planned analysis. Physical ESP32 benchmarking is separate.
+
+
+## ESP32 performance profiling
+
+The optional instrumented firmware measures core operation times,
+sampled free heap and lifetime heap watermarks. The simulator records
+application-level RPC round-trip timings and lightweight ping RTT.
+The shared C++ allocation policies and native executable are unchanged.
+
+Reflash the ESP32 using the PlatformIO upload task, keeping Wi-Fi
+credentials local. Then run a short paired comparison from the
+project root (replace the example IP if needed):
+
+```cmd
+run_esp32_benchmark.bat 192.168.1.222 --algorithms alg_adaptive
+```
+
+The default six-algorithm comparison is:
+
+```cmd
+run_esp32_benchmark.bat 192.168.1.222
+```
+
+This runs each algorithm once on PC and once on the ESP32 using
+identical requests, and saves a new study under
+`sessions/esp32_benchmark/`. Use `--config`, `--duration`, `--rate`,
+`--seed`, `--traffic-pattern` and `--algorithms` to select the workload.
+The normal CLI also supports `--profile-esp32` for a single headless
+ESP32 run; its session contains `esp32_profile.json` on completion.
+
+See [ESP32 performance evaluation](docs/research/ESP32_Performance.md)
+for measurement boundaries, comparison procedure and limitations.
+The final PC study remains unchanged, but start it using these
+updated sources so its resume manifest stays consistent.

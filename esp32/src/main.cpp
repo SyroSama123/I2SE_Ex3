@@ -131,6 +131,8 @@ void handleClient(WiFiClient& client) {
                     !response.concat('\n')) {
                     client.println("{\"error\":\"Out of memory\"}");
                 } else {
+                    // Sample with JSON input, reply and response buffer live.
+                    allocator.observeHeap();
                     size_t sent = 0;
                     while (sent < response.length()) {
                         size_t n = client.write(

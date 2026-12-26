@@ -1,4 +1,5 @@
 #include "allocator.h"
+#include <WiFi.h>
 
 static void writeJobs(JsonArray array, const std::vector<Job>& jobs) {
     for (const auto& job : jobs) {
@@ -20,7 +21,27 @@ bool ElevatorAllocator::handle(const char* op, JsonVariantConst data, JsonDocume
 
     const std::string operation = op;
     reply["result"] = nullptr;
+    if (operation == "ping") {
+        reply["result"] = "pong";
+        return true;
+    }
+    if (operation == "profile_start") {
+        if (profile.is_active()) return fail("Profile already active");
+        profile.start();
+        reply["result"] = true;
+        return true;
+    }
+    if (operation == "profile_finish") {
+        if (!profile.is_active()) return fail("No active profile");
+        auto result = reply["result"].to<JsonObject>();
+        profile.finish(result);
+        result["algorithm"] = core.name();
+        result["firmware_build"] = __DATE__ " " __TIME__;
+        result["wifi_rssi_dbm"] = WiFi.RSSI();
+        return true;
+    }
     if (operation == "select") {
+        if (profile.is_active()) return fail("Finish profile before changing algorithms");
         const char* name = data.as<const char*>();
         if (!name || !core.select(name)) return fail("Unknown algorithm");
         return true;
@@ -30,6 +51,7 @@ bool ElevatorAllocator::handle(const char* op, JsonVariantConst data, JsonDocume
         return true;
     }
     if (operation == "config") {
+        if (profile.is_active()) return fail("Finish profile before reconfiguring");
         core.reset();
         for (auto value : data["building"]["elevators"].as<JsonArrayConst>()) {
             Elevator car;
@@ -82,7 +104,10 @@ bool ElevatorAllocator::handle(const char* op, JsonVariantConst data, JsonDocume
         const char* id = data["request_id"];
         if (!id) return fail("Missing request ID");
         Job job{id, data["time_s"].as<double>(), data["src"].as<int>(), data["dst"].as<int>()};
-        const auto car = core.assign(job);
+        const auto car = profile.measure(CoreOperation::Assign, [&] {
+            return core.assign(job);
+        });
+        profile.assigned(car != nullptr);
         if (!car) return fail("No compatible elevator");
         reply["result"]["request_id"] = job.id;
         reply["result"]["elevator_id"] = car->id;
@@ -95,22 +120,39 @@ bool ElevatorAllocator::handle(const char* op, JsonVariantConst data, JsonDocume
     if (!car) return fail("Unknown elevator");
 
     if (operation == "state") {
-        core.state(*car, data["floor"].as<int>(), data["queue"].as<JsonArrayConst>().size());
+        const int floor = data["floor"].as<int>();
+        const size_t remaining = data["queue"].as<JsonArrayConst>().size();
+        profile.measure(CoreOperation::State, [&] {
+            core.state(*car, floor, remaining);
+        });
     } else if (operation == "complete") {
         for (const auto& job : data["requests"].as<JsonArrayConst>()) {
             const char* requestId = job["request_id"];
-            if (requestId) core.complete(*car, requestId);
+            if (requestId) {
+                // Construct the ID before timing the core operation.
+                const std::string id = requestId;
+                profile.measure(CoreOperation::Complete, [&] {
+                    core.complete(*car, id);
+                });
+            }
         }
     } else if (operation == "plan") {
+        const auto stops = profile.measure_plan([&] {
+            return core.plan(*car);
+        });
         auto result = reply["result"].to<JsonArray>();
-        for (const auto& stop : core.plan(*car)) {
+        for (const auto& stop : stops) {
             auto entry = result.add<JsonArray>();
             entry.add(stop.floor);
             writeJobs(entry.add<JsonArray>(), stop.drop);
             writeJobs(entry.add<JsonArray>(), stop.pick);
         }
     } else if (operation == "boarding") {
-        auto stop = core.boarding(*car, data["floor"].as<int>(), data["time_s"].as<double>());
+        const int floor = data["floor"].as<int>();
+        const double time = data["time_s"].as<double>();
+        auto stop = profile.measure(CoreOperation::Boarding, [&] {
+            return core.boarding(*car, floor, time);
+        });
         auto result = reply["result"].to<JsonArray>();
         writeJobs(result.add<JsonArray>(), stop.drop);
         writeJobs(result.add<JsonArray>(), stop.pick);

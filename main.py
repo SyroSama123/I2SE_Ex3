@@ -21,9 +21,13 @@ p.add_argument('--allocator-port', type=int)
 p.add_argument('--algorithm', choices=available_algorithms())
 p.add_argument('algorithms', nargs='*', choices=None)
 p.add_argument('--esp32', metavar='IP', help='Run selected algorithm on ESP32 at this IP')
+p.add_argument('--profile-esp32', action='store_true',
+               help='Save core timings, heap and host RTT for a headless ESP32 session')
 p.add_argument('--seed', type=int)
 p.add_argument('--progress-interval', type=float, default=5)
 args = p.parse_args()
+if args.profile_esp32 and (not args.esp32 or args.headless is None):
+    p.error('--profile-esp32 requires --esp32 and --headless')
 if args.esp32:
     if args.allocator_port is not None:
         p.error('Use --esp32 or --allocator-port, not both')
@@ -146,6 +150,16 @@ sims = comparison.simulators
 if args.esp32:
     for sim in sims:
         sim.algorithm_name = f'{algorithm} (ESP32)'
+
+if args.profile_esp32:
+    from simulator.esp32_profiling import ESP32Profiler
+    try:
+        sims[0].esp32_profiler = ESP32Profiler(sims[0].algorithm.client)
+    except Exception:
+        comparison.close()
+        raise
+    comparison.metadata['esp32_profiling'] = True
+    write_json(folder / 'metadata.json', comparison.metadata)
 
 
 def format_awt(value):

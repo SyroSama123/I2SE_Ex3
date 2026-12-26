@@ -5,6 +5,7 @@ import random
 import statistics
 from shared.common import OUTPUT_FIELDS, validate
 from simulator.interfaces import RemoteAllocator, CsvGenerator
+from simulator.research import write_json
 
 
 class Car:
@@ -77,6 +78,7 @@ class Simulator:
         self.events = []
         self.folder = folder
         self.done = False
+        self.esp32_profiler = None
         self.total_wait_s = 0.0
         self.picked_up = 0
         self.dynamic_boarding = self.algorithm.client.call('dynamic_boarding')
@@ -290,6 +292,11 @@ class Simulator:
                 with open(self.folder / 'policy_stats.json', 'w', encoding='utf-8') as f:
                     json.dump(self.algorithm.client.call('policy_stats'), f, indent=2)
                     f.write('\n')
+            if self.esp32_profiler is not None:
+                write_json(
+                    self.folder / 'esp32_profile.json',
+                    self.esp32_profiler.finish(),
+                )
             self.close_diagnostics()
             self.done = True
             self.algorithm.close()
