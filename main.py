@@ -1,16 +1,20 @@
 import argparse
 from allocation_algorithm.discovery import available_algorithms
+from request_generator.generator import TRAFFIC_PATTERNS
 from pathlib import Path
 from shared.common import load, floors, ROOT, validate
 from simulator.sessions import create_session
 from simulator.parallel import Comparison
 import json
+import math
 import time
 from simulator.research import metadata, write_json
 p = argparse.ArgumentParser()
 p.add_argument('--config', default=ROOT / 'config' / 'config.json')
 p.add_argument('--output', default='sessions')
 p.add_argument('--rate', type=float, default=0.18)
+p.add_argument('--traffic-pattern', choices=TRAFFIC_PATTERNS, default='mixed',
+               help='Passenger origin/destination distribution (default: mixed)')
 p.add_argument('--headless', type=float)
 p.add_argument('--allocator-host', default='127.0.0.1')
 p.add_argument('--allocator-port', type=int)
@@ -27,8 +31,8 @@ if args.esp32:
         p.error('ESP32 supports one session at a time')
     args.allocator_host = args.esp32
     args.allocator_port = 8765
-if args.rate <= 0:
-    p.error('rate must be positive')
+if not math.isfinite(args.rate) or args.rate <= 0:
+    p.error('rate must be finite and positive')
 config = load(args.config)
 if args.seed is not None:
     config['seed'] = args.seed
@@ -126,14 +130,16 @@ comparison = Comparison(
     args.rate,
     args.allocator_host,
     args.allocator_port,
-    optimize_esp32=bool(args.esp32)
+    optimize_esp32=bool(args.esp32),
+    traffic_pattern=args.traffic_pattern,
 )
 comparison.metadata = metadata(
     config,
     names,
     args.rate,
     args.headless,
-    'ESP32' if args.esp32 else 'external' if args.allocator_port else 'PC'
+    'ESP32' if args.esp32 else 'external' if args.allocator_port else 'PC',
+    traffic_pattern=args.traffic_pattern,
 )
 write_json(folder / 'metadata.json', comparison.metadata)
 sims = comparison.simulators

@@ -5,6 +5,7 @@ import subprocess
 from datetime import datetime, timezone
 
 from shared.common import ROOT
+from allocation_algorithm.discovery import native_executable
 
 
 def git(*args):
@@ -16,7 +17,7 @@ def git(*args):
         return None
 
 
-def metadata(config, names, rate, duration, platform):
+def metadata(config, names, rate, duration, platform, traffic_pattern='mixed'):
     directories = (
         'allocation_algorithm', 'simulator', 'request_generator', 'shared',
         'esp32/src', 'esp32/include',
@@ -32,11 +33,17 @@ def metadata(config, names, rate, duration, platform):
     ]
     paths.append(ROOT / 'main.py')
     dirty = git('status', '--porcelain', '--untracked-files=no')
+    executable = native_executable() if platform == 'PC' else None
     return dict(
         created_utc=datetime.now(timezone.utc).isoformat(),
         config=config,
         algorithms=names,
         arrival_rate_per_s=rate,
+        traffic_pattern=traffic_pattern,
+        native_allocator_sha256=(
+            hashlib.sha256(executable.read_bytes()).hexdigest()
+            if executable is not None else None
+        ),
         requested_generation_duration_s=duration,
         platform=platform,
         git_commit=git('rev-parse', 'HEAD'),

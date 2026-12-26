@@ -1,12 +1,10 @@
 """TCP/JSON transport adapter. All allocation decisions execute in C++."""
 import argparse
 import json
-import os
-from pathlib import Path
 import shlex
 import subprocess
 
-from allocation_algorithm.discovery import available_algorithms
+from allocation_algorithm.discovery import available_algorithms, native_executable
 from shared.common import validate, floors
 from shared.transport import serve
 
@@ -115,12 +113,7 @@ def main():
     parser.add_argument("--algorithm", choices=available_algorithms(), default="alg_1")
     args = parser.parse_args()
 
-    root = Path(__file__).parent / "native"
-    name = "elevator_allocator" + (".exe" if os.name == "nt" else "")
-    executable = next(
-        (path for path in [root / "build" / name, root / "build" / "Release" / name]
-         if path.exists()), None
-    )
+    executable = native_executable()
     if executable is None:
         raise SystemExit(
             "Build native allocator first:\n"

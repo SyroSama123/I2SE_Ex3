@@ -35,9 +35,12 @@ class RemoteAllocator:
 
 
 class CsvGenerator:
-    def __init__(self, config, path, rate):
+    def __init__(self, config, path, rate, traffic_pattern='mixed'):
         self.client = Client(script='request_generator.generator_server')
-        self.client.call('config', {'config': config, 'path': str(path.resolve()), 'rate': rate})
+        self.client.call('config', {
+            'config': config, 'path': str(path.resolve()), 'rate': rate,
+            'traffic_pattern': traffic_pattern,
+        })
         self.active = True
         self.file = open(path, encoding='utf-8', newline='')
         self.reader = csv.DictReader(self.file)

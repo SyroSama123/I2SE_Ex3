@@ -1,4 +1,18 @@
-"""Algorithms implemented by the native C++ core, sorted by name."""
+"""Native algorithm names and executable discovery."""
+
+import os
+from pathlib import Path
+
+
+def native_executable():
+    """Return the same executable path used by the local allocator server."""
+    build = Path(__file__).resolve().parent / "native" / "build"
+    name = "elevator_allocator" + (".exe" if os.name == "nt" else "")
+    return next(
+        (path for path in (build / name, build / "Release" / name)
+         if path.is_file()),
+        None,
+    )
 
 
 def available_algorithms():

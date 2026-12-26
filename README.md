@@ -249,3 +249,45 @@ formula, design constraints and experimental protocol. Both modes
 are registered in the shared PC/ESP32 core; rebuild and reflash the
 firmware before selecting them on the board. This update has not been
 compiled or benchmarked.
+
+
+## Final benchmark
+
+The final PC benchmark compares ten selected algorithms across all ten
+building configurations. It uses fresh seeds 64–66 and two complementary
+workload comparisons: the original mixed pattern at 0.04, 0.08 and 0.18
+requests/s, and uniform, up-peak and down-peak traffic at 0.08 requests/s.
+There are 180 comparison sessions (1,800 individual simulations) by default.
+
+From Windows CMD:
+
+```cmd
+run_final_benchmark.bat
+```
+
+For a smaller first batch that will be reused by the full run:
+
+```cmd
+run_final_benchmark.bat --buildings tower --seeds 64
+```
+
+The runner saves sessions to `sessions/final_benchmark/` and resumes
+completed work on repetition. It records source, executable and building
+hashes and does not mix changed builds in an existing study. The complete
+four-pattern/three-rate grid is optional (`--full-grid`); use
+`--plan-only` to display the workload count without starting simulations.
+
+The normal simulator also accepts the new traffic modes, for example:
+
+```cmd
+py main.py alg_look alg_adaptive --headless 1800 --rate 0.08 --seed 64 --traffic-pattern up_peak
+```
+
+The default remains `mixed`, preserving the earlier generator behavior.
+Other options are `uniform`, `up_peak` and `down_peak`. No C++ algorithm
+changes or new dependencies are required. Use the existing compiled
+soft-age executable, or rebuild if it is missing or outdated.
+
+See [Final benchmark](docs/research/Final_Benchmark.md) for the selected
+algorithms, traffic distributions, experiment design, resuming and
+planned analysis. Physical ESP32 benchmarking is separate.

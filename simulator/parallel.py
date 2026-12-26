@@ -31,14 +31,17 @@ class Feed:
 
 
 class Comparison:
-    def __init__(self, config, folder, names, rate, host, port, optimize_esp32=False):
+    def __init__(self, config, folder, names, rate, host, port,
+                 optimize_esp32=False, traffic_pattern='mixed'):
         self.simulators = []
         self.folder = folder
         self.report_written = False
         self.metadata = None
         self.feeds = []
         self.time = 0
-        self.source = CsvGenerator(config, folder / 'requests.csv', rate)
+        self.source = CsvGenerator(
+            config, folder / 'requests.csv', rate, traffic_pattern=traffic_pattern
+        )
         try:
             for name in names:
                 target = folder / name if len(names) > 1 else folder

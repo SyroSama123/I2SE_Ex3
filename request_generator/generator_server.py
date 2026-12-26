@@ -9,7 +9,10 @@ def main():
     def handle(op, data):
         nonlocal generator
         if op == 'config':
-            generator = RequestGenerator(data['config'], Path(data['path']), data['rate'])
+            generator = RequestGenerator(
+                data['config'], Path(data['path']), data['rate'],
+                traffic_pattern=data.get('traffic_pattern', 'mixed'),
+            )
             return None
         if op == 'advance':
             generator.advance(data)
