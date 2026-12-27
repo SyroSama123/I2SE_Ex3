@@ -1,6 +1,37 @@
 # Research and reproducibility
 
+## Contents
+
+- [Experiment launchers](#experiment-launchers)
+- [Reproducible experiments](#reproducible-experiments)
+- [Adaptive and machine learning research](#adaptive-and-machine-learning-research)
+- [Traffic-aware learning](#traffic-aware-learning)
+- [Generalization across building configurations](#generalization-across-building-configurations)
+- [Age-sensitive scheduling](#age-sensitive-scheduling)
+- [Soft age-based scheduling](#soft-age-based-scheduling)
+- [Final benchmark](#final-benchmark)
+- [ESP32 performance profiling](#esp32-performance-profiling)
+
+## Experiment launchers
+
 All experiment launchers are kept here. Run the commands below from the repository root (Windows CMD). The batch files change to the project root themselves, so they also work when launched from this folder. No experiment needs to run to use the simulator normally.
+
+For general setup and CLI options, see the [project README](../README.md).
+The Python runners for the final benchmark and ESP32 comparison can also
+be invoked directly on Linux from the activated project Python environment:
+
+```bash
+python -m research.final_benchmark --plan-only
+python -m research.final_benchmark --buildings tower --seeds 64
+python -m research.esp32_benchmark 192.168.1.100 --algorithms alg_soft_age_adaptive
+```
+
+Use the actual ESP32 IP for the hardware comparison. The earlier
+`.bat` experiment launchers are Windows CMD scripts; their commands and
+parameter lists are retained for reproducibility.
+
+For the selected algorithm itself, see the detailed
+[Soft Age Adaptive description](../docs/algorithms/soft_age.md).
 
 | Launcher | Experiment |
 | --- | --- |

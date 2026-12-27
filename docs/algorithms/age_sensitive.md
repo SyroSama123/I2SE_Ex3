@@ -141,4 +141,4 @@ The completed PC experiment is documented in
 [Age-sensitive benchmark results](../research/Age_Sensitive_Benchmark_Results.md).
 The hard-priority modes performed worse than their baseline counterparts.
 They remain available for comparison with [soft age-based routing](soft_age.md).
-Physical ESP32 validation remains outstanding.
+No dedicated physical-board evaluation of these hard-priority modes is reported. The selected soft-priority controller was evaluated separately in the [Soft Age Adaptive ESP32 validation](../research/Soft_Age_ESP32_Validation.md).

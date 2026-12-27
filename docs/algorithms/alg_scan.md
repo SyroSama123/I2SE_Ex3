@@ -4,6 +4,6 @@ Nearest-compatible dispatch (same as LOOK) and one committed stop at a time. Mai
 
 At door opening, unload destination passengers, then board waiting passengers travelling in the current direction, up to capacity. At endpoints reverse direction. A fallback selects an outstanding origin or destination if no directional stop is available. All destinations follow pickup, and only eligible cars receive requests. No global optimality claim.
 
-Planning and boarding cost O(R) for R pending/onboard requests per car; dispatch O(EF). Space O(R+EF). Non-preemptive movement means new requests cannot interrupt a committed leg.
+Planning scans O(R) pending/onboard requests per car; boarding scans these requests but vector erasure can cause quadratic worst-case shifting. Nearest-compatible dispatch takes O(E log(F+1)) for sorted service floors. Space O(R+EF). Non-preemptive movement means new requests cannot interrupt a committed leg.
 
 Background: https://medium.com/@anuragkumbhare2043/designing-a-smart-elevator-system-lift-scheduling-at-scale-b9b26e008e88

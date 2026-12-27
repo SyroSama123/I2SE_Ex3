@@ -91,5 +91,4 @@ training and the existing simulator/transport.
 The bounded search reduces the maximum route searched by insertion. It does
 not cap the actual number of waiting passengers, and the system still needs
 memory to store requests. No real-time firmware performance guarantee or
-global optimality claim is made. Evaluation on the physical board is still
-required.
+global optimality claim is made. The later [physical-board comparison](../research/ESP32_Benchmark_Results.md) evaluated the relevant adaptive policies, and the [selected Soft Age Adaptive validation](../research/Soft_Age_ESP32_Validation.md) examined the final extension.
