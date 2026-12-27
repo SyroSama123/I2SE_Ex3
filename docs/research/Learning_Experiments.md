@@ -106,10 +106,12 @@ fixed hybrid insertion controller here. The heuristic selected insertion
 50 times and directional routing 11 times. This single short run is a smoke
 test rather than a conclusion about the most effective algorithm.
 
-Future experiments should cover multiple independent seeds, arrival rates,
+The original study identified a need to cover multiple independent seeds, arrival rates,
 traffic patterns and building configurations. Record waiting time, journey
 time, maximum and p95 waiting time, decision counts, unfinished requests,
 and PC/ESP32 execution time and memory. The existing default limit of ten
 parallel algorithms is unchanged. Reinforcement learning and demand
-forecasting remain potential follow-up work; neither has been implemented
-in this experiment.
+forecasting were not implemented. Subsequent studies evaluated the existing
+supervised selectors in [Adaptive Benchmark Results](Adaptive_Benchmark_Results.md),
+[Traffic-aware learning](Traffic_Aware_Learning.md) and the
+[final comparison](Final_Benchmark_Results.md).

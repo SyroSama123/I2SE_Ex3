@@ -15,8 +15,8 @@ are unchanged.
 | `highrise_zoned` | 43 (-4–38) | 5 | 10, 14, 16, 18, 22 | Lower and upper zones plus a sparse express car |
 | `split_level_sparse` | 9, nonconsecutive (-6 to 31) | 3 | 5, 9, 10 | Sparse floor numbering, overlapping zones, weight-limited third car |
 
-Effective capacity is the smaller of maximum persons and maximum weight
-divided by the simulator's nominal 75 kg passenger weight (rounded down).
+Effective capacity is the smaller of maximum persons and
+`max(1, floor(max_weight_kg / 75))` under the nominal passenger-weight model.
 For example, the last car in the split-level building permits 12 people
 by count but has a 750 kg weight limit, so it carries at most 10 simulated
 passengers. All elevator parameters are specified in the JSON files under
@@ -111,5 +111,5 @@ mean and tail waiting time, average journey time, ride time, and drain
 duration within each building and rate. Report the seed-level variation
 rather than claiming a winner from one simulation.
 
-The configurations and batch script are supplied for execution on the
-user's PC; no benchmark results for the new buildings have been generated.
+This document records the original experiment protocol. All 36 comparisons
+were subsequently completed; see [Building Generalization Results](Building_Generalization_Results.md).

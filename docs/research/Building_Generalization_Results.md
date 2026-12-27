@@ -207,8 +207,10 @@ without changing the simulator or existing algorithms. The objective
 should report both mean and tail waiting and journey time, rather than
 optimizing only average wait. If the new heuristic is tuned using these
 sessions, it must be evaluated using fresh seeds and configurations.
-No model has been retrained, and no additional simulations were run for
-this analysis.
+No model was retrained and no additional simulations were run for this
+analysis. The proposed follow-up was later carried out; see
+[hard age results](Age_Sensitive_Benchmark_Results.md) and
+[soft age results](Soft_Age_Benchmark_Results.md).
 
 ## Individual results
 

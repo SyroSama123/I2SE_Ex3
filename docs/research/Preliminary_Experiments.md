@@ -1,8 +1,8 @@
 # Preliminary experiments
 
-The purpose of the initial experiments was to compare passenger journey times across allocation and route scheduling strategies. Journey time is measured from assignment to drop-off; waiting time is measured from assignment to pickup. The same request sequence is intended to be supplied to every algorithm within a comparison session.
+The purpose of the initial experiments was to compare passenger journey times across allocation and route scheduling strategies. Journey time is measured from the recorded request timestamp (ASSIGN) to drop-off; waiting time is measured from that timestamp to pickup. The same request sequence is intended to be supplied to every algorithm within a comparison session.
 
-The following values are transcribed from the previously reported session summaries, not newly extracted from the original archives in this revision. The configured rates and 1,800-second generation duration still require confirmation from the original run commands. The building configuration and code revision used for those runs were not saved in the session metadata.
+The following values are transcribed from the previously reported session summaries, not newly extracted from the original archives in this revision. The configured rates and 1,800-second generation duration were not independently confirmed from the original run commands. These numbers are historical transcriptions, not a verified reanalysis of the early raw sessions. The building configuration and code revision used for those runs were not saved in the session metadata.
 
 | Algorithm | Session 13 (83 requests) | Session 14 (164 requests) | Session 12 (309 requests) |
 |---|---:|---:|---:|

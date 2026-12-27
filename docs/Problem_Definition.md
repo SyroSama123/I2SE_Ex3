@@ -49,12 +49,13 @@ becomes idle after the workload drains.
   source and destination.
 - Pickup must occur at its source, after the request arrives; dropoff must
   occur at its destination, after pickup. The current implementation keeps
-  the assigned car for the entire request.
+  the assigned car for the entire request, including when a car is full. No
+  replacement request or transfer is generated.
 - Cabin occupancy cannot exceed configured maximum persons or weight. The
   modeled weight is 75 kg per person, capped by the individual car's weight
   limit. The effective capacity is the minimum of the person limit and
   max(1, floor(weight limit / 75)).
-- A car can stop only at one of its served floors. It moves continuously
+- The included allocation algorithms select stops from their permitted service floors. It moves continuously
   between stops with configured acceleration and speed limits, decelerating
   to rest before opening doors.
 - Door opening and closing take time. Passenger handling adds time for
@@ -65,8 +66,9 @@ becomes idle after the workload drains.
 
 ## Practical optimization
 
-The exact optimal schedule would require knowing future calls and exploring
-many assignments and stop permutations. An online controller instead uses
+An offline optimum with advance knowledge of future calls can be used as a
+reference, but it is unavailable to an online controller. Exhaustive search
+over assignments and stop permutations is expensive. An online controller instead uses
 a cost estimate and bounded local routing decisions, appropriate for running
 on a microcontroller. We do not claim global optimality or a strict upper
 bound on passenger waiting time.

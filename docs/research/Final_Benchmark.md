@@ -6,7 +6,7 @@ to compare the most relevant representatives of those approaches under
 a broader, fixed set of workloads, without tuning the controllers on
 the evaluation results.
 
-No allocator or elevator-motion code is changed for this comparison.
+At the time of this study, the allocation and elevator-motion logic was kept unchanged.
 The existing native executable is used, the regular simulator runs
 through the same PC transport, and every comparison feeds the same
 requests to its ten independent simulation states.
@@ -132,11 +132,10 @@ already built:
 research\run_final_benchmark.bat
 ```
 
-There are no changes to the C++ allocator or firmware in this update,
-so recompilation is unnecessary if the previous soft-age executable
-is already built. If the executable is missing or outdated, build it
-as described in the README. Install the regular Python requirements
-if needed; there are no new dependencies.
+Build the native allocator from the intended source if it is missing or
+outdated. Install the regular Python requirements as described in the
+[project README](../../README.md#installation). The runner requires the
+parallel limit to be at least ten.
 
 This suite can take several hours and produce large diagnostic files.
 It runs one ten-algorithm comparison at a time. To begin with a
@@ -224,7 +223,7 @@ Compare mean waiting time, mean journey time, riding time, p95 and
 maximum waiting time, the number of waits exceeding 300 and 600
 seconds, and the total duration with draining. Use exact passenger
 events for aggregate counts. Do not interpret simulated duration as
-native allocator CPU time; physical ESP32 evaluation will be separate.
+native allocator CPU time; physical ESP32 evaluations are reported separately.
 
 Report the means within each building/rate/pattern group, pairing
 algorithms by seed. Summarize mixed traffic separately from the
@@ -234,6 +233,7 @@ and tail measurements, and check service completion before ranking
 the algorithms. Three seeds per group support descriptive comparisons,
 but do not establish statistical significance or a universal winner.
 
-The learned model weights and every allocation policy are frozen for
-the final experiment. No compilation, simulations or tests have been
-performed as part of preparing the benchmark runner.
+The learned model weights and every allocation policy were frozen for
+the final experiment. The study was subsequently completed: see
+[Final Benchmark Results](Final_Benchmark_Results.md) and the
+[selected-controller ESP32 validation](Soft_Age_ESP32_Validation.md).

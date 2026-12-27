@@ -286,7 +286,9 @@ LOOK, adaptive and hybrid LOOK as strong baselines, and retain the
 learned selectors for comparison of tail behavior. A separate ESP32
 evaluation should measure computation time, memory and communication
 overhead, as well as agreement with the native implementation.
-These PC benchmarks do not establish actual ESP32 performance.
+These PC benchmarks do not establish actual ESP32 performance. The proposed
+follow-up was completed in the [final PC benchmark](Final_Benchmark_Results.md)
+and [selected-controller ESP32 validation](Soft_Age_ESP32_Validation.md).
 
 ## Detailed group results
 

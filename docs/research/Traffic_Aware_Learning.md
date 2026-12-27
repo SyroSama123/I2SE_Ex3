@@ -197,7 +197,7 @@ established improvements across arbitrary buildings or demand patterns.
 
 ## Reproducing the experiment
 
-See the project README for the build and training commands. Pretrained
+See the [research guide](../../research/README.md#traffic-aware-learning) for the build and training commands. Pretrained
 weights are supplied, so training is optional. For a fresh comparison in
 the normal simulator, after rebuilding the native executable:
 
@@ -218,9 +218,11 @@ training data can be reproduced locally; they are not included in the
 archive. The direct-pipe mode was checked against the standard PC simulator
 using identical requests, event logs, benchmarks and policy counts.
 
-The PC implementation was compiled and tested with g++ and the Python
-unittest suite. The ESP32 uses the same C++ inference, but the new firmware
-has not been built or timed on a physical board. Reflash it before using
-this algorithm on the ESP32. Further research should test more unseen
-building configurations, traffic transitions and seeds, and record actual
-inference time and memory usage on the board.
+The original PC implementation was compiled and tested with g++ and the
+Python unittest suite. At the time of this experiment, the traffic-aware
+firmware had not been timed on a physical board. The later
+[ESP32 comparison](ESP32_Benchmark_Results.md) measured this controller
+as part of complete allocation operations (not isolated inference latency).
+The [building generalization](Building_Generalization_Results.md) and
+[final PC benchmark](Final_Benchmark_Results.md) provide subsequent
+workload evaluations. Use matching firmware to reproduce board operation.

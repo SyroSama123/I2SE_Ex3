@@ -12,7 +12,8 @@ they serve. The same allocation logic is compiled for two execution targets.
 flowchart LR
     Config["Building configuration (JSON)"] --> Gen["Request generator (Python)"]
     Config --> Sim["Building simulator (Python)"]
-    Gen -->|"requests.csv, advanced by simulated time"| Sim
+    Sim -->|"advance(t), loopback TCP/JSON"| Gen
+    Gen -->|"requests.csv, flushed on advance"| Sim
     Sim -->|"requests, state, plan / boarding RPC"| Adapter{"Execution target"}
     Adapter -->|"Loopback TCP / JSON"| PC["PC adapter (Python)"]
     PC <-->|"Process pipes"| Native["Native C++ Core (PC)"]
@@ -36,7 +37,7 @@ flowchart LR
 
 In local mode, the simulator spawns a generator server and a local allocator
 server. The latter starts the C++ executable and translates JSON RPCs into
-its text-based stdin/stdout protocol. Every algorithm instance has its own
+its text-based stdin/stdout protocol. Every comparison participant has its own
 allocator state. In ESP32 mode, the simulator still runs on the PC, but
 the allocation RPCs go directly to the board over TCP port 8765. The board
 uses the same `Core` class and routing headers as the native executable.
@@ -54,7 +55,8 @@ sequenceDiagram
     participant S as Simulator
     participant A as Allocator
     S->>G: advance(simulated time)
-    G-->>S: New request rows via CSV
+    G-->>S: RPC acknowledgement
+    S->>S: Read new request rows from CSV
     S->>A: request(id, time, src, dst)
     A-->>S: Assigned elevator ID
     S->>A: plan(elevator ID)
@@ -65,7 +67,9 @@ sequenceDiagram
         A-->>S: Drop and pickup lists
     end
     S->>S: Log passenger events and apply handling time
-    S->>A: complete(elevator ID, dropped requests)
+    opt Completion notification needed
+        S->>A: complete(elevator ID, dropped requests)
+    end
     S->>A: state(elevator position, queue, occupancy)
     Note over S,A: Repeat until all requests finish
 ```
@@ -86,7 +90,7 @@ and profiling. These are described in [Low-level design](Low_Level_Design.md).
 A new simulator or GUI can reuse the request generator, configuration and
 allocator if it maintains that protocol, the same event timing conventions
 and compatible state updates. The simulator currently recognizes several
-algorithm families for optimized state reporting and diagnostics; adding
+algorithm families for optimized state reporting, standby handling and policy statistics; adding
 new core modes requires registering them and updating those capabilities
 where appropriate. There is no hardcoded building size in the core policies.
 

@@ -11,11 +11,15 @@ on an ESP32-S3-Zero connected by Wi-Fi.
 waiting and journey times in the [final PC benchmark](docs/research/Final_Benchmark_Results.md)
 and was subsequently validated on a physical
 [ESP32](docs/research/Soft_Age_ESP32_Validation.md).
-All earlier algorithms are retained in this repository for research and
-comparison.
+All 22 registered algorithms are retained in this repository for research
+and comparison. **[Download the standalone release](https://github.com/SyroSama123/I2SE_Ex3/releases/latest)**
+for Windows or Linux, with Soft Age Adaptive selected automatically.
+For the history of our experiments and how we selected the final method,
+see the [research process](docs/research/Research_Process.md).
 
 ## Table of contents
 
+- [Standalone release](#standalone-release)
 - [System overview](#system-overview)
 - [Installation](#installation)
   - [Windows](#windows)
@@ -34,6 +38,23 @@ comparison.
 - [Documentation](#documentation)
 - [Troubleshooting](#troubleshooting)
 
+## Standalone release
+
+[**Elevator Allocation System — latest GitHub release**](https://github.com/SyroSama123/I2SE_Ex3/releases/latest)
+
+For users who want to run the finished simulator rather than reproduce the
+research, download the attached standalone simulator ZIP from the release's
+Assets section (not GitHub's automatically generated source-code archives).
+It is independent of this research repository and contains the selected
+Soft Age Adaptive controller, the modular simulator and request generator,
+building configurations, and optional ESP32 firmware. The same source
+package supports Windows and Linux; follow its included README for the
+required dependencies, setup and launch scripts, terminal usage and Wi-Fi
+configuration. A Git clone is not needed.
+
+The instructions below instead refer to the full research repository,
+which includes the alternative algorithms, experiments and tests.
+
 ## System overview
 
 The project is based on three independent software components:
@@ -49,11 +70,10 @@ The project is based on three independent software components:
   The allocation logic is shared C++ code, with a local native process on the
   PC or firmware running on the ESP32.
 
-The components communicate using the shared TCP/JSON protocol, so the
-simulator does not depend on the internal implementation of a particular
-allocation policy. Instead of selecting an elevator, each passenger requests
-a source-to-destination journey. The controller assigns a car that can
-serve both floors.
+The components use TCP/JSON interfaces (the PC adapter translates to the
+native C++ process protocol, and the generator supplies CSV rows). Passengers
+request a destination rather than choosing a car. The allocator assigns a car
+that serves both floors; if it is full, the request remains queued for that car.
 
 The objective is to reduce total request-to-destination time. The measured
 pre-boarding waiting time, riding time and journey time are distinct metrics.
@@ -68,8 +88,8 @@ Requirements:
 - Python 3.10 or newer.
 - A C++17 compiler (g++ is sufficient), with CMake 3.16 or newer if building
   through CMake.
-- Tkinter for the graphical simulator; Pillow for anti-aliasing. Headless
-  simulations do not need a graphical desktop.
+- Tkinter for the graphical simulator; Pillow for optional 3D anti-aliasing.
+  Headless simulations only need the core Python dependencies.
 - An ESP32 and PlatformIO are only required when using the ESP32 allocation
   mode.
 
@@ -206,8 +226,9 @@ To bypass the selection dialog, specify the chosen algorithm explicitly:
 py main.py alg_soft_age_adaptive
 ```
 
-The window shows the building, elevator movement, waiting passengers, cabin
-occupancy, served floors and live performance metrics. The speed slider
+The dialog selects the platform and algorithm; use terminal options to choose
+the building, traffic rate and seed. The simulation window shows the building,
+elevator movement, waiting passengers, cabin occupancy and live metrics. The speed slider
 controls the target simulation speed from 0.25× to 16× and the actual speed
 indicator reports measured pacing.
 
@@ -215,7 +236,8 @@ indicator reports measured pacing.
   Use **Fit 3D** or **Front view** to reset the view.
 - Use **Pause** to pause processing, and inspect a floor to see its waiting
   passengers.
-- Toggle anti-aliasing and shading to change rendering quality.
+- Toggle anti-aliasing (requires Pillow) and shading in the 3D view. They are
+  inactive in the front view.
 - Click **Stop requests & drain** to stop generating passengers and let
   the elevators finish transporting all remaining passengers. Wait until
   the simulation completes before closing the window to obtain final
@@ -245,7 +267,7 @@ The default limit is **10**, controlled by `config/simulator.json`.
 `all` selects algorithm names alphabetically up to this limit; it does
 not necessarily include Soft Age Adaptive. Select the names you want
 explicitly for meaningful comparisons. For the complete catalog, see
-[Allocation algorithms](docs/algorithms/README.md).
+[Allocation algorithms](docs/algorithms/Algorithm_Overview.md).
 
 Multiple-algorithm comparisons use local PC allocators. A single ESP32
 server supports one active simulator connection at a time.
@@ -256,7 +278,8 @@ Headless mode advances the simulation without rendering or wall-clock
 pacing. The argument to `--headless` is the **request-generation duration
 in simulated seconds**, not the total run time or a real-time timeout.
 Once the generation period ends, the simulator drains all outstanding
-requests.
+requests. The fixed 0.05-second step can carry the generation clock slightly
+past the requested duration.
 
 ```cmd
 py main.py alg_soft_age_adaptive --headless 1800 --rate 0.08 --seed 42
@@ -302,11 +325,11 @@ py main.py --help
 | `--rate NUMBER` | Positive average number of passenger requests per simulated second. | `0.18` |
 | `--traffic-pattern PATTERN` | `mixed`, `uniform`, `up_peak` or `down_peak`. | `mixed` |
 | `--seed INTEGER` | Override the seed in the building configuration. | Configured seed. |
-| `--headless SECONDS` | Generate for the specified simulated duration, then drain without a GUI. | Interactive GUI. |
+| `--headless SECONDS` | Generate for the specified nonnegative simulated duration, then drain without a GUI. | Interactive GUI. |
 | `--progress-interval SECONDS` | Headless progress interval in real seconds; 0 disables periodic messages. | `5` |
 | `--esp32 IP` | Select one algorithm on an ESP32 TCP server at the board's IP; port 8765 is set automatically. | Local PC allocator. |
 | `--profile-esp32` | Record firmware timing, heap statistics and host RTT; requires both `--esp32` and `--headless`. | Disabled. |
-| `--allocator-host HOST`, `--allocator-port PORT` | Advanced external server mode. Use the external server's policy; omit algorithm names and do not combine this mode with `--esp32`. | `127.0.0.1`, no external port. |
+| `--allocator-host HOST`, `--allocator-port PORT` | Advanced external TCP/JSON server mode. Omit algorithm names and do not combine with `--esp32`. Use `--esp32` for the supported board integration. | `127.0.0.1`, no external port. |
 
 Example using a different building, traffic mode and output directory:
 
@@ -314,22 +337,25 @@ Example using a different building, traffic mode and output directory:
 py main.py alg_soft_age_adaptive --config research/buildings/highrise_zoned.json --traffic-pattern up_peak --headless 600 --rate 0.18 --seed 42 --output sessions/highrise
 ```
 
-Paths containing spaces must be quoted.
+Paths containing spaces must be quoted. The generic external mode does not
+perform ESP32 algorithm selection or enable algorithm-specific simulator
+features automatically; an external allocator must implement the project RPC
+interface. Use the explicit `--esp32` mode for the included firmware.
 
 ## Building configuration and traffic
 
-The default configuration, `config/config.json`, defines the building,
-served floors, initial elevator positions, speeds, acceleration,
-person/weight capacities, door timings and passenger handling times.
-The project also includes ten benchmark fixtures in `research/buildings/`.
-Select a fixture using `--config` without editing the default.
+The default building is `config/config.json`. Ten additional benchmark
+fixture files live in `research/buildings/` (the tower fixture duplicates the
+default building). Each configuration specifies served floors, elevator
+positions, motion, capacity, door and handling parameters. Select a fixture
+using `--config` without editing the default.
 
 The building parameters are validated against the shared
 [JSON schema](shared/elevator-contract.schema.json). Elevator service floors
 can be represented as an inclusive range or an explicit list, including sparse
 or negative floors. The request generator creates only direct trips where at
 least one elevator serves both the source and destination. See
-[Configuration reference](config/README.md) for field descriptions and an
+[Configuration reference](docs/Configuration.md) for field descriptions and an
 example.
 
 The request rate is measured in requests per simulated second. At 0.08
@@ -343,8 +369,9 @@ random rather than periodic. The supported traffic patterns are:
 | `up_peak` | About 80% of requests are from the lobby when both preferred and other trips are feasible. |
 | `down_peak` | About 80% of requests are to the lobby when both categories are feasible. |
 
-Using the same building, rate, traffic pattern and seed makes the generated
-request sequence reproducible. In multiple-comparison mode every algorithm
+Using the same generator implementation, building, rate, traffic pattern and
+seed reproduces the request sequence. Different routes may consume the seeded
+handling-time samples in different orders. In multiple-comparison mode every algorithm
 receives exactly the same generated stream.
 
 ## ESP32 operation
@@ -357,7 +384,7 @@ with the board.
 **For complete terminal instructions on installing PlatformIO, setting Wi-Fi
 credentials, building/uploading firmware, finding the serial port and IP,
 verifying connectivity and troubleshooting, see
-[ESP32 setup](esp32/README.md).**
+[ESP32 setup](docs/ESP32_Setup.md).**
 
 Once the board is powered and its serial monitor reports that TCP port 8765
 is listening, run the simulator from the repository root. Replace
@@ -424,8 +451,8 @@ sessions/
 A comparison's aggregate `benchmark.json` includes each participating
 algorithm's metrics, rankings and tie information. If `alg_1` participated
 and a baseline metric is nonzero, it also records the relative percentage
-improvement. All completion metrics are written after generation stops and
-the system finishes serving passengers. If you terminate a session early,
+improvement. Final output, stop and benchmark files are written after generation stops
+and every passenger has been served, including the final door cycles. If you terminate a session early,
 it may contain only partial logs.
 
 Metric definitions (all measured in simulated seconds):
@@ -434,7 +461,9 @@ Metric definitions (all measured in simulated seconds):
 - **Average riding time:** average time from pickup to drop-off.
 - **AJT:** average total journey time from request to drop-off (the optimization
   target, corresponding to the assignment's broader use of waiting time).
-- **P95 waiting time:** 95th percentile of passenger waiting times.
+- **P95 waiting time:** nearest-rank 95th percentile of passenger waiting times.
+- Pickup/drop-off timestamps are measured when doors are fully open; handling
+  and closing continue afterward.
 - **Simulation duration:** elapsed simulated time including the final drain.
 
 The [benchmarking methodology](docs/Benchmarking_Methodology.md) explains
@@ -501,36 +530,25 @@ describes the final method in detail, including the dispatch score, motion
 estimate, insertion search, LOOK strategy, age-bonus equation, pseudocode,
 worked example, complexity, limitations and physical-board validation.
 
-The final PC study compared ten algorithms across ten buildings, six
-workload conditions and three fresh seeds. The 180 comparisons produced
-1,800 completed simulations and 291,700 completed passenger journeys.
+The final PC study used ten algorithms, ten buildings, six workload conditions
+and three seeds: 180 comparisons, 1,800 simulations and 291,700 completed
+journeys. Soft Age Adaptive obtained mean AWT **42.53 s** and mean AJT
+**65.27 s** (equal-weight session means). Its AJT was 78.08% lower than
+the original baseline and only 0.14 s lower than ordinary Adaptive.
+Other controllers were better on particular workloads or tail metrics.
 
-| Algorithm | Mean AWT (s) | Mean AJT (s) |
-| --- | ---: | ---: |
-| **Soft Age Adaptive** | **42.53** | **65.27** |
-| Adaptive | 42.63 | 65.41 |
-| Hybrid LOOK | 44.10 | 66.52 |
-| Classical LOOK | 56.71 | 81.44 |
-| Original baseline | 280.98 | 297.72 |
+The physical ESP32 validation completed 367 requests per platform across
+four workloads. Three hardware/PC pairs had identical passenger events and
+stops. The tower case had a documented insertion-order discrepancy; the
+down-peak case recorded five matching soft-age direction switches. Neither
+study establishes universal optimality, exact platform equivalence or a hard
+real-time guarantee.
 
-The table shows equal-weight means across the 180 workloads. Soft Age
-Adaptive had the lowest observed overall AWT and AJT, with a 78.08%
-reduction in AJT relative to the original baseline. Its advantage over
-ordinary Adaptive was small (0.14 s in mean AJT), and other algorithms
-were better under particular workloads or tail-wait metrics.
-
-On the physical ESP32, the selected controller completed 367 requests
-across four workloads, as did the matching PC runs. Three PC/ESP32 pairs
-had identical event and stop logs. The tower case had a small documented
-insertion-order discrepancy, and the targeted down-peak case had five
-matching soft-age direction switches.
-
-For the complete evidence, see the
-[final PC results](docs/research/Final_Benchmark_Results.md),
-[selected-controller ESP32 validation](docs/research/Soft_Age_ESP32_Validation.md),
-and [conclusion](docs/Conclusion.md). These findings support the final
-controller's selection for the tested workloads; they do not establish
-global optimality or a strict upper bound on waiting time.
+Read the [chronological research process](docs/research/Research_Process.md)
+for the motivation, findings and follow-up decisions behind each experiment.
+See the [final PC results](docs/research/Final_Benchmark_Results.md),
+[hardware validation](docs/research/Soft_Age_ESP32_Validation.md) and
+[conclusion](docs/Conclusion.md) for the full evidence.
 
 ## Repository structure
 
@@ -558,14 +576,15 @@ I2SE_Ex3/
     └── ...                    # Assignment design, contract, testing and conclusion
 ```
 
-Runtime session folders and compiled files are generated locally and ignored
-by Git. The source code, research scripts and recorded reports stay in
+The main README and research/README are the only README files; detailed
+guides and reports live under docs/. Runtime session folders and compiled
+files are generated locally and ignored by Git. The source code, research scripts and recorded reports stay in
 their existing directories to preserve reproducibility.
 
 ## Documentation
 
-The complete [documentation index](docs/README.md) connects the assignment
-requirements, design, algorithms, research, hardware setup and results.
+The assignment design, detailed guides and research evidence are grouped here.
+The research guide links each experiment to its protocol and results.
 
 | Document | Purpose |
 | --- | --- |
@@ -574,13 +593,13 @@ requirements, design, algorithms, research, hardware setup and results.
 | [Low-level design](docs/Low_Level_Design.md) | Class abstractions, interfaces and methods. |
 | [Contract](docs/CONTRACT.md) | Configuration and communication contract. |
 | [Final algorithm: Soft Age Adaptive](docs/algorithms/soft_age.md) | Detailed selected policy, equations, examples and validation. |
-| [Algorithm catalog](docs/algorithms/README.md) | All available allocation methods and associated design documents. |
-| [Configuration reference](config/README.md) | Building parameters and JSON fixtures. |
-| [ESP32 setup](esp32/README.md) | Hardware installation, Wi-Fi, firmware and terminal instructions. |
+| [Algorithm catalog](docs/algorithms/Algorithm_Overview.md) | All available allocation methods and associated design documents. |
+| [Configuration reference](docs/Configuration.md) | Building parameters and JSON fixtures. |
+| [ESP32 setup](docs/ESP32_Setup.md) | Hardware installation, Wi-Fi, firmware and terminal instructions. |
 | [Testing strategy](docs/Testing_Strategy.md) | Regression, simulation and hardware validation. |
 | [Benchmarking methodology](docs/Benchmarking_Methodology.md) | Metrics and reproducibility. |
-| [Research index](docs/research/README.md) | Experimental methods and results, including unsuccessful approaches. |
-| [Research reproduction](research/README.md) | Commands and parameter grids for experiments. |
+| [Research process](docs/research/Research_Process.md) | Chronological account of the research, decisions and final algorithm selection. |
+| [Research guide](research/README.md) | Experiment index, results, commands and parameter grids. |
 | [Conclusion](docs/Conclusion.md) | Final selection, hardware findings and limitations. |
 
 ## Troubleshooting
@@ -593,7 +612,7 @@ requirements, design, algorithms, research, hardware setup and results.
 | CMake cannot run `nmake` | Use the direct g++ build or a configured Visual Studio toolchain. |
 | Slow graphics or simulation | Reduce rendering load by disabling anti-aliasing/shading; use headless mode for benchmarks. |
 | GUI run does not produce a finished benchmark | Stop requests and let all passengers reach their destinations before closing. |
-| ESP32 is not detected or does not connect | See the [ESP32 troubleshooting section](esp32/README.md#troubleshooting); check the actual IP and port 8765. |
+| ESP32 is not detected or does not connect | See the [ESP32 troubleshooting section](docs/ESP32_Setup.md#troubleshooting); check the actual IP and port 8765. |
 
 This project is a software simulation and microcontroller allocation
 prototype for research and education. It does not control real elevator

@@ -69,7 +69,7 @@ Each car $e$ maintains the following relevant state in the shared C++ core:
 | $Q_e$ | Assigned requests still waiting for pickup, in assignment order. |
 | $P_e$ | Passengers currently recorded as onboard by the allocator. |
 | $d_e$ | Stored LOOK direction, +1 or -1. |
-| $s_e$ | Active committed floor, when a stop is in progress. |
+| $s_e$ | Active committed floor, until the allocator processes boarding at that stop. |
 
 The effective capacity is calculated from both configured limits:
 
@@ -170,7 +170,8 @@ For example, with capacity 6, an empty car with three assigned waiting
 passengers uses insertion; an empty car with four uses LOOK. These are fixed
 heuristic thresholds, not parameters learned from the final benchmark.
 They let the controller avoid an expensive long-horizon search under load.
-The choice is recalculated at the next stop, not continuously during motion.
+The choice is recalculated when the simulator requests a new stop after the
+previous stop and door cycle; it is not adjusted continuously during motion.
 
 ## Bounded route insertion
 
@@ -364,7 +365,7 @@ on next-stop request for a car:
     commit only the chosen first stop and its boarding policy
     return the stop floor to the simulator
 
-on arrival and full door opening:
+when doors are fully open at the arrived floor:
     update the observed clock
     unload passengers whose destination is this floor
     board eligible passengers at this floor up to capacity
@@ -415,11 +416,11 @@ work and simple estimates, with no model inference or training dependency.
   boarding work is not claimed to be linear. Memory for outstanding requests
   grows with demand; the capped search does not impose a global memory bound.
 
-The selected algorithm is deterministic for a fixed state and numeric behavior.
-It uses fixed policy thresholds, configuration-driven motion and capacity
-estimates, and a bounded route search, which makes it practical to evaluate
-on a microcontroller. Real hardware
-performance and possible platform differences still require measurement.
+The selected algorithm is deterministic for a fixed state and numeric
+behavior. It uses fixed policy thresholds, configuration-driven motion and
+capacity estimates, and a bounded route search. The recorded physical-board
+measurements below establish feasibility for the tested workloads, not a
+hard time or memory bound.
 
 ## Evaluation and selection
 
@@ -447,8 +448,9 @@ The [dedicated physical ESP32 validation](../research/Soft_Age_ESP32_Validation.
 tested four workloads across three buildings. All 367 requests completed on
 each platform, with no recorded capacity violations or invalid passenger
 assignments. The high-rise and both residential workloads had identical
-event and stop CSVs. The tower had a small pickup-order discrepancy while
-using insertion; the measured mean journey time differed by about 0.006 s.
+event and stop CSVs. The tower had a pickup-order discrepancy while using insertion: mean
+journey time differed by about 0.006 s, but one individual pickup differed
+by about 9.46 s. See the hardware report for event-level details.
 The targeted residential down-peak workload exercised five actual soft-age
 direction switches on each platform, with matching event and stop logs.
 
@@ -481,7 +483,7 @@ py main.py alg_soft_age_adaptive alg_adaptive alg_hybrid_look --headless 1800 --
 
 For Linux, replace `py` with the project's Python interpreter (for example,
 `python` inside the activated virtual environment). For ESP32 setup and
-execution, see [ESP32 instructions](../../esp32/README.md).
+execution, see [ESP32 instructions](../ESP32_Setup.md).
 
 Completed sessions include `policy_stats.json` with per-car counters:
 
@@ -490,9 +492,11 @@ Completed sessions include `policy_stats.json` with per-car counters:
 | `insertion` | Non-empty next-stop decisions selecting insertion. |
 | `look` | Non-empty next-stop decisions selecting LOOK. |
 | `soft_age_comparisons` | Empty-car LOOK decisions with two distinct, eligible pickup groups. |
-| `soft_age_switches` | Eligible comparisons where the alternative direction wins. |
+| `soft_age_switches` | Eligible comparisons where the candidate produced using the alternative direction seed wins. |
 
 Switches are a subset of comparisons, which are a subset of LOOK decisions.
+A switch here means selecting the alternative LOOK candidate, not necessarily
+a reversal of the car’s actual movement.
 A low count is not evidence that no passenger waited a long time, because
 many LOOK decisions cannot use the age preference. Counts describe routing
 decisions, not passengers or elapsed time.

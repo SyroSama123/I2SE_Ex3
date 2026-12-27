@@ -35,7 +35,26 @@ the chosen method, implementation, measured results and limitations.
 | `alg_soft_age_look` | Hybrid LOOK with the bounded age-based direction preference. |
 | **`alg_soft_age_adaptive`** | **Final chosen controller**: adaptive insertion/LOOK with the soft age preference for an empty car's LOOK decisions. |
 
-Additional method descriptions:
+## Original testing baselines
+
+- **`alg_1`:** Estimate the queued work of each eligible elevator using the sum
+  of each queued job’s travel distance plus a fixed two-floor-equivalent
+  stop penalty, add the distance to the new source, and divide by configured
+  maximum speed. Choose the lowest score, breaking ties by elevator ID. At
+  planning time, take consecutive jobs from the same source up to effective
+  capacity, then visit their destinations in order of distance from that
+  source (lower floor first on a tie). This score is a simple proxy, not
+  exact predicted travel time.
+- **`alg_linear`:** Assign calls round-robin among cars serving both endpoints.
+  Each car starts by opening at its served starting floor, then visits its
+  own served floors in order, reversing at its endpoints. At each stop it
+  unloads matching destinations and boards assigned, waiting passengers
+  heading in the next sweep direction, subject to capacity. It opens at
+  every visited floor even without passengers while generation is active.
+  After generation stops it continues sweeping while it has passenger work
+  and finishes committed movement before idling.
+
+## Further method descriptions
 
 - [Advanced allocation and standby variants](advanced.md)
 - [Adaptive scheduling and supervised selection](adaptive.md)
@@ -62,4 +81,4 @@ The default parallel limit is 10. The `all` selector takes the first names
 alphabetically up to that limit, so it is preferable to explicitly choose
 the intended comparison group for research. See
 [terminal usage](../../README.md#terminal-reference) and
-[research results](../research/README.md).
+[research results](../../research/README.md).

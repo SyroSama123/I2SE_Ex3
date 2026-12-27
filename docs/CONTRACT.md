@@ -1,5 +1,14 @@
 # חוזה JSON משותף – מערכת הקצאת מעליות חכמה (מטלה 3)
 
+> **הערת מימוש (הפרויקט שלנו):** זהו חוזה הנתונים המשותף לכיתה.
+> הפרויקט משתמש בפורמטים ובסכמה שלו, ובנוסף בפקודות RPC לתכנון עצירות,
+> עלייה/ירידה, השלמת בקשות ופרופיילינג. להלן נשמר גם הכלל המקורי לגבי
+> בקשה חוזרת במקרה של מעלית מלאה, אך במימוש שלנו הנוסע נשאר בתור המעלית
+> שהוקצתה לו, באותו מזהה ובאותו זמן בקשה, עד שיוכל לעלות.
+> פרטי הממשק המיושם מופיעים ב-[Low-Level Design](Low_Level_Design.md)
+> וב-[Configuration](Configuration.md). אין כאן הבטחה לתאימות מלאה עם
+> כל סימולטור של הכיתה ללא מתאם לפרוטוקול.
+
 ## חלק א' – הסבר ותיעוד
 
 ### 1. מטרת החוזה
@@ -43,7 +52,7 @@
 
 | מפתח | סוג | חובה | הסבר |
 |---|---|---|---|
-| `seed` | שלם | ✓ | **גרעין אקראיות.** כל ערך אקראי בריצה (למשל זמן הכניסה של כל נוסע) מוגרל ממחולל מספרים אקראיים שמאותחל במספר הזה. אותו קובץ עם אותו seed נותן אותה ריצה בדיוק בכל סימולטור, ולכן אפשר להשוות בין אלגוריתמים בצורה הוגנת |
+| `seed` | שלם | ✓ | **גרעין אקראיות.** כל ערך אקראי בריצה (למשל זמן הכניסה של כל נוסע) מוגרל ממחולל מספרים אקראיים שמאותחל במספר הזה. אותו קובץ, seed, קצב ודפוס תנועה מחזירים אותה סדרת בקשות במחולל שלנו. זמני הטיפול תלויים בסדר האירועים, ולכן אלגוריתמים או מימושים שונים אינם בהכרח נותנים את אותה ריצה בדיוק |
 | `building` | `Building` | ✓ | הגדרת הבניין והמעליות |
 
 ### 5. בניין – `Building`
@@ -98,7 +107,7 @@
 | `elevator_id` | מחרוזת | ✓ | מזהה המעלית, כמו ב-`Elevator.id` |
 | `time_s` | מספר ≥ 0 | ✓ | רגע הדיווח |
 | `floor` | שלם | ✓ | הקומה הנוכחית, רק קומות שלמות. בזמן תנועה מדווחים את הקומה האחרונה שהמעלית עברה |
-| `queue` | מערך שלמים | ✓ | תור העצירות לפי הסדר. האיבר הראשון הוא העצירה הבאה. מערך ריק = המעלית פנויה |
+| `queue` | מערך שלמים | ✓ | תור העצירות לפי הסדר. האיבר הראשון הוא העצירה הבאה. מערך ריק = אין עצירות מתוכננות כרגע; לא בהכרח אין נוסעים או עבודה הממתינה לתכנון |
 | `persons` | שלם ≥ 0 | | כמה נוסעים במעלית, אם יש חיישן |
 | `load_kg` | מספר ≥ 0 | | העומס הנוכחי מחיישן המשקל, בק"ג |
 
@@ -112,7 +121,9 @@
 | `src` | שלם | ✓ | הקומה שבה הנוסע מחכה |
 | `dst` | שלם | ✓ | הקומה שאליה הוא רוצה להגיע |
 
-אם המעלית שהוקצתה מגיעה מלאה, הנוסע שולח בקשה חדשה עם `request_id` חדש.
+**כלל החוזה המקורי:** אם המעלית שהוקצתה מגיעה מלאה, הנוסע שולח בקשה חדשה עם `request_id` חדש.
+
+**במימוש הפרויקט:** לא נוצרת בקשה חוזרת. הנוסע שומר את הבקשה וההקצאה המקוריות וממתין עד שיהיה מקום במעלית. כך זמן ההמתנה כולל גם את ההמתנה לאחר עצירה מלאה.
 
 ### 10. תשובה – `Response`
 התשובה של האלגוריתם: איזו מעלית תשרת את הבקשה. ההקצאה סופית, והאלגוריתם מעדכן את התורים הפנימיים שלו בהתאם.
@@ -139,7 +150,7 @@ R2,9.85,0,12
 
 **למה הפורמט הזה:**
 - **אותן עמודות כמו בקובץ הבקשות, ועוד שלוש.** אותו קוד קורא את שני הקבצים, וזו גם הדרישה בסעיף 10 במטלה.
-- **שורה לכל נוסע בכל אירוע.** אין רשימות בתוך תאים, ולכן אין טעויות פרסור. כל השורות עם אותם `elevator_id`, `floor` ו-`time_s` מתארות עצירה אחת.
+- **שורה לכל נוסע בכל אירוע.** אין רשימות בתוך תאים, ולכן אין טעויות פרסור. שורות PICKUP ו-DROPOFF עם אותם `elevator_id`, `floor` ו-`time_s` מייצגות אירועים באותה פתיחת דלתות. שורות ASSIGN אינן מתארות הגעה של מעלית; קובץ `stops.csv` מתעד את כל העצירות בפועל.
 - **שלוש שורות לכל בקשה.** מספיק בהן כדי לחשב מהקובץ את כל המדדים, וגם לבנות מהן GUI.
 
 | `event` | `time_s` | `floor` | משמעות |
@@ -183,7 +194,7 @@ R1,22.22,0,7,E1,DROPOFF,7
 ## חלק ב' – הגדרות טכניות
 
 ### קובץ הסכמה – `elevator-contract.schema.json`
-JSON Schema (draft 2020-12). השורש מתאר את קובץ הקונפיגורציה, ושאר ההודעות מוגדרות תחת `$defs`.
+ראו את [קובץ הסכמה בפועל](../shared/elevator-contract.schema.json). JSON Schema (draft 2020-12). השורש מתאר את קובץ הקונפיגורציה, ושאר ההודעות מוגדרות תחת `$defs`.
 
 | הגדרה | שימוש |
 |---|---|
@@ -195,318 +206,11 @@ JSON Schema (draft 2020-12). השורש מתאר את קובץ הקונפיגו�
 | `RequestsCsvRow` | שורה בקובץ `requests.csv` |
 | `OutputCsvRow` | שורה בקובץ `output.csv` |
 
-```json
-{
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Smart Elevator Allocation - Shared Class Contract",
-  "$ref": "#/$defs/SimulationConfig",
-  "$defs": {
-    "Floors": {
-      "oneOf": [
-        {
-          "type": "object",
-          "properties": {
-            "min": {
-              "type": "integer"
-            },
-            "max": {
-              "type": "integer"
-            }
-          },
-          "required": [
-            "min",
-            "max"
-          ],
-          "additionalProperties": false
-        },
-        {
-          "type": "array",
-          "items": {
-            "type": "integer"
-          },
-          "minItems": 1,
-          "uniqueItems": true
-        }
-      ]
-    },
-    "SimulationConfig": {
-      "type": "object",
-      "properties": {
-        "seed": {
-          "type": "integer"
-        },
-        "building": {
-          "$ref": "#/$defs/Building"
-        }
-      },
-      "required": [
-        "seed",
-        "building"
-      ],
-      "additionalProperties": false
-    },
-    "Building": {
-      "type": "object",
-      "properties": {
-        "name": {
-          "type": "string",
-          "minLength": 1
-        },
-        "address": {
-          "type": "string"
-        },
-        "floors": {
-          "$ref": "#/$defs/Floors"
-        },
-        "metadata": {
-          "$ref": "#/$defs/BuildingMetadata"
-        },
-        "elevators": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/Elevator"
-          },
-          "minItems": 1
-        }
-      },
-      "required": [
-        "name",
-        "floors",
-        "elevators"
-      ],
-      "additionalProperties": false
-    },
-    "BuildingMetadata": {
-      "type": "object",
-      "properties": {
-        "building_type": {
-          "enum": [
-            "office",
-            "residential",
-            "hotel",
-            "hospital",
-            "mixed"
-          ]
-        },
-        "lobby_floor": {
-          "type": "integer"
-        },
-        "occupants": {
-          "type": "integer",
-          "minimum": 0
-        },
-        "timezone": {
-          "type": "string"
-        },
-        "notes": {
-          "type": "string"
-        }
-      },
-      "additionalProperties": false
-    },
-    "Elevator": {
-      "type": "object",
-      "properties": {
-        "id": {
-          "type": "string",
-          "minLength": 1
-        },
-        "floors": {
-          "$ref": "#/$defs/Floors"
-        },
-        "initial_floor": {
-          "type": "integer"
-        },
-        "max_weight_kg": {
-          "type": "number",
-          "exclusiveMinimum": 0
-        },
-        "max_persons": {
-          "type": "integer",
-          "minimum": 1
-        },
-        "door_open_s": {
-          "type": "number",
-          "minimum": 0
-        },
-        "door_close_s": {
-          "type": "number",
-          "minimum": 0
-        },
-        "max_speed_floors_per_s": {
-          "type": "number",
-          "exclusiveMinimum": 0
-        },
-        "acceleration_floors_per_s2": {
-          "type": "number",
-          "exclusiveMinimum": 0
-        },
-        "boarding_time_s": {
-          "type": "object",
-          "properties": {
-            "mean": {
-              "type": "number",
-              "exclusiveMinimum": 0
-            },
-            "std": {
-              "type": "number",
-              "minimum": 0
-            },
-            "min": {
-              "type": "number",
-              "minimum": 0
-            }
-          },
-          "required": [
-            "mean",
-            "std",
-            "min"
-          ],
-          "additionalProperties": false
-        }
-      },
-      "required": [
-        "id",
-        "floors",
-        "initial_floor",
-        "max_weight_kg",
-        "max_persons",
-        "door_open_s",
-        "door_close_s",
-        "max_speed_floors_per_s",
-        "acceleration_floors_per_s2",
-        "boarding_time_s"
-      ],
-      "additionalProperties": false
-    },
-    "ElevatorState": {
-      "type": "object",
-      "properties": {
-        "elevator_id": {
-          "type": "string"
-        },
-        "time_s": {
-          "type": "number",
-          "minimum": 0
-        },
-        "floor": {
-          "type": "integer"
-        },
-        "queue": {
-          "type": "array",
-          "items": {
-            "type": "integer"
-          }
-        },
-        "persons": {
-          "type": "integer",
-          "minimum": 0
-        },
-        "load_kg": {
-          "type": "number",
-          "minimum": 0
-        }
-      },
-      "required": [
-        "elevator_id",
-        "time_s",
-        "floor",
-        "queue"
-      ],
-      "additionalProperties": false
-    },
-    "Request": {
-      "type": "object",
-      "properties": {
-        "request_id": {
-          "type": "string",
-          "minLength": 1
-        },
-        "time_s": {
-          "type": "number",
-          "minimum": 0
-        },
-        "src": {
-          "type": "integer"
-        },
-        "dst": {
-          "type": "integer"
-        }
-      },
-      "required": [
-        "request_id",
-        "time_s",
-        "src",
-        "dst"
-      ],
-      "additionalProperties": false
-    },
-    "Response": {
-      "type": "object",
-      "properties": {
-        "request_id": {
-          "type": "string"
-        },
-        "elevator_id": {
-          "type": "string"
-        }
-      },
-      "required": [
-        "request_id",
-        "elevator_id"
-      ],
-      "additionalProperties": false
-    },
-    "RequestsCsvRow": {
-      "$ref": "#/$defs/Request"
-    },
-    "OutputCsvRow": {
-      "type": "object",
-      "properties": {
-        "request_id": {
-          "type": "string"
-        },
-        "time_s": {
-          "type": "number",
-          "minimum": 0
-        },
-        "src": {
-          "type": "integer"
-        },
-        "dst": {
-          "type": "integer"
-        },
-        "elevator_id": {
-          "type": "string"
-        },
-        "event": {
-          "enum": [
-            "ASSIGN",
-            "PICKUP",
-            "DROPOFF"
-          ]
-        },
-        "floor": {
-          "type": "integer"
-        }
-      },
-      "required": [
-        "request_id",
-        "time_s",
-        "src",
-        "dst",
-        "elevator_id",
-        "event",
-        "floor"
-      ],
-      "additionalProperties": false
-    }
-  }
-}
-```
+הסכמה המלאה נשמרת בקובץ ה-JSON המקושר לעיל, כמקור יחיד, כדי למנוע פערים בין התיעוד לקוד.
 
-### קובץ דוגמה – `example.config.json`
-קונפיגורציה תקינה לפי הסכמה (נבדקה):
+
+### דוגמה לקונפיגורציה
+הדוגמה מוצגת כאן בלבד; קובץ ברירת המחדל בפרויקט הוא [config/config.json](../config/config.json). הסכמה הקנונית היא [shared/elevator-contract.schema.json](../shared/elevator-contract.schema.json).
 ```json
 {
   "seed": 42,

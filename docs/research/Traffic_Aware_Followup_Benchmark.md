@@ -124,6 +124,10 @@ inspect individual long-wait cases and test the current controller on
 other building configurations and traffic rates. Any newly tuned approach
 must be evaluated on fresh, unused seeds.
 
+The later [generalization benchmark](Building_Generalization_Results.md) and
+[hard-age experiment](Age_Sensitive_Benchmark_Results.md) evaluated these
+follow-up questions.
+
 ## Reproduction
 
 After rebuilding the native allocator, the complete high-traffic suite can

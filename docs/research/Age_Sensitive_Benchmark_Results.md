@@ -237,7 +237,8 @@ are selected from the present results. The current benchmark contains
 only three seeds, and the three buildings are a subset of the previous
 building suite. All new results are from the PC; neither performance
 nor resource usage of the new routing policies on a physical ESP32 is
-established here.
+established here. The proposed follow-up was completed in the
+[soft age benchmark](Soft_Age_Benchmark_Results.md).
 
 ## Detailed group results
 

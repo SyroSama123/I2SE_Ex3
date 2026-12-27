@@ -54,7 +54,7 @@ classDiagram
 
 | Class and file | Main parameters / state | Public methods |
 | --- | --- | --- |
-| `RequestGenerator` — request_generator/generator.py | `config, path, rate=0.18, traffic_pattern="mixed"`; seeded RNG, feasible pair list, next arrival time, CSV writer | `advance(time)`: write and return all newly due requests; `stop()`: stop arrivals and close CSV; `traffic_weight(source, destination, phase)`: mixed-traffic weight |
+| `RequestGenerator` — request_generator/generator.py | `config, path, rate=0.18, traffic_pattern="mixed"`; seeded RNG, feasible pair list, next arrival time, CSV writer | `advance(time)`: write and return all newly due requests (the TCP generator server acknowledges the command; the adapter reads the flushed CSV); `stop()`: stop arrivals and close CSV; `traffic_weight(source, destination, phase)`: mixed-traffic weight |
 | `CsvGenerator` — simulator/interfaces.py | `config, path, rate, traffic_pattern="mixed"`; generator client, CSV reader, active flag | `advance(t)`: request advancement and read new rows; `stop()`: stop server and close files |
 | `Feed` — simulator/parallel.py | `path`; active flag, current batch and CSV writer | `publish(batch)`: copy/write requests; `advance(t)`: consume batch; `stop()`: close writer |
 
@@ -120,17 +120,26 @@ port.
 
 | Operation | Payload | Result |
 | --- | --- | --- |
-| `select` (ESP32) | Algorithm name | Select policy before configuration |
-| `config` | SimulationConfig object | Reset/configure allocator state |
+| `select` (ESP32) | Algorithm name | Acknowledgement (null); select policy before configuration |
+| `config` | SimulationConfig object (allocator) | Acknowledgement (null); reset/configure allocator state |
 | `algorithm` | null | Active algorithm name |
 | `dynamic_boarding` | null | Boolean |
 | `request` | Request object | `{request_id, elevator_id}` |
 | `state` | ElevatorState object | Acknowledgement |
 | `plan` | Elevator ID string | List of `[floor, drop_jobs, pick_jobs]` |
 | `boarding` | `{elevator_id, floor, time_s}` | `[drop_jobs, pick_jobs]` |
-| `complete` | `{elevator_id, requests}` | Acknowledgement |
+| `complete` | `{elevator_id, requests}` (list of dropped Request objects) | Acknowledgement |
 | `policy_stats` | null | Per-car routing counters |
-| `ping`, `profile_start`, `profile_finish` (ESP32) | null | Connectivity / resource profiling data |
+| `ping`, `profile_start`, `profile_finish` (ESP32) | null | Respectively: `"pong"`, true on success, and the profiling summary object |
+
+The generator server uses its own three RPCs: `config` with
+`{config, path, rate, traffic_pattern}`, `advance` with a simulated time, and
+`stop` with null. All acknowledge with null; request rows are delivered via
+the flushed CSV. The PC allocator pipe encodes car and request identifiers
+as hexadecimal UTF-8 strings; its internal text protocol is not the external
+JSON contract. The current allocation core uses the reported floor and
+remaining route length from `state`, not the full queue, persons, load or
+state timestamp; hybrid boarding/requests maintain its passenger state.
 
 The simulator checks that an assignment refers to the same request and
 a car that serves both request floors. An example of a request to the
@@ -227,7 +236,8 @@ See [soft age routing](algorithms/soft_age.md) for the full method and
 | `SimulationClock(step, speed=1.0, max_wall_backlog=1.0)` | `start(now)`, `observe(now)`, `set_speed(speed, now)`, `set_paused(paused, now)`, `consume_step()`, `step_due` |
 | `ESP32Profiler(client)` | `finish()`: collect board operation timing, heap metrics and host RPC/ping latency |
 
-All GUI classes are under simulator/ui/. The clock uses wall time for pacing
+The GUI classes are under simulator/ui/; ESP32Profiler is in
+simulator/esp32_profiling.py. The clock uses wall time for pacing
 but never changes the fixed simulation step. The optional raster backend
 supersamples scene tiles for anti-aliasing; UI effects are independent of
 allocation and event generation. Profiling is optional and does not alter

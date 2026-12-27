@@ -35,7 +35,7 @@ an exact pickup ETA. Equal scores are resolved by elevator identifier.
 
 **Bounded insertion.** Start with the drop-offs of onboard passengers ordered
 by distance from the current floor. Consider the first five waiting requests
-in arrival order. For each request, try inserting its pickup and drop-off at
+in assignment order. For each request, try inserting its pickup and drop-off at
 all ordered pairs of route positions. Merge adjacent stops on the same floor,
 discard routes that exceed capacity, and select the candidate with the lowest
 sum of estimated remaining passenger completion times. Search stops when the
@@ -75,7 +75,8 @@ at directional stops, newly arrived compatible passengers can board if they
 were already assigned to that car and their arrival timestamp is no later
 than the door-opening timestamp.
 
-The simulator writes `policy_stats.json` for each of these four algorithms.
+The simulator writes `policy_stats.json` for each of these four algorithms
+(and for the later traffic, hard-age and soft-age variants).
 It gives the count of insertion and directional stop decisions per elevator,
 not the number of passengers carried by either policy. Empty idle polls do
 not count.

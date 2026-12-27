@@ -1,13 +1,16 @@
 # Simulation configuration
 
 The simulation accepts a JSON building configuration through
-`main.py --config PATH`. The default is [`config.json`](config.json).
-The separate [`simulator.json`](simulator.json) file contains the maximum number
+`main.py --config PATH`. The default is [`config.json`](../config/config.json).
+The separate [`simulator.json`](../config/simulator.json) file contains the maximum number
 of simultaneous algorithm comparisons.
 
 Both the PC and ESP32 allocator receive the same building configuration.
 The structure is defined in the [shared JSON schema](../shared/elevator-contract.schema.json)
-and validated by `shared/common.py`. The JSON structure does not depend on
+and validated by `shared/common.py`. The loader additionally checks nonempty
+floor ranges, unique car IDs, service-floor subsets, initial floors, the
+explicit lobby and handling-time bounds. The allocation adapters do not
+independently enforce every cross-field constraint. The JSON structure does not depend on
 a particular allocation algorithm.
 
 ## Building parameters
@@ -24,8 +27,9 @@ a particular allocation algorithm.
 Floor sets can be written as `{"min": -2, "max": 20}` or as an explicit
 list such as `[-2, 0, 5, 10]`. Nonconsecutive service floors and negative
 floor numbers are supported. Each elevator's served floor set must be a
-non-empty subset of the building's floors. The lobby must be a building
-floor; set `metadata.lobby_floor` explicitly for traffic modeling.
+non-empty subset of the building's floors. An explicitly specified lobby must be a building floor. Set
+`metadata.lobby_floor` explicitly: without it, mixed traffic uses floor 0
+(even if absent), while peak modes use the lowest building floor.
 
 The building name, address, occupant count and timezone are descriptive;
 the arrival rate and traffic mode are controlled by the simulator arguments,
@@ -54,8 +58,9 @@ and `max(1, floor(max_weight_kg / 75))`.
 
 Handling time is drawn separately for each boarding/unloading passenger
 using a Gaussian distribution with the specified mean and standard deviation;
-each draw is bounded below by the configured minimum. A larger group therefore
-takes longer to handle. This is a simplified simulation model.
+each draw is bounded below by the configured minimum. A larger group has
+more handling-time samples and therefore a greater expected handling time.
+This is a simplified simulation model.
 
 ## Example
 
@@ -95,8 +100,10 @@ py main.py alg_soft_age_adaptive --config config/my_building.json --rate 0.08 --
 
 Use `python` instead of `py` in the activated Linux environment.
 
-The generator selects feasible direct source–destination pairs across all
-cars' service ranges. There is no transfer routing. Adding an express
+The generator selects distinct feasible direct source–destination pairs across
+all cars' service ranges. There is no transfer routing. If no car serves two
+different floors, no trips can be generated. The building may still be valid
+under the schema. Adding an express
 elevator with sparse served floors does not require an algorithm change.
 
 ## Supplied benchmark buildings
@@ -110,12 +117,12 @@ interactive simulation:
 py main.py alg_soft_age_adaptive --config research/buildings/highrise_zoned.json
 ```
 
-See [building generalization](../docs/research/Building_Generalization.md)
-and the [final benchmark protocol](../docs/research/Final_Benchmark.md).
+See [building generalization](research/Building_Generalization.md)
+and the [final benchmark protocol](research/Final_Benchmark.md).
 
 ## Parallel simulation settings
 
-The supplied [simulator.json](simulator.json) contains:
+The supplied [simulator.json](../config/simulator.json) contains:
 
 ```json
 {

@@ -1,7 +1,14 @@
 # Research and reproducibility
 
+Start with the [research process](../docs/research/Research_Process.md) for
+a chronological explanation of the experiments, their motivation, results,
+and the choice of the final algorithm. This guide indexes the detailed
+reports and gives the commands for reproducing the experiments.
+
 ## Contents
 
+- [Research process](../docs/research/Research_Process.md)
+- [Research reports](#research-reports)
 - [Experiment launchers](#experiment-launchers)
 - [Reproducible experiments](#reproducible-experiments)
 - [Adaptive and machine learning research](#adaptive-and-machine-learning-research)
@@ -11,6 +18,24 @@
 - [Soft age-based scheduling](#soft-age-based-scheduling)
 - [Final benchmark](#final-benchmark)
 - [ESP32 performance profiling](#esp32-performance-profiling)
+
+## Research reports
+
+| Topic | Method / protocol | Results |
+| --- | --- | --- |
+| Classical and standby controllers | [Preliminary experiments](../docs/research/Preliminary_Experiments.md) | Recorded in the same report |
+| Adaptive and learned policy selection | [Learning experiments](../docs/research/Learning_Experiments.md) | [Adaptive results](../docs/research/Adaptive_Benchmark_Results.md) |
+| Traffic-aware learning | [Traffic-aware learning](../docs/research/Traffic_Aware_Learning.md) | [Follow-up benchmark](../docs/research/Traffic_Aware_Followup_Benchmark.md) |
+| Building generalization | [Building generalization](../docs/research/Building_Generalization.md) | [Results](../docs/research/Building_Generalization_Results.md) |
+| Hard age priority | [Method](../docs/algorithms/age_sensitive.md) | [Results](../docs/research/Age_Sensitive_Benchmark_Results.md) |
+| Soft age priority | [Method](../docs/algorithms/soft_age.md) | [Results](../docs/research/Soft_Age_Benchmark_Results.md) |
+| Final PC benchmark | [Protocol](../docs/research/Final_Benchmark.md) | [Final results](../docs/research/Final_Benchmark_Results.md) |
+| Physical ESP32 performance | [Protocol](../docs/research/ESP32_Performance.md) | [Results](../docs/research/ESP32_Benchmark_Results.md) |
+| Selected controller on ESP32 | [Testing strategy](../docs/Testing_Strategy.md) | [Validation](../docs/research/Soft_Age_ESP32_Validation.md) |
+
+The reports retain the original experiment results, including approaches that did
+not improve performance. Historical findings apply to the recorded revisions
+and workloads; raw session archives are not shipped in the repository.
 
 ## Experiment launchers
 
@@ -43,7 +68,7 @@ For the selected algorithm itself, see the detailed
 | `run_final_benchmark.bat` | Final ten-algorithm PC benchmark |
 | `run_esp32_benchmark.bat` | Paired PC/ESP32 benchmark and profiling |
 
-The Python/C++ training tools, trained-model evaluation reports, and building fixtures are kept in this folder. The methods and completed results are in [docs/research](../docs/research/README.md). Regression tests belong in `tests/`, not here. Raw session outputs and generated training data are intentionally excluded from Git.
+The Python/C++ training tools, trained-model evaluation reports, and building fixtures are kept in this folder. The methods and completed results are in [the reports listed above](#research-reports). Regression tests belong in `tests/`, not here. Raw session outputs and generated training data are intentionally excluded from Git.
 
 The original benchmark parameters have not been changed. Earlier source hashes and results refer to their recorded Git revisions. The later addition of a separate stop log changes simulator source hashes, not the allocation policy; do not resume an earlier manifest with changed source files.
 
@@ -67,8 +92,8 @@ py main.py alg_hybrid_insertion alg_hybrid_look alg_adaptive alg_nn_adaptive alg
 ```
 
 The pretrained model is included in `allocation_algorithm/native/learned_model.h`;
-NumPy is **not** required to run the simulator or firmware. The original five hybrid modes
-also generate `policy_stats.json` alongside the normal benchmark and event files.
+NumPy is **not** required to run the simulator or firmware. The adaptive/hybrid modes (including the later neural, hard-age and soft-age
+variants) generate `policy_stats.json` alongside the benchmark and event files.
 The default limit remains 10; select algorithms explicitly if they fall outside
 the first ten alphabetically.
 
@@ -283,20 +308,21 @@ hashes and does not mix changed builds in an existing study. The complete
 four-pattern/three-rate grid is optional (`--full-grid`); use
 `--plan-only` to display the workload count without starting simulations.
 
-The normal simulator also accepts the new traffic modes, for example:
+The normal simulator also accepts the traffic modes, for example:
 
 ```cmd
 py main.py alg_look alg_adaptive --headless 1800 --rate 0.08 --seed 64 --traffic-pattern up_peak
 ```
 
 The default remains `mixed`, preserving the earlier generator behavior.
-Other options are `uniform`, `up_peak` and `down_peak`. No C++ algorithm
-changes or new dependencies are required. Use the existing compiled
-soft-age executable, or rebuild if it is missing or outdated.
+Other options are `uniform`, `up_peak` and `down_peak`. Traffic patterns are generated in Python; changing them does not require
+recompiling a current native allocator. Rebuild if the executable is missing
+or outdated.
 
 See [Final benchmark](../docs/research/Final_Benchmark.md) for the selected
 algorithms, traffic distributions, experiment design, resuming and
-planned analysis. Physical ESP32 benchmarking is separate.
+analysis protocol. See the [completed PC study](../docs/research/Final_Benchmark_Results.md)
+and [selected-controller ESP32 validation](../docs/research/Soft_Age_ESP32_Validation.md).
 
 
 ## ESP32 performance profiling
@@ -329,4 +355,6 @@ ESP32 run; its session contains `esp32_profile.json` on completion.
 
 See [ESP32 performance evaluation](../docs/research/ESP32_Performance.md)
 for measurement boundaries, comparison procedure and limitations.
-The earlier PC and ESP32 studies are documented in their respective reports. Preserve completed study directories; start a new output directory when source hashes change.
+The earlier PC and ESP32 studies are documented in the [research reports](#research-reports).
+The final controller can be selected with `--algorithms alg_soft_age_adaptive`; the
+complete acceptance workload commands are in [Testing Strategy](../docs/Testing_Strategy.md). Preserve completed study directories; start a new output directory when source hashes change.

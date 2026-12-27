@@ -9,7 +9,7 @@ the project's TCP/JSON protocol over Wi-Fi.
 The firmware includes all supported allocation algorithms. In normal
 operation the simulator selects the requested algorithm before sending the
 building configuration. The final selected controller is
-[Soft Age Adaptive](../docs/algorithms/soft_age.md).
+[Soft Age Adaptive](algorithms/soft_age.md).
 
 ## Contents
 
@@ -70,7 +70,7 @@ esp32/.venv/bin/pio --version
 Using the full executable path avoids the need to add PlatformIO to the
 system PATH. The first firmware build downloads the Espressif toolchain,
 Arduino framework and ArduinoJson specified in
-[`platformio.ini`](platformio.ini). It can take a few minutes.
+[`platformio.ini`](../esp32/platformio.ini). It can take a few minutes.
 
 ## Configure Wi-Fi
 
@@ -152,7 +152,7 @@ as root or make all serial devices globally writable.
 
 ## Build and upload
 
-The `esp32-s3-zero` environment in [`platformio.ini`](platformio.ini)
+The `esp32-s3-zero` environment in [`platformio.ini`](../esp32/platformio.ini)
 specifies the ESP32-S3 dev-board definition, Arduino framework, 4 MB
 flash setting, native USB CDC flags, 115200-baud monitor and ArduinoJson
 dependency. Leave these settings unchanged for the tested board.
@@ -225,7 +225,8 @@ Before starting a simulation, verify reachability from the computer if
 needed. The firmware listens on TCP port **8765**. There is no need to
 configure router port forwarding. Use a local network where the computer
 and the board are permitted to communicate; guest-network isolation can
-prevent connections.
+prevent connections. The prototype uses plain TCP/JSON without authentication
+or encryption at the application layer; keep port 8765 off public networks.
 
 **Windows (CMD):**
 
@@ -249,8 +250,8 @@ client connection at a time.
 
 After completing the normal [PC setup](../README.md#installation), start
 the simulator from the repository root. The native PC executable is needed
-for local allocation and PC comparisons, but remote allocation itself
-runs on the ESP32.
+for local allocation and PC comparisons, but is not executed in an ESP32-only
+session. The simulator still needs its Python dependencies.
 
 **Windows:**
 
@@ -286,7 +287,7 @@ The run generates for 300 simulated seconds and then drains all passengers.
 Keep the board powered until the simulation completes.
 
 The board does not need to be reflashed between sessions or when selecting
-another included runtime algorithm. Rebuild and reflash if the shared C++
+another algorithm already included in its firmware. Rebuild and reflash if the shared C++
 source, firmware source or Wi-Fi credentials change.
 
 ## Profiling and PC comparison
@@ -318,7 +319,7 @@ python -m research.esp32_benchmark 192.168.1.100 --algorithms alg_soft_age_adapt
 Use the actual board IP in all commands. The benchmark runner supports
 configuration, duration, request rate, seed, traffic pattern and output
 directory flags. See [research instructions](../research/README.md#esp32-performance-profiling)
-and [final hardware validation](../docs/research/Soft_Age_ESP32_Validation.md).
+and [final hardware validation](research/Soft_Age_ESP32_Validation.md).
 
 ## Troubleshooting
 

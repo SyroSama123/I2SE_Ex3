@@ -6,8 +6,8 @@ how expensive are its decisions on an ESP32-S3, how much memory is
 available while it runs, and does it produce the same passenger
 events as the native PC implementation?
 
-The elevator controller remains the same shared C++ core. This update
-adds optional instrumentation to the ESP32 transport adapter and
+The elevator controller remains the same shared C++ core. The profiling
+implementation adds optional instrumentation to the ESP32 transport adapter and
 the headless simulator. It does not change the allocator, model weights,
 building physics, request distribution or routing policies.
 
@@ -29,9 +29,10 @@ the full executable path that is installed on your computer. Read the
 board's actual IP address in the serial monitor. Leave the board powered
 and connected to the same reachable Wi-Fi network as the PC.
 
-The native PC allocator does not need recompilation if the latest
-soft-age implementation is already built. Only the ESP32 firmware
-requires rebuilding and uploading for this change.
+Build the PC allocator from the intended shared C++ source if it is missing
+or stale, and upload matching instrumented firmware. Profiling-only changes
+to the ESP32 adapter do not require recompiling an otherwise current native
+allocator. Follow [ESP32 setup](../ESP32_Setup.md) for full terminal instructions.
 
 ## Start with a short paired comparison
 
@@ -209,11 +210,9 @@ ESP32 session folders for verification.
 Archive that study folder after running the experiment. The final
 PC benchmark remains separate at `sessions/final_benchmark/`.
 Since its manifest freezes source and firmware-related source hashes,
-start the final PC study using this updated project and avoid changing
-the source or executable mid-study.
-
-No firmware compilation, tests or simulations were performed while
-preparing this update. Physical-board results are still required.
+use a consistent snapshot and compiled executable throughout each study.
+This document records the profiling protocol; the completed physical-board
+measurements are linked below.
 
 ## Completed comparisons
 
