@@ -76,6 +76,7 @@ class Simulator:
         self.generator = generator if generator is not None else CsvGenerator(config, folder / 'requests.csv', rate)
         self.waiting = {}
         self.events = []
+        self.stops = []
         self.folder = folder
         self.done = False
         self.esp32_profiler = None
@@ -217,7 +218,16 @@ class Simulator:
                 floor, drop, pick = car.plan[0]
                 if car.phase == 'moving':
                     car.pos = car.last = floor
-                    if self.clean_standby and car.reposition:
+                    # Record each actual arrival, including empty stops and
+                    # door-free standby arrivals. Keep passenger events unchanged.
+                    opens_doors = not (self.clean_standby and car.reposition)
+                    self.stops.append({
+                        'time_s': t,
+                        'elevator_id': car.id,
+                        'floor': floor,
+                        'opens_doors': int(opens_doors),
+                    })
+                    if not opens_doors:
                         car.plan.pop(0)
                         car.phase = 'idle'
                         self.diagnostic(car, 'standby_arrival')
@@ -266,6 +276,10 @@ class Simulator:
                 w = csv.DictWriter(f, OUTPUT_FIELDS)
                 w.writeheader()
                 w.writerows(sorted(self.events, key=lambda request: request['time_s']))
+            with (self.folder / 'stops.csv').open('w', newline='', encoding='utf-8') as f:
+                writer = csv.DictWriter(f, ['time_s', 'elevator_id', 'floor', 'opens_doors'])
+                writer.writeheader()
+                writer.writerows(sorted(self.stops, key=lambda stop: stop['time_s']))
             with open(self.folder / 'benchmark.json', 'w', encoding='utf-8') as f:
                 json.dump(
                     dict(

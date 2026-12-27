@@ -38,7 +38,7 @@ requires rebuilding and uploading for this change.
 From the project root, using the board IP shown in the serial monitor:
 
 ```cmd
-run_esp32_benchmark.bat 192.168.1.222 --algorithms alg_adaptive
+research\run_esp32_benchmark.bat 192.168.1.222 --algorithms alg_adaptive
 ```
 
 Replace the IP if it has changed. This runs the same workload once on
@@ -49,7 +49,7 @@ before their comparison is recorded.
 For the default six-algorithm embedded comparison:
 
 ```cmd
-run_esp32_benchmark.bat 192.168.1.222
+research\run_esp32_benchmark.bat 192.168.1.222
 ```
 
 The defaults are:
@@ -66,7 +66,7 @@ All registered algorithms can be selected explicitly. For example,
 compare adaptive and the traffic-aware network with a heavier workload:
 
 ```cmd
-run_esp32_benchmark.bat 192.168.1.222 --algorithms alg_adaptive alg_nn_traffic --config research/buildings/highrise_zoned.json --rate 0.18 --duration 600 --seed 68 --traffic-pattern up_peak
+research\run_esp32_benchmark.bat 192.168.1.222 --algorithms alg_adaptive alg_nn_traffic --config research/buildings/highrise_zoned.json --rate 0.18 --duration 600 --seed 68 --traffic-pattern up_peak
 ```
 
 The short default is a first physical-board experiment, not a full
@@ -214,3 +214,9 @@ the source or executable mid-study.
 
 No firmware compilation, tests or simulations were performed while
 preparing this update. Physical-board results are still required.
+
+## Completed comparisons
+
+See [ESP32_Benchmark_Results.md](ESP32_Benchmark_Results.md) for the earlier
+six-controller comparison and [Soft_Age_ESP32_Validation.md](Soft_Age_ESP32_Validation.md)
+for the later four-workload validation of the selected controller.

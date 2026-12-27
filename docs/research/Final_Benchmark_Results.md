@@ -285,3 +285,9 @@ This is a broad comparison within the project's synthetic building and request-g
 The largest observed improvement is between the original FIFO-style allocator and the methods that can serve multiple compatible requests along a route. This comparison does not isolate the effects of assignment, boarding and route selection. The adaptive methods avoid the particularly poor high-load results of fixed insertion, although they do not consistently outperform directional LOOK in every building. Standby positioning can help at appropriate times, learning can improve decisions in selected traffic conditions, and soft age-priority can reduce some long waits. None dominates every building and metric.
 
 The final benchmark provides sufficient evidence to compare the selected methods and choose a default for this simulator. Further development should be motivated by the remaining documented weaknesses, especially prolonged waits under heavy demand in the single-elevator configuration and the small cross-platform route discrepancy, rather than treating a difference of a few tenths of a simulated second as proof that a more complex controller is better.
+
+## Subsequent hardware validation
+
+The selected controller was later evaluated on the physical ESP32 in four
+additional workloads. See [Soft_Age_ESP32_Validation.md](Soft_Age_ESP32_Validation.md).
+Those measurements are separate from the 180 PC comparisons above.

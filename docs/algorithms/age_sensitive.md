@@ -116,7 +116,7 @@ write `policy_stats.json` for the hard-priority algorithms.
 
 Rebuild the native allocator before use. Compare the two new modes to
 their base policies and to the existing classical and neural policies
-using the same requests. The batch file `run_age_experiments.bat`
+using the same requests. The batch file `research\run_age_experiments.bat`
 defaults to three buildings (residential, tower and zoned high-rise),
 two rates (0.08 and 0.18) and three fresh seeds (58, 59 and 60).
 It runs eight algorithms, for 18 comparison sessions and 144

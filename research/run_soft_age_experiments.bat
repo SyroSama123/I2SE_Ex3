@@ -1,13 +1,13 @@
 @echo off
 setlocal
-pushd "%~dp0" || exit /b 1
+pushd "%~dp0.." || exit /b 1
 
 rem Focus on the single-car, original tower and zoned high-rise workloads.
 rem Use fresh seeds; optional arguments replace the default lists.
 set "BUILDINGS=residential_single tower highrise_zoned"
-set "SEEDS=58 59 60"
+set "SEEDS=61 62 63"
 set "RATES=0.08 0.18"
-set "ALGORITHMS=alg_look alg_hybrid_insertion alg_hybrid_look alg_adaptive alg_nn_adaptive alg_nn_traffic alg_age_adaptive alg_age_look"
+set "ALGORITHMS=alg_look alg_hybrid_insertion alg_hybrid_look alg_adaptive alg_nn_adaptive alg_nn_traffic alg_age_adaptive alg_age_look alg_soft_age_adaptive alg_soft_age_look"
 set "DURATION=1800"
 
 if not "%~1"=="" set "BUILDINGS=%~1"
@@ -35,6 +35,6 @@ for %%b in (%BUILDINGS%) do (
 )
 
 echo.
-echo All age-sensitive experiments completed. Results are in sessions.
+echo All soft age-based experiments completed. Results are in sessions.
 popd
 endlocal

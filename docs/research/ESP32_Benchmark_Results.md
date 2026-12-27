@@ -132,3 +132,9 @@ All six algorithms ran successfully over Wi-Fi on the ESP32-S3-Zero. The availab
 The broader PC benchmark should run with the current allocation source unchanged, so that its results remain comparable to the previous research. Investigate the repeatable route discrepancy separately and record any changes before rerunning affected comparisons. After that, a hardware stress experiment with different buildings, traffic levels and seeds can measure worst observed operation time, memory demand, network behaviour and longer-term stability. The board should not be left running unattended if its heating is a concern.
 
 The results in this document are derived from the two supplied session archives; no additional simulation or hardware test was run during the analysis.
+
+## Subsequent validation
+
+The selected Soft Age Adaptive controller was later tested using four
+workloads; see [Soft_Age_ESP32_Validation.md](Soft_Age_ESP32_Validation.md).
+The original six-controller measurements above are retained unchanged.

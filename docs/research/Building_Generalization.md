@@ -63,7 +63,7 @@ Run the commands from the project root, after building the native
 allocator as described in the README. In Windows CMD:
 
 ```cmd
-run_building_experiments.bat
+research\run_building_experiments.bat
 ```
 
 The batch file runs the full experiment grid sequentially, with six local
@@ -76,13 +76,13 @@ on a reported error without deleting earlier sessions.
 For a shorter first batch of one seed and both rates across all six buildings:
 
 ```cmd
-run_building_experiments.bat "residential_single hotel_twin hospital_three office_four highrise_zoned split_level_sparse" "55" "0.08 0.18"
+research\run_building_experiments.bat "residential_single hotel_twin hospital_three office_four highrise_zoned split_level_sparse" "55" "0.08 0.18"
 ```
 
 To run just one configuration and one rate:
 
 ```cmd
-run_building_experiments.bat highrise_zoned 55 0.18
+research\run_building_experiments.bat highrise_zoned 55 0.18
 ```
 
 The optional arguments are space-separated building filenames without

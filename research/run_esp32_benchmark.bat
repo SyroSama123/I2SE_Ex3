@@ -1,8 +1,8 @@
 @echo off
 setlocal
-pushd "%~dp0" || exit /b 1
+pushd "%~dp0.." || exit /b 1
 
-py -m research.final_benchmark %*
+py -m research.esp32_benchmark %*
 set "RESULT=%ERRORLEVEL%"
 
 popd

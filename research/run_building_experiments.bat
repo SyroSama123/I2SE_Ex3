@@ -1,19 +1,19 @@
 @echo off
 setlocal
-pushd "%~dp0" || exit /b 1
+pushd "%~dp0.." || exit /b 1
 
-rem Focus on the single-car, original tower and zoned high-rise workloads.
-rem Use fresh seeds; optional arguments replace the default lists.
-set "BUILDINGS=residential_single tower highrise_zoned"
-set "SEEDS=61 62 63"
+rem Default experiment grid. Arguments allow a smaller or custom batch.
+set "BUILDINGS=residential_single hotel_twin hospital_three office_four highrise_zoned split_level_sparse"
+set "SEEDS=55 56 57"
 set "RATES=0.08 0.18"
-set "ALGORITHMS=alg_look alg_hybrid_insertion alg_hybrid_look alg_adaptive alg_nn_adaptive alg_nn_traffic alg_age_adaptive alg_age_look alg_soft_age_adaptive alg_soft_age_look"
+set "ALGORITHMS=alg_look alg_hybrid_insertion alg_hybrid_look alg_adaptive alg_nn_adaptive alg_nn_traffic"
 set "DURATION=1800"
 
 if not "%~1"=="" set "BUILDINGS=%~1"
 if not "%~2"=="" set "SEEDS=%~2"
 if not "%~3"=="" set "RATES=%~3"
 
+rem Each comparison runs through main.py and creates a fresh session folder.
 for %%b in (%BUILDINGS%) do (
     if not exist "research\buildings\%%b.json" (
         echo Building configuration not found: %%b
@@ -35,6 +35,6 @@ for %%b in (%BUILDINGS%) do (
 )
 
 echo.
-echo All soft age-based experiments completed. Results are in sessions.
+echo All building experiments completed. Results are in sessions.
 popd
 endlocal

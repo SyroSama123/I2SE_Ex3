@@ -15,6 +15,8 @@ MODES = [
     "alg_adaptive",
     "alg_nn_adaptive",
     "alg_nn_traffic",
+    "alg_soft_age_adaptive",
+    "alg_soft_age_look",
 ]
 
 
@@ -85,6 +87,11 @@ class HybridTest(unittest.TestCase):
             for counts in stats.values():
                 self.assertGreaterEqual(counts["overrides"], 0)
                 self.assertLessEqual(counts["overrides"], counts["insertion"] + counts["look"])
+        if mode.startswith("alg_soft_age_"):
+            for counts in stats.values():
+                self.assertGreaterEqual(counts["soft_age_switches"], 0)
+                self.assertLessEqual(counts["soft_age_switches"], counts["soft_age_comparisons"])
+                self.assertLessEqual(counts["soft_age_comparisons"], counts["look"])
         if mode == "alg_hybrid_insertion":
             self.assertEqual(sum(v["look"] for v in stats.values()), 0)
         if mode == "alg_hybrid_look":

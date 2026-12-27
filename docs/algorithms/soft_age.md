@@ -150,7 +150,7 @@ to passengers or durations.
 After rebuilding the native executable, run from Windows CMD:
 
 ```cmd
-run_soft_age_experiments.bat
+research\run_soft_age_experiments.bat
 ```
 
 The default comparison grid covers the same three buildings as the
@@ -169,6 +169,10 @@ rate and identical metrics would indicate little behavioral change,
 not evidence that soft priority solved long waits.
 
 If the parameters are subsequently tuned, use different seeds for
-the next evaluation. The code has not been compiled, simulated or
-tested as part of this update; physical ESP32 performance also remains
-unverified.
+the next evaluation. The subsequent PC [soft age experiment](../research/Soft_Age_Benchmark_Results.md) and
+[final benchmark](../research/Final_Benchmark_Results.md) evaluate these modes.
+[ESP32 results](../research/ESP32_Benchmark_Results.md) cover Soft Age LOOK;
+the [selected-controller hardware validation](../research/Soft_Age_ESP32_Validation.md)
+then tested Soft Age Adaptive across four workloads and three buildings.
+The targeted residential down-peak run recorded five actual soft-age
+direction switches on both platforms, with identical event and stop logs.

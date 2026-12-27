@@ -129,7 +129,7 @@ From the project root in Windows CMD, with the native allocator
 already built:
 
 ```cmd
-run_final_benchmark.bat
+research\run_final_benchmark.bat
 ```
 
 There are no changes to the C++ allocator or firmware in this update,
@@ -143,7 +143,7 @@ It runs one ten-algorithm comparison at a time. To begin with a
 smaller subset and continue with the full command later:
 
 ```cmd
-run_final_benchmark.bat --buildings tower --seeds 64
+research\run_final_benchmark.bat --buildings tower --seeds 64
 ```
 
 The smaller run contains six comparisons. It writes to the same
@@ -154,7 +154,7 @@ command. An alternative is to run one building at a time with
 To see the number of selected workloads without running simulations:
 
 ```cmd
-run_final_benchmark.bat --plan-only
+research\run_final_benchmark.bat --plan-only
 ```
 
 To choose particular rates and patterns, pass them explicitly
@@ -162,13 +162,13 @@ To choose particular rates and patterns, pass them explicitly
 lists:
 
 ```cmd
-run_final_benchmark.bat --buildings tower highrise_zoned --seeds 64 --rates 0.08 0.18 --patterns up_peak down_peak
+research\run_final_benchmark.bat --buildings tower highrise_zoned --seeds 64 --rates 0.08 0.18 --patterns up_peak down_peak
 ```
 
 The optional complete grid is:
 
 ```cmd
-run_final_benchmark.bat --full-grid
+research\run_final_benchmark.bat --full-grid
 ```
 
 On Linux, the corresponding command is
