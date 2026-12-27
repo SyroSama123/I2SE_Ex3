@@ -390,6 +390,10 @@ switches, rather than having separate passenger copies for the two policies.
 
 ## Computational cost and ESP32 suitability
 
+The [full complexity analysis](Complexity_Analysis.md) derives the bounds
+for all 22 controllers, including vector growth, explicit pickup lists,
+boarding and the fixed insertion horizon.
+
 The implementation evaluates eligible elevators individually rather than
 searching every possible global assignment and future route. It uses observed
 work and simple estimates, with no model inference or training dependency.

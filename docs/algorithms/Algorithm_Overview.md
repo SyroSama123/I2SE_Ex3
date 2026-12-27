@@ -7,6 +7,8 @@ explicitly on the terminal.
 **Selected final controller: [Soft Age Adaptive](soft_age.md)**
 (`alg_soft_age_adaptive`). Read that document for a detailed description of
 the chosen method, implementation, measured results and limitations.
+For a comparison of the computational costs of all 22 controllers, see
+[Complexity analysis](Complexity_Analysis.md).
 
 ## Catalog
 

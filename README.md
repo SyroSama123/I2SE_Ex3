@@ -529,6 +529,9 @@ are excluded from Git.
 describes the final method in detail, including the dispatch score, motion
 estimate, insertion search, LOOK strategy, age-bonus equation, pseudocode,
 worked example, complexity, limitations and physical-board validation.
+The [complexity analysis](docs/algorithms/Complexity_Analysis.md) compares
+time and space bounds for all 22 controllers, including assignment, route
+planning, boarding and the bounded insertion search.
 
 The final PC study used ten algorithms, ten buildings, six workload conditions
 and three seeds: 180 comparisons, 1,800 simulations and 291,700 completed
@@ -594,6 +597,7 @@ The research guide links each experiment to its protocol and results.
 | [Contract](docs/CONTRACT.md) | Configuration and communication contract. |
 | [Final algorithm: Soft Age Adaptive](docs/algorithms/soft_age.md) | Detailed selected policy, equations, examples and validation. |
 | [Algorithm catalog](docs/algorithms/Algorithm_Overview.md) | All available allocation methods and associated design documents. |
+| [Complexity analysis](docs/algorithms/Complexity_Analysis.md) | Time and space complexity of all 22 implemented algorithms. |
 | [Configuration reference](docs/Configuration.md) | Building parameters and JSON fixtures. |
 | [ESP32 setup](docs/ESP32_Setup.md) | Hardware installation, Wi-Fi, firmware and terminal instructions. |
 | [Testing strategy](docs/Testing_Strategy.md) | Regression, simulation and hardware validation. |

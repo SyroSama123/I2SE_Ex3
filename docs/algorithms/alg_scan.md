@@ -7,3 +7,6 @@ At door opening, unload destination passengers, then board waiting passengers tr
 Planning scans O(R) pending/onboard requests per car; boarding scans these requests but vector erasure can cause quadratic worst-case shifting. Nearest-compatible dispatch takes O(E log(F+1)) for sorted service floors. Space O(R+EF). Non-preemptive movement means new requests cannot interrupt a committed leg.
 
 Background: https://medium.com/@anuragkumbhare2043/designing-a-smart-elevator-system-lift-scheduling-at-scale-b9b26e008e88
+
+See [Complexity analysis](Complexity_Analysis.md) for the detailed time
+and space bounds for this method and the remaining controllers.

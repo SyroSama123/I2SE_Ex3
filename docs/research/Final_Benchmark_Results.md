@@ -291,3 +291,7 @@ The final benchmark provides sufficient evidence to compare the selected methods
 The selected controller was later evaluated on the physical ESP32 in four
 additional workloads. See [Soft_Age_ESP32_Validation.md](Soft_Age_ESP32_Validation.md).
 Those measurements are separate from the 180 PC comparisons above.
+
+For theoretical costs of the compared controllers, see the
+[complexity analysis](../algorithms/Complexity_Analysis.md). It complements,
+rather than replaces, these empirical passenger-service comparisons.

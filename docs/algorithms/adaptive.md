@@ -93,3 +93,6 @@ The bounded search reduces the maximum route searched by insertion. It does
 not cap the actual number of waiting passengers, and the system still needs
 memory to store requests. No real-time firmware performance guarantee or
 global optimality claim is made. The later [physical-board comparison](../research/ESP32_Benchmark_Results.md) evaluated the relevant adaptive policies, and the [selected Soft Age Adaptive validation](../research/Soft_Age_ESP32_Validation.md) examined the final extension.
+
+See [Complexity analysis](Complexity_Analysis.md) for the detailed time
+and space bounds for this method and the remaining controllers.

@@ -242,3 +242,7 @@ but never changes the fixed simulation step. The optional raster backend
 supersamples scene tiles for anti-aliasing; UI effects are independent of
 allocation and event generation. Profiling is optional and does not alter
 the native core's routing decisions.
+
+The [complexity analysis](algorithms/Complexity_Analysis.md) explains the
+computational costs associated with the C++ allocation core and its data
+structures.

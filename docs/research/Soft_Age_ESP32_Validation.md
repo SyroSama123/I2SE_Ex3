@@ -256,3 +256,7 @@ energy, temperature or real-world traffic measurement is implied.
 The comparisons were executed by the project developer. This report was
 prepared by analyzing the supplied results; no new simulations, firmware
 uploads or test execution were performed during the analysis.
+
+The [complexity analysis](../algorithms/Complexity_Analysis.md) derives the
+selected controller’s computational and auxiliary memory bounds. The measured
+operation times and heap values here are workload-specific observations.

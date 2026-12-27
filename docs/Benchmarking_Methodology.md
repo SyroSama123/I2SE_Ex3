@@ -54,3 +54,8 @@ for all inputs or a guaranteed maximum waiting time.
 
 For actual experiment protocols and results, see the
 [research guide](../research/README.md#research-reports).
+
+For theoretical running time and memory requirements, see the
+[algorithm complexity analysis](algorithms/Complexity_Analysis.md). Big-O
+bounds describe allocator operations; they are not passenger service times
+or measured hardware latencies.

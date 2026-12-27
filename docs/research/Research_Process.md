@@ -345,6 +345,9 @@ investigation could focus on the heavily loaded single-car case and
 the reproducible cross-platform route-order difference.
 
 For the final method itself, see [Soft Age Adaptive](../algorithms/soft_age.md).
+The [complexity analysis](../algorithms/Complexity_Analysis.md) compares the
+computational bounds of every implemented controller and explains why the
+final method limits speculative route search.
 The research repository retains the alternative controllers, scripts,
 fixtures and reports for reproducibility. The
 [standalone release](https://github.com/SyroSama123/I2SE_Ex3/releases/latest)

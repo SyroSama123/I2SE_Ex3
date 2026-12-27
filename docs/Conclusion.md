@@ -53,6 +53,8 @@ treated as exact platform equivalence.
 
 For the complete sequence of experiments and the reasoning behind the
 final selection, see the [research process](research/Research_Process.md).
+For the theoretical computation and memory bounds, see the
+[complexity analysis](algorithms/Complexity_Analysis.md).
 Further details are in the
 [final PC benchmark](research/Final_Benchmark_Results.md),
 [earlier ESP32 results](research/ESP32_Benchmark_Results.md) and

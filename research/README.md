@@ -3,7 +3,9 @@
 Start with the [research process](../docs/research/Research_Process.md) for
 a chronological explanation of the experiments, their motivation, results,
 and the choice of the final algorithm. This guide indexes the detailed
-reports and gives the commands for reproducing the experiments.
+reports and gives the commands for reproducing the experiments. See the
+[algorithm complexity analysis](../docs/algorithms/Complexity_Analysis.md)
+for theoretical computational costs, distinct from measured journey times.
 
 ## Contents
 
